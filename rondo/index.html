@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types rondo; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <title>Rondo</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Lend to and borrow from people you know, with fair interest by the day. Pay shops now or in 30 days. With shifts, pay and tax for work in Germany.">
+  <meta name="theme-color" content="#1B47C9">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rondo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/app.ba70c95bd7.css" integrity="sha256-unDJW9eppDbeWId23a0WfSUtAe62d+2eNUAuogPYWM0=">
+  <script src="assets/theme.0af5909f5a.js" integrity="sha256-CvWQn1pdvKcLLpRwTpk64Sdoxrczrc44Lt2wJLyxDH0="></script>
+  <link rel="preload" as="script" href="assets/supabase.8596965fe9.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=">
+  <link rel="preload" as="script" href="assets/config.da94d0d33a.js" integrity="sha256-2pTQ0zooZipjqMQRQDcB1AEGEJl51npiMlIbPmsinAo=">
+  <link rel="modulepreload" href="assets/app.1e29381934.js" integrity="sha256-Hik4GTTnQxYlIFCINxcMV8wPhPZa6Wo8+/Zv0H7xLcg=">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="splash" class="splash" role="status" aria-label="Loading Rondo">
+    <svg class="mark big" viewBox="0 0 100 100" aria-hidden="true"><rect class="m-t" width="100" height="100" rx="25"/><path class="m-l" d="M22.5 79V44.5A29 29 0 1 1 71.5 65.5L58.8 56.5A14 14 0 1 0 37.5 44.5V79A7.5 7.5 0 0 1 22.5 79Z"/><path class="m-c" d="M57.4 60.4L75.4 73.4A7.5 7.5 0 0 1 66.6 85.6L48.6 72.6A7.5 7.5 0 0 1 57.4 60.4Z"/></svg>
+  </div>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-word" viewBox="0 7 258 80"><path d="M7 40V80M7 60a18 19 0 0 1 17-19.5M35 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM95 40V80M95 60a18 20 0 0 1 36 0V80M151 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM191 14V80" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="m-s" d="M211 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z"/></symbol>
+    <symbol id="i-art-rondo" viewBox="0 0 100 100"><path d="M22.5 79V44.5A29 29 0 1 1 71.5 65.5L58.8 56.5A14 14 0 1 0 37.5 44.5V79A7.5 7.5 0 0 1 22.5 79Z"/><path class="a-s" d="M57.4 60.4L75.4 73.4A7.5 7.5 0 0 1 66.6 85.6L48.6 72.6A7.5 7.5 0 0 1 57.4 60.4Z"/></symbol>
+    <symbol id="i-art-coin" viewBox="0 0 100 100"><circle class="a-s" cx="50" cy="50" r="50"/><path class="a-e" d="M67 31A25 25 0 1 0 67 69M27 44H55M27 56H52"/></symbol>
+    <symbol id="i-art-shop" viewBox="0 0 100 100"><path class="a-d" d="M18 42h64v38a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><path d="M20 16h60l10 24a10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0z"/><path class="a-s" d="M35 16h15v24a10 10 0 0 1-20 0zM65 16h15l10 24a10 10 0 0 1-20 0z"/><path d="M28 60h20v14H28zM58 58h16v26H58z"/></symbol>
+    <symbol id="i-art-friends" viewBox="0 0 100 100"><circle cx="36" cy="36" r="14"/><path d="M8 84a28 28 0 0 1 56 0z"/><g class="a-s"><circle cx="68" cy="46" r="11"/><path d="M46 84a22 22 0 0 1 44 0z"/></g></symbol>
+    <symbol id="i-art-classes" viewBox="0 0 100 100"><path class="a-d" d="M8 84h84v3H8z"/><path d="M10 38a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v42H10zM24 34a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v46H24zM52 38a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v42H52zM66 54a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v26H66zM80 60a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v20H80z"/><path class="a-s" d="M38 20a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v60H38z"/></symbol>
+    <symbol id="i-art-extra" viewBox="0 0 100 100"><path class="a-d" d="M6 47h88v2.5H6z"/><path d="M12 75h22a4.5 4.5 0 0 1 0 9H12a4.5 4.5 0 0 1 0-9zM12 64h22a4.5 4.5 0 0 1 0 9H12a4.5 4.5 0 0 1 0-9zM12 53h22a4.5 4.5 0 0 1 0 9H12a4.5 4.5 0 0 1 0-9zM62 75h22a4.5 4.5 0 0 1 0 9H62a4.5 4.5 0 0 1 0-9zM62 64h22a4.5 4.5 0 0 1 0 9H62a4.5 4.5 0 0 1 0-9zM62 53h22a4.5 4.5 0 0 1 0 9H62a4.5 4.5 0 0 1 0-9z"/><path class="a-s" d="M62 35h22a4.5 4.5 0 0 1 0 9H62a4.5 4.5 0 0 1 0-9zM62 24h22a4.5 4.5 0 0 1 0 9H62a4.5 4.5 0 0 1 0-9zM62 13h22a4.5 4.5 0 0 1 0 9H62a4.5 4.5 0 0 1 0-9z"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><path d="M12 3.8c4 0 6.4 2.8 6.4 7S16 20.2 12 20.2 5.6 15 5.6 10.8 8 3.8 12 3.8ZM9.6 10v1M14.4 10v1M9.8 15c1.4 1 3 1 4.4 0M2 12h1.4M20.6 12H22"/></symbol>
+    <symbol id="i-finger" viewBox="0 0 24 24"><path d="M5.3 16.8c.8-1.7 1.2-3.4 1.2-5.2a5.5 5.5 0 0 1 11 0c0 2.6-.3 4.8-.9 6.8M9.4 19.6c1.1-2.4 1.6-5.1 1.6-8a1 1 0 0 1 2 0c0 3.3-.5 6.2-1.4 8.8M3.6 11.6a8.4 8.4 0 0 1 14-6.2M20.2 9.4c.3 1.8.2 3.4 0 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7.5 10.5h9a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18v-5a2.5 2.5 0 0 1 2.5-2.5ZM8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M9.2 2.8h5.6A2.2 2.2 0 0 1 17 5v14a2.2 2.2 0 0 1-2.2 2.2H9.2A2.2 2.2 0 0 1 7 19V5a2.2 2.2 0 0 1 2.2-2.2ZM10.8 18.3h2.4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path class="i-f" d="M4 10.6 12 4l8 6.6V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 10.6 12 4l8 6.6V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-loans" viewBox="0 0 24 24"><path d="M4 8.5h14.5M15 5l3.5 3.5L15 12M20 15.5H5.5M9 12l-3.5 3.5L9 19"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><path class="i-f" d="M3.5 13h17v5.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M4.5 8h15a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8.5 8V6A1.5 1.5 0 0 1 10 4.5h4A1.5 1.5 0 0 1 15.5 6v2M3.5 13h17"/></symbol>
+    <symbol id="i-me" viewBox="0 0 24 24"><path class="i-f" d="M12 11.8a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6ZM4.8 20c.6-3.5 3.5-5.4 7.2-5.4s6.6 1.9 7.2 5.4z"/><path d="M12 11.8a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6ZM4.8 20c.6-3.5 3.5-5.4 7.2-5.4s6.6 1.9 7.2 5.4"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5M7.5 12h9"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path class="i-f" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M20 20h-3M14 20v.01M20 17v3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M15.5 17.5h-9v-9"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24"><path class="i-f" d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></symbol>
+    <symbol id="i-market" viewBox="0 0 24 24"><path class="i-f" d="M5 4h14l1.5 4.7a2.8 2.8 0 0 1-5.6.3 2.9 2.9 0 0 1-5.8 0 2.8 2.8 0 0 1-5.6-.3z"/><path d="M4.5 11v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8M5 4h14l1.5 4.7a2.8 2.8 0 0 1-5.6.3 2.9 2.9 0 0 1-5.8 0 2.8 2.8 0 0 1-5.6-.3zM10 20v-5h4v5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path class="i-f" d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z"/><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM12 7.3V12l3.2 2"/></symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24"><path class="i-f" d="M3.5 6.5h17v11h-17z"/><path d="M3.5 6.5h17v11h-17zM12 14.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM6.7 12h.01M17.3 12h.01"/></symbol>
+    <symbol id="i-tax" viewBox="0 0 24 24"><path class="i-f" d="M7.5 9.7a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4ZM16.5 18.7a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/><path d="M18 6 6 18M7.5 9.7a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4ZM16.5 18.7a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path class="i-f" d="M6.4 7.5h13.1L17.6 15H8z"/><path d="M3.5 4.5h2.2L8 15h9.6l1.9-7.5H6.4M9.5 19.5h.01M16.5 19.5h.01"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><path class="i-f" d="M6.5 3.5h11a1 1 0 0 1 1 1V9h-13V4.5a1 1 0 0 1 1-1Z"/><path d="M6.5 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1ZM8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3M8.5 17.5h3.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path class="i-f" d="M5.5 12.5h3V20h-3zM10.5 7.5h3V20h-3zM15.5 11h3v9h-3z"/><path d="M4 20h16M7 16.5v-4M12 16.5v-9M17 16.5V11"/></symbol>
+    <symbol id="i-slip" viewBox="0 0 24 24"><path class="i-f" d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1ZM13.5 3.5V8H18M9 12.5h6M9 16h4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-2.9 7.6-7 9-4.1-1.4-7-4.5-7-9V6zM9 12l2.2 2.2 4-4.2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12.5 19V5L7.5 9.5zM16 9.2a4 4 0 0 1 0 5.6M18.6 6.5a7.7 7.7 0 0 1 0 11"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h8M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-shut" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.3 4.2 8.7-9"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM15.5 15.5 20 20"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l.9-3.8L15.8 5.3a1.5 1.5 0 0 1 2.1 0l.8.8a1.5 1.5 0 0 1 0 2.1L8.8 18.1zM14 7.2l2.8 2.8"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5V4h10v4.5M7 16.5H4.5v-7a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v7H17M7 13.5h10V20H7z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M5 11.5h14V20H5zM3.5 7.5h17v4h-17zM12 7.5V20M12 7.5C10.5 4 7 3.5 7 5.7c0 1.2 1.5 1.8 5 1.8ZM12 7.5c1.5-3.5 5-4 5-1.8 0 1.2-1.5 1.8-5 1.8Z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path class="i-f" d="M9 11.7a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM3 19c.5-3.2 2.9-4.9 6-4.9s5.5 1.7 6 4.9z"/><path d="M9 11.7a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM3 19c.5-3.2 2.9-4.9 6-4.9s5.5 1.7 6 4.9M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.7 14.5c1.9.7 3 2.3 3.3 4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 5.5h10.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3.5 12zM11.5 9.5l5 5M16.5 9.5l-5 5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4M8 7.5 12 3.8l4 3.7M7.5 11H5.5v9h13v-9h-2"/></symbol>
+    <symbol id="i-day" viewBox="0 0 24 24"><path class="i-f" d="M4.5 6h15v4.5h-15z"/><path d="M4.5 6h15v14h-15zM4.5 10.5h15M8.5 3.5V7M15.5 3.5V7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path class="i-f" d="M4 17l5.5-5.5 3.5 3.5L20 8v12H4z"/><path d="M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5"/></symbol>
+  </svg>
+  <noscript><p class="noscript">Rondo braucht JavaScript. Rondo needs JavaScript.</p></noscript>
+  <main id="lock" class="lock" hidden>
+    <div class="lock-top">
+    <div class="lock-brand">
+      <svg class="mark big" viewBox="0 0 100 100" aria-hidden="true"><rect class="m-t" width="100" height="100" rx="25"/><path class="m-l" d="M22.5 79V44.5A29 29 0 1 1 71.5 65.5L58.8 56.5A14 14 0 1 0 37.5 44.5V79A7.5 7.5 0 0 1 22.5 79Z"/><path class="m-c" d="M57.4 60.4L75.4 73.4A7.5 7.5 0 0 1 66.6 85.6L48.6 72.6A7.5 7.5 0 0 1 57.4 60.4Z"/></svg>
+      <h1 class="wordmark"><span class="sr-only">Rondo</span><svg class="word" viewBox="0 7 258 80" aria-hidden="true"><use href="#i-word"/></svg></h1>
+      <p class="tag" data-t="Leihen. Zahlen. Zurückgeben.|Lend. Pay. Give back."></p>
+      <div class="pitch" translate="no">
+        <h2 data-t="Geld leihen unter Menschen, die sich vertrauen.|Lending between people who trust each other."></h2>
+        <p data-t="Diesen Monat übrig, nächsten Monat knapp? Leihen Sie sich gegenseitig Geld, mit fairen Zinsen für genau die Tage, die es dauert.|Money left over this month, short the next? Lend to each other, with fair interest for exactly the days it takes."></p>
+        <ul class="pitch-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="Höchstens 12 Prozent im Jahr, nie Zinsen auf Zinsen|12 percent a year at most, never interest on interest"></span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="Im Geschäft 30 Tage Zeit zum Bezahlen, kostenlos|30 days to pay in shops, free of charge"></span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="Bezahlt wird mit PayPal, Rondo hält kein Geld|Paid with PayPal, Rondo holds no money"></span></li></ul>
+        <p class="pitch-do"><a class="btn light big" id="demoBtn" href="?demo" data-t="Demo ansehen|Try the demo"></a>
+        <button class="link on-blue" type="button" id="tryCalcBtn" data-t="Gehaltsrechner ohne Anmeldung|Salary calculator, no account needed"></button></p>
+      </div>
+    </div>
+    <div class="lock-panel panel">
+      <div id="notConfigured" class="stack" hidden>
+        <p class="lead">Almost there. Add your Supabase project URL and key to <b>config.js</b>, then reload. The README walks you through it.</p>
+      </div>
+      <div id="loadFailed" class="stack" hidden>
+        <p class="lead">Rondo couldn't load. Check your internet connection, then try again.</p>
+        <button class="btn primary" type="button" id="retryBtn">Try again</button>
+      </div>
+      <form id="resetForm" class="stack" hidden>
+        <p class="lead">Enter your email and we'll send you a code to set a new password.</p>
+        <label>Email <input name="email" type="email" required autocomplete="username" inputmode="email" autocapitalize="off"></label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit">Send code</button>
+        <button class="link" type="button" data-show="signInForm">Back to sign in</button>
+      </form>
+      <form id="verifyForm" class="stack" hidden novalidate>
+        <p class="lead">Enter the code we emailed you.</p>
+        <label>Code <input name="code" class="code-input" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" autocapitalize="off"></label>
+        <div class="recovery-only stack">
+          <label>New password <span class="opt">8+ characters, letters and numbers</span> <input name="password" type="password" autocomplete="new-password" minlength="8"></label>
+          <label>Type it again <input name="password2" type="password" autocomplete="new-password" minlength="8"></label>
+        </div>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit">Confirm</button>
+        <div class="link-row">
+          <button class="link" type="button" id="resendBtn">Send a new code</button>
+          <button class="link" type="button" id="verifyBack">Use a different email</button>
+        </div>
+      </form>
+      <form id="mfaForm" class="stack" hidden novalidate>
+        <p class="lead">Two-step sign-in is on. Open your authenticator app and enter the 6-digit code for Rondo.</p>
+        <label>Authenticator code <input name="code" class="code-input" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocapitalize="off"></label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit">Verify</button>
+        <button class="link" type="button" id="mfaCancel">Lost your authenticator? Sign out</button>
+      </form>
+      <form id="newPassForm" class="stack" hidden>
+        <p class="lead">Choose a new password.</p>
+        <label>New password <span class="opt">8+ characters, letters and numbers</span> <input name="password" type="password" required autocomplete="new-password" minlength="8"></label>
+        <label>Type it again <input name="password2" type="password" required autocomplete="new-password" minlength="8"></label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit">Save new password</button>
+      </form>
+      <form id="signInForm" class="stack" hidden>
+        <p class="lead">Sign in to see your loans and shifts on any device.</p>
+        <label>Email <input name="email" type="email" required autocomplete="username" inputmode="email" autocapitalize="off"></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password" minlength="6"></label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit">Sign in</button>
+        <div class="link-row">
+          <button class="link" type="button" data-show="resetForm">Forgot password?</button>
+          <button class="link" type="button" data-show="signUpForm">Create an account</button>
+        </div>
+      </form>
+      <form id="signUpForm" class="stack" hidden>
+        <p class="lead">Create your free account. We'll email you a code to confirm it's you.</p>
+        <label>Email <input name="email" type="email" required autocomplete="username" inputmode="email" autocapitalize="off"></label>
+        <label>Password <span class="opt">8+ characters, letters and numbers</span> <input name="password" type="password" required autocomplete="new-password" minlength="8"></label>
+        <label>Type it again <input name="password2" type="password" required autocomplete="new-password" minlength="8"></label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit">Create account</button>
+        <button class="link" type="button" data-show="signInForm">Already have an account? Sign in</button>
+      </form>
+      <form id="profileForm" class="stack" hidden novalidate>
+        <p class="lead" data-t="Fast fertig. Wie möchten Sie Rondo nutzen?|Nearly done. How would you like to use Rondo?"></p>
+        <div class="kinds" id="kindPick" role="radiogroup" translate="no"></div>
+        <label><span data-t="Ihr Name, wie Freunde Sie kennen|Your name, as friends know you"></span> <input name="name" autocomplete="name" maxlength="40" required></label>
+        <label id="shopRow"><span data-t="Name des Geschäfts|Name of the business"></span> <input name="shop" autocomplete="organization" maxlength="60"></label>
+        <label><span data-t="Ihr PayPal.Me-Name|Your PayPal.Me name"></span> <span class="opt" data-t="Damit andere Ihnen zurückzahlen können. Geht auch später.|So others can pay you back. You can add it later."></span> <input name="paypal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="paypal.me/"></label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary" type="submit" data-t="Los geht es|Get started"></button>
+        <button class="link" type="button" data-signout>Not you? Sign out</button>
+      </form>
+    </div>
+    </div>
+    <div class="land" id="land" translate="no">
+      <section class="land-does" aria-labelledby="doesTitle">
+        <div class="land-phone" id="stage"></div>
+        <div>
+          <h2 id="doesTitle" data-t="So funktioniert es|How it works"></h2>
+          <dl>
+            <div><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><dt data-t="Unter Freunden|Between friends"></dt><dd data-t="Eine Person hat diesen Monat etwas übrig, eine andere braucht es. Beide sehen denselben Betrag, denselben Zinssatz und jeden Tag denselben Stand.|One person has something left this month, another needs it. Both see the same amount, the same rate and the same balance every day."></dd></div>
+            <div><svg class="ic" aria-hidden="true"><use href="#i-day"/></svg><dt data-t="Zinsen nur für die Tage|Interest only for the days"></dt><dd data-t="Zurückzahlen geht jederzeit, nach fünf Tagen oder fünf Monaten. Nie Zinsen auf Zinsen und nie mehr als 12 Prozent im Jahr.|Pay back whenever you like, after five days or five months. Never interest on interest, and never more than 12 percent a year."></dd></div>
+            <div><svg class="ic" aria-hidden="true"><use href="#i-market"/></svg><dt data-t="Im Geschäft|In shops"></dt><dd data-t="Das Geschäft zeigt einen Code, der Kunde zahlt sofort oder in 30 Tagen. Bis dahin kostet es nichts.|The shop shows a code, the customer pays now or in 30 days. Until then it costs nothing."></dd></div>
+            <div><svg class="ic" aria-hidden="true"><use href="#i-pay"/></svg><dt data-t="Gezahlt wird mit PayPal|Paid with PayPal"></dt><dd data-t="Rondo hält kein Geld. PayPal öffnet sich mit dem richtigen Betrag, und die andere Seite bestätigt den Eingang.|Rondo holds no money. PayPal opens with the right amount, and the other side confirms that it arrived."></dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="land-data" aria-labelledby="dataTitle">
+        <h2 id="dataTitle" data-t="Ihre Daten bleiben bei Ihnen|Your data stays with you"></h2>
+        <p data-t="Nur die beiden Seiten eines Geschäfts sehen es. Keine Werbung, keine Weitergabe, kein Verkauf von Daten. Schichten, Lohn und Steuern sieht niemand außer Ihnen.|Only the two sides of a deal can see it. No ads, no passing on, no selling of data. Nobody but you sees your shifts, pay and tax."></p>
+        <p><a class="link" href="legal.html#sicherheit" data-t="So sind Ihre Daten geschützt|How your data is protected"></a></p>
+      </section>
+    </div>
+    <footer class="legal-foot"><span dir="ltr">© 2026 Uttam Muthukrishnan</span><a href="legal.html#impressum">Legal notice</a><a href="legal.html#datenschutz">Privacy</a><button type="button" class="lang-btn" data-languages data-tl="Sprache|Language" translate="no"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-lang-now></span></button></footer>
+  </main>
+  <div id="app" class="app" hidden>
+    <header class="topline">
+      <span class="topline-mark"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="m-t" width="100" height="100" rx="25"/><path class="m-l" d="M22.5 79V44.5A29 29 0 1 1 71.5 65.5L58.8 56.5A14 14 0 1 0 37.5 44.5V79A7.5 7.5 0 0 1 22.5 79Z"/><path class="m-c" d="M57.4 60.4L75.4 73.4A7.5 7.5 0 0 1 66.6 85.6L48.6 72.6A7.5 7.5 0 0 1 57.4 60.4Z"/></svg><svg class="word" viewBox="0 7 258 80" aria-hidden="true"><use href="#i-word"/></svg></span>
+      <h1 id="pageTitle" translate="no"></h1>
+      <div class="topline-do">
+        <span class="sync" id="syncPill" data-state="ok" title="Sync status"><i></i><span>Synced</span></span>
+        <button class="glass-btn bell" id="noticeBtn" type="button" translate="no" hidden><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><b></b></button>
+        <button class="glass-btn" id="hideAmountsBtn" type="button" aria-pressed="false" aria-label="Hide amounts" title="Hide amounts"><svg class="i-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a17 17 0 0 1-3 3.8M6.6 6.7C4 8.4 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+        <button type="button" class="glass-btn" data-ask=""><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></button>
+      </div>
+    </header>
+    <div class="topbars">
+      <div class="fail-bar" id="failBar" role="alert" hidden>
+        <p id="failMsg"></p>
+        <div class="fail-actions">
+          <button class="btn" type="button" id="failRetry">Try again</button>
+          <button class="btn ghost" type="button" id="failDiscard">Discard</button>
+        </div>
+      </div>
+      <div class="alert-bar" id="signInAlert" role="alert" hidden>
+        <p id="signInAlertMsg"></p>
+        <p class="small-print">Not you? Change your password and use Sign out everywhere in Settings.</p>
+        <div class="btn-row">
+          <button class="btn primary small" type="button" id="signInAlertOk">It was me</button>
+          <button class="btn ghost small" type="button" id="signInAlertReview">Review security</button>
+        </div>
+      </div>
+      <div class="install-tip" id="installTip" hidden>
+        <p><span data-t="Rondo auf den Home-Bildschirm legen: Tippen Sie auf|Add Rondo to your Home Screen: tap"></span> <b data-t="Teilen|Share"></b> <svg aria-label="Share" viewBox="0 0 24 24" width="16" height="16"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-t="und dann auf|then"></span> <b data-t="Zum Home-Bildschirm|Add to Home Screen"></b></p>
+        <button class="btn ghost" type="button" id="installTipClose">Got it</button>
+      </div>
+    </div>
+    <main class="pager" id="main" tabindex="-1">
+      <section class="page" id="p-home" data-page="home" aria-labelledby="pageTitle"><div class="page-in">
+        <div class="hello"><h2 id="hello"></h2><p id="helloDay"></p></div>
+        <div id="homeBox" translate="no"></div>
+      </div></section>
+      <section class="page" id="p-loans" data-page="loans" aria-labelledby="pageTitle">
+        <div class="subs" data-for="loans" role="tablist" translate="no"><button type="button" role="tab" id="t-mine" aria-controls="s-mine" data-sub="mine" data-t="Laufend|Running"></button><button type="button" role="tab" id="t-past" aria-controls="s-past" data-sub="past" data-t="Verlauf|Activity"></button><button type="button" role="tab" id="t-market" aria-controls="s-market" data-sub="market" data-t="Markt|Market"></button></div>
+        <div class="subpager" id="loansPager" translate="no">
+          <section class="sub" id="s-mine" role="tabpanel" aria-labelledby="t-mine" data-sub="mine"><div class="sub-in one" id="mineBox"></div></section>
+          <section class="sub" id="s-past" role="tabpanel" aria-labelledby="t-past" data-sub="past"><div class="sub-in one" id="pastBox"></div></section>
+          <section class="sub" id="s-market" role="tabpanel" aria-labelledby="t-market" data-sub="market"><div class="sub-in one" id="marketBox"></div></section>
+        </div>
+      </section>
+      <section class="page" id="p-work" data-page="work" aria-labelledby="pageTitle">
+        <div class="subs" data-for="work" role="tablist" translate="no"><button type="button" role="tab" id="t-shifts" aria-controls="s-shifts" data-sub="shifts" data-t="Schichten|Shifts"></button><button type="button" role="tab" id="t-pay" aria-controls="s-pay" data-sub="pay" data-t="Lohn|Wages"></button><button type="button" role="tab" id="t-calc" aria-controls="s-calc" data-sub="calc" data-t="Rechner|Calculator"></button><button type="button" role="tab" id="t-tax" aria-controls="s-tax" data-sub="tax" data-t="Steuern|Tax"></button><button type="button" role="tab" id="t-spending" aria-controls="s-spending" data-sub="spending" data-t="Ausgaben|Spending"></button><button type="button" role="tab" id="t-ahead" aria-controls="s-ahead" data-sub="ahead" data-t="Planung|Planning"></button></div>
+        <div class="subpager" id="workPager">
+          <section class="sub" data-tools id="s-shifts" role="tabpanel" aria-labelledby="t-shifts" data-sub="shifts"><div class="sub-in">
+            <section class="panel nojob" id="noJob" translate="no" hidden></section>
+            <section class="clock panel" id="clock" aria-label="Clock">
+              <div class="clock-text">
+                <span class="label" id="clockStatus" aria-live="polite">You're off the clock.</span>
+                <span class="clock-timer" id="clockTimer" role="timer" hidden>0:00:00</span>
+                <span class="clock-earned" id="clockEarned" hidden><b id="clockEarnedSum" role="img"></b> <span>earned so far</span></span>
+                <small id="breakSum" hidden></small>
+                <div class="job-pick" id="clockJobs" role="radiogroup" aria-label="Job to clock in to" hidden></div>
+              </div>
+              <div class="clock-do"><button class="btn primary big" id="clockBtn" type="button">Clock in</button><button class="btn big" id="breakBtn" type="button" hidden><span>Start break</span></button></div>
+            </section>
+            <button class="pill" id="addShiftBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Log a shift</span></button>
+            <section class="cal-panel panel" id="month" aria-labelledby="monthTitle">
+            <div class="month-head">
+              <button class="glass-btn" id="prevMonth" type="button" aria-label="Previous month">‹</button>
+              <h2 class="month-title" id="monthTitle">Month</h2>
+              <button class="glass-btn" id="nextMonth" type="button" aria-label="Next month">›</button>
+              <button class="glass-pill" id="todayBtn" type="button">Today</button>
+            </div>
+            <div class="cal" id="cal">
+              <div class="cal-week" id="calWeek" aria-hidden="true" translate="no"></div>
+              <div class="cal-days" id="calDays" role="group" aria-label="Days of the month"></div>
+            </div>
+            <p class="cal-hint">Tap a day to log a shift. An orange dot marks a payday.</p>
+            <div class="bubbles" id="byJob" hidden></div>
+          </section>
+            <section class="log panel" id="shifts" aria-labelledby="logTitle">
+          <div class="log-head"><h3 id="logTitle">Shifts in <span id="logMonth"></span></h3><p class="shift-sum" id="shiftSum"></p></div>
+          <div class="job-pick shift-tabs" id="shiftTabs" role="radiogroup" aria-label="Show shifts from" hidden></div>
+          <div class="track-scale" id="trackScale" aria-hidden="true" translate="no"><span><i>0:00</i><i>6:00</i><i>12:00</i><i>18:00</i><i>24:00</i></span></div>
+          <ol class="shift-list" id="shiftList"></ol>
+          <button class="btn ghost shift-more" id="shiftMore" type="button" hidden></button>
+          <p class="empty" id="emptyLog" hidden>No shifts this month yet. Clock in when you start, or tap a day in the calendar to add one.</p>
+        </section>
+            <section class="stats panel" aria-label="Month totals">
+                <div class="stat main"><span class="label">Earned this month, before tax</span><b id="sumPay" class="amount">0</b>
+                  <div class="goal-bar" id="goalBar" aria-hidden="true" hidden><i></i></div>
+                  <div class="goal-row"><span id="goalText"></span><button class="link" type="button" id="goalBtn">Set a goal for the month</button></div>
+                </div>
+                <div class="stat"><span class="label">Hours</span><b id="sumHours">0</b></div>
+                <div class="stat"><span class="label">Shifts</span><b id="sumShifts">0</b></div>
+                <div class="stat"><span class="label">Days worked</span><b id="sumDays">0</b></div>
+                <div class="stat"><span class="label">Days off</span><b id="sumOff">0</b></div>
+              </section>
+          </div></section>
+          <section class="sub" data-tools id="s-pay" role="tabpanel" aria-labelledby="t-pay" data-sub="pay"><div class="sub-in">
+            <section class="next-pay" id="nextPay" aria-labelledby="npLabel">
+            <h2 class="np-label" id="npLabel">Next payday</h2>
+            <b id="npAmount" class="amount"></b>
+            <p class="np-when" id="npWhen"></p>
+            <div class="runway" id="npRunway" aria-hidden="true" hidden></div>
+            <button class="btn on-hero" id="npSetup" type="button" hidden>Show my take-home pay</button>
+          </section>
+            <section class="paydays panel" id="paydays" aria-labelledby="paydaysTitle">
+            <div class="log-head"><h3 id="paydaysTitle">Paydays</h3></div>
+            <ol class="payday-list" id="paydayList"></ol>
+            <p class="empty" id="paydayEmpty" hidden>Nothing to be paid yet. Log a shift or clock in, and what you've earned shows here by payday.</p>
+            <p class="small-print payday-note" id="paydayNote"></p>
+          </section>
+            <section class="slips panel" id="slips" aria-labelledby="slipsTitle" translate="no" hidden></section>
+            <section class="earn panel" id="earn" aria-labelledby="earnTitle">
+              <div class="log-head"><h3 id="earnTitle">How the month adds up</h3><ul class="legend" id="earnLegend"><li class="l-now"><i></i><span></span></li><li class="l-prev"><i></i><span></span></li></ul></div>
+              <p class="earn-say" id="earnSay"></p>
+              <div class="earn-plot" id="earnPlot" role="img"></div>
+            </section>
+            <section class="inv panel" id="invoices" aria-labelledby="invoicesTitle" translate="no" hidden></section>
+            <section class="trend panel" id="trend" aria-labelledby="trendTitle" hidden>
+            <div class="log-head"><h3 id="trendTitle">Six months at a glance</h3></div>
+            <div class="bars" id="trendBars" role="group" aria-label="Pay per month"></div>
+            <p class="small-print" id="trendNote"></p>
+          </section>
+          </div></section>
+          <section class="sub" data-tools id="s-calc" role="tabpanel" aria-labelledby="t-calc" data-sub="calc"><div class="sub-in one" id="salaryBox" translate="no"></div></section>
+          <section class="sub" data-tools id="s-tax" role="tabpanel" aria-labelledby="t-tax" data-sub="tax"><div class="sub-in">
+            <section class="panel taxcard" id="taxCard" aria-labelledby="taxCardTitle" translate="no"></section>
+            <button class="pill" id="taxBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 8h.01M16 16h.01"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg><span data-t="Steuerangaben und Zahltage ändern|Change tax details and paydays"></span></button>
+            <section class="limits panel" id="limits" aria-labelledby="limitsTitle" hidden>
+                <div class="log-head"><h3 id="limitsTitle">Your limits</h3></div>
+                <ul class="limit-list" id="limitList"></ul>
+              </section>
+            <section class="ask-panel panel" id="askPanel" aria-labelledby="askPanelTitle" translate="no">
+            <h2 id="askPanelTitle"></h2>
+            <p id="askPanelText"></p>
+            <div class="ask-panel-tries" id="askPanelTries"></div>
+          </section>
+          </div></section>
+          <section class="sub" data-tools id="s-spending" role="tabpanel" aria-labelledby="t-spending" data-sub="spending"><div class="sub-in">
+            <div class="money" id="money" hidden>
+              <section class="spend panel" id="spend" aria-labelledby="spendTitle" translate="no" hidden></section>
+              <section class="cats panel" id="cats" aria-labelledby="catsTitle" translate="no" hidden></section>
+            </div>
+          </div></section>
+          <section class="sub" data-tools id="s-ahead" role="tabpanel" aria-labelledby="t-ahead" data-sub="ahead"><div class="sub-in">
+            <div class="plan" id="plan" hidden>
+              <section class="fore panel" id="forecast" aria-labelledby="forecastTitle" translate="no" hidden></section>
+              <section class="panel rows" id="tools" aria-labelledby="toolsTitle" translate="no" hidden></section>
+            </div>
+          </div></section>
+        </div>
+      </section>
+      <section class="page" id="p-me" data-page="me" aria-labelledby="pageTitle">
+        <div class="subs" data-for="me" role="tablist" translate="no"><button type="button" role="tab" id="t-profile" aria-controls="s-profile" data-sub="profile" data-t="Profil|Profile"></button><button type="button" role="tab" id="t-settings" aria-controls="s-settings" data-sub="settings" data-t="Einstellungen|Settings"></button></div>
+        <div class="subpager" id="mePager" translate="no">
+          <section class="sub" id="s-profile" role="tabpanel" aria-labelledby="t-profile" data-sub="profile"><div class="sub-in one" id="meBox"></div></section>
+          <section class="sub" id="s-settings" role="tabpanel" aria-labelledby="t-settings" data-sub="settings"><div class="sub-in">
+        <section class="panel rows" aria-labelledby="setApp">
+          <h3 id="setApp" data-t="App|App"></h3>
+          <button type="button" class="set-row" data-languages><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><b data-t="Sprache|Language"></b><small data-lang-now></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="noticesBtn"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span><b data-t="Mitteilungen|Notifications"></b><small data-t="Was Rondo Ihnen meldet|What Rondo tells you"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" data-theme-switch aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b data-t="Dunkles Design|Dark design"></b><small data-t="Angenehmer bei wenig Licht|Easier on the eyes in low light"></small></span><i class="toggle" aria-hidden="true"></i></button>
+          <button type="button" class="set-row" id="soundBtn" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span><b data-t="Ton nach einer Zahlung|Sound after a payment"></b><small data-t="Leise, und stumm wie Ihr Handy|Soft, and silent when your phone is"></small></span><i class="toggle" aria-hidden="true"></i></button>
+        </section>
+        <section class="panel rows" aria-labelledby="setSafe">
+          <h3 id="setSafe" data-t="Sicherheit und Datenschutz|Security and privacy"></h3>
+          <button type="button" class="set-row" id="securityBtn"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b data-t="Sicherheit|Security"></b><small id="securityNow"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" data-settings="access"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b data-t="Anmeldung und Passwort|Sign-in and password"></b><small data-t="Zweistufige Anmeldung, Geräte, Konto löschen|Two-step sign-in, devices, delete the account"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <a class="set-row" href="legal.html#sicherheit"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span><b data-t="So sind Ihre Daten geschützt|How your data is protected"></b></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a>
+        </section>
+        <section class="panel rows" aria-labelledby="setWork">
+          <h3 id="setWork" data-t="Arbeit und Daten|Work and data"></h3>
+          <button type="button" class="set-row" data-settings="jobs"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg><span><b data-t="Name und Jobs|Name and jobs"></b><small data-t="Stundenlohn und Währung|Hourly pay and currency"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" data-settings="data"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><b data-t="Daten und Export|Data and export"></b><small data-t="Stundenzettel, CSV, Kalender|Timesheet, CSV, calendar"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </section>
+        <section class="panel rows" aria-labelledby="helpTitle">
+          <h3 id="helpTitle" data-t="Hilfe und Rechtliches|Help and legal"></h3>
+          <button type="button" class="set-row" data-ask=""><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b data-t="Rondo fragen|Ask Rondo"></b><small data-t="Geprüfte Antworten mit Quelle|Checked answers with their source"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <a class="set-row" href="legal.html#datenschutz"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span><b data-t="Datenschutz und Impressum|Privacy and legal notice"></b></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <button type="button" class="set-row" id="topSignOutBtn"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span><b data-t="Abmelden|Sign out"></b></span></button>
+        </section>
+        <footer class="app-foot"><span dir="ltr">© 2026 Uttam Muthukrishnan. Rondo</span></footer>
+          </div></section>
+        </div>
+      </section>
+    </main>
+    <nav class="tabs" id="tabs" translate="no" data-tl="Bereiche|Sections">
+      <i class="tab-at" aria-hidden="true"></i>
+      <button type="button" data-tab="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-t="Start|Home"></span></button>
+      <button type="button" data-tab="loans"><svg class="ic" aria-hidden="true"><use href="#i-loans"/></svg><span data-t="Leihen|Loans"></span><b class="dot" hidden></b></button>
+      <button type="button" class="tab-scan" id="scanBtn"><i><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg></i><span data-t="Scannen|Scan"></span></button>
+      <button type="button" data-tab="work"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg><span data-t="Arbeit|Work"></span></button>
+      <button type="button" data-tab="me"><svg class="ic" aria-hidden="true"><use href="#i-me"/></svg><span data-t="Ich|Me"></span></button>
+    </nav>
+  </div>
+  <dialog id="lendDialog" class="sheet" aria-labelledby="lendTitle" translate="no">
+    <div class="win-head"><button class="btn icon win-back" type="button" id="lendBack" data-tl="Zurück|Back" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h3 id="lendTitle" tabindex="-1"></h3><button class="btn icon" type="button" data-close id="lendClose" data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <div class="win-body" id="lendBody"></div>
+  </dialog>
+  <dialog id="shiftDialog" data-tools class="sheet" aria-labelledby="shiftDialogTitle">
+    <div class="win-head"><h3 id="shiftDialogTitle" tabindex="-1" autofocus>Log a shift</h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <form id="shiftForm" class="win-body" method="dialog">
+      <div class="quick-picks" id="shiftQuickBox" hidden><span class="label" id="quickLabel">Your usual shifts</span><div class="job-pick" id="shiftQuick" role="group" aria-labelledby="quickLabel"></div></div>
+      <div class="job-pick" id="shiftJobs" role="radiogroup" aria-label="Job" hidden></div>
+      <label>Date <input name="date" type="date" required min="2000-01-01" max="2100-12-31"></label>
+      <div class="row2 keep">
+        <label>Start <input name="start" type="time" required></label>
+        <label>End <input name="end" type="time" required></label>
+      </div>
+      <div class="row2 keep">
+        <label>Unpaid break (min) <input name="breakMin" type="number" min="0" max="1440" step="1" value="0" inputmode="numeric"></label>
+        <label>Rate <input name="rate" type="number" min="0" max="100000" step="0.01" required inputmode="decimal"></label>
+      </div>
+      <label>Note <span class="opt">optional</span> <input name="note" maxlength="120" placeholder="e.g. closing shift"></label>
+      <p class="preview" id="shiftPreview"></p>
+      <p class="warn" id="shiftWarn" role="status" hidden></p>
+      <div class="law" id="lawHint" role="status" hidden><p id="lawText"></p><button class="btn ghost small" type="button" id="lawFix"></button></div>
+      <p class="error" role="alert" id="shiftError"></p>
+      <div class="foot">
+        <button class="btn primary" type="submit">Save shift</button>
+        <button class="btn ghost" type="button" id="repeatShiftBtn" hidden>Repeat</button>
+        <button class="btn danger" type="button" id="deleteShiftBtn" hidden>Delete</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="goalDialog" data-tools class="sheet half" aria-labelledby="goalTitle">
+    <div class="win-head"><h3 id="goalTitle" tabindex="-1">Your goal for the month</h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <form id="goalForm" class="win-body" method="dialog">
+      <p class="small-print">How much would you like to earn in a month, before tax? The bar under your monthly pay fills up as you get closer.</p>
+      <label><span>Goal (<span id="goalCur" translate="no">EUR</span>)</span> <input name="amount" type="number" inputmode="decimal" min="0" max="100000" step="0.01" autocomplete="off" autofocus></label>
+      <div class="foot">
+        <button class="btn primary" type="submit">Save goal</button>
+        <button class="btn danger" type="button" id="goalDel" hidden>Remove goal</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dayDialog" data-tools class="sheet half" aria-labelledby="dayTitle">
+    <div class="win-head"><h3 id="dayTitle" tabindex="-1" autofocus>Day</h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <div class="win-body">
+      <ol class="shift-list" id="dayList"></ol>
+      <p class="preview" id="dayTotal"></p>
+      <div class="foot"><button class="btn primary" type="button" id="dayAddBtn">Add another shift</button></div>
+    </div>
+  </dialog>
+  <dialog id="taxDialog" data-tools class="sheet" aria-labelledby="taxTitle">
+    <div class="win-head"><h3 id="taxTitle" tabindex="-1" autofocus>Tax &amp; pay setup</h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <form id="taxForm" class="win-body" method="dialog" novalidate>
+      <p class="small-print" id="taxRatesInfo">Loading this year's rates&hellip;</p>
+      <h4>About you</h4>
+      <label class="check"><input type="checkbox" name="german"> Show my take-home pay after German tax and insurance</label>
+      <div class="stack" id="taxPersonal">
+        <p class="small-print">A few questions about your life. Rondo works out your tax class and the rest for you. Nothing here leaves this device.</p>
+        <fieldset class="q-group">
+          <legend>Are you married or in a registered civil partnership?</legend>
+          <div class="seg-choice">
+            <label><input type="radio" name="married" value="no"> No</label>
+            <label><input type="radio" name="married" value="yes"> Yes</label>
+          </div>
+        </fieldset>
+        <fieldset class="q-group" data-if="married">
+          <legend>Does your spouse or partner also earn money?</legend>
+          <div class="seg-choice">
+            <label><input type="radio" name="partnerWorks" value="no"> No</label>
+            <label><input type="radio" name="partnerWorks" value="yes"> Yes</label>
+          </div>
+        </fieldset>
+        <fieldset class="q-group" data-if="partner">
+          <legend>Who earns more?</legend>
+          <div class="seg-choice">
+            <label><input type="radio" name="share" value="0.7"> Me, clearly</label>
+            <label><input type="radio" name="share" value="0.5"> About the same</label>
+            <label><input type="radio" name="share" value="0.3"> My partner, clearly</label>
+          </div>
+        </fieldset>
+        <fieldset class="q-group" data-if="single">
+          <legend>Does a child live with you whom you raise on your own?</legend>
+          <div class="seg-choice">
+            <label><input type="radio" name="singleParent" value="no"> No</label>
+            <label><input type="radio" name="singleParent" value="yes"> Yes</label>
+          </div>
+        </fieldset>
+        <div class="suggest" id="classSuggest" aria-live="polite">
+          <b id="classSuggestTitle"></b>
+          <p id="classSuggestWhy"></p>
+        </div>
+        <details class="manual" id="classManualBox">
+          <summary>My payslip shows a different tax class</summary>
+          <div class="stack">
+            <label>Tax class on my payslip
+              <select name="taxClass">
+                <option value="">Use the suggestion</option>
+                <option value="1">I</option>
+                <option value="2">II</option>
+                <option value="3">III</option>
+                <option value="4">IV</option>
+                <option value="5">V</option>
+              </select>
+            </label>
+            <p class="small-print">Your payslip (Lohnabrechnung) shows it as "StKl" or "Steuerklasse". The class your employer uses is the one that counts.</p>
+          </div>
+        </details>
+        <div class="row2 keep">
+          <label>Your age <input name="age" type="number" inputmode="numeric" min="14" max="99" step="1" autocomplete="off"></label>
+          <label>Where you live
+            <select name="state" id="taxState"></select>
+          </label>
+        </div>
+        <div class="row2 keep">
+          <label>Children <input name="children" type="number" inputmode="numeric" min="0" max="20" step="1"></label>
+          <label>Of them under 25 <input name="under25" type="number" inputmode="numeric" min="0" max="20" step="1" placeholder="All"></label>
+        </div>
+        <fieldset class="q-group">
+          <legend>Are you a member of a church that collects church tax?</legend>
+          <p class="small-print">For example the Catholic or Protestant church, or a Jewish community. If you've left the church officially, choose No.</p>
+          <div class="seg-choice">
+            <label><input type="radio" name="church" value="no"> No</label>
+            <label><input type="radio" name="church" value="yes"> Yes</label>
+          </div>
+        </fieldset>
+        <label>Your health insurer's extra rate (%) <span class="opt">Zusatzbeitrag</span>
+          <input name="extraRate" type="number" inputmode="decimal" min="0" max="9.99" step="0.01">
+        </label>
+        <p class="small-print">Every public health insurer (Krankenkasse) sets its own extra rate. It's in their letter or on their website. Leave the average if you're not sure; it changes take-home pay by only a few euros.</p>
+      </div>
+      <h4>Your jobs</h4>
+      <p class="small-print">Each job has its own pay period and payday. Look at your contract or payslip ("Abrechnungszeitraum"); if unsure, most employers pay for the calendar month at the end of the month.</p>
+      <div class="tax-jobs" id="taxJobs"></div>
+      <p class="error" id="taxMsg" role="alert"></p>
+      <p class="small-print tax-sources" id="taxSources"></p>
+      <div class="foot"><button class="btn primary" type="button" data-close>Done</button></div>
+    </form>
+  </dialog>
+  <dialog id="settingsDialog" class="sheet" aria-labelledby="settingsTitle">
+    <div class="win-head"><h3 id="settingsTitle" tabindex="-1" autofocus></h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <form id="settingsForm" class="win-body" method="dialog" novalidate>
+      <section class="stack" data-set="jobs">
+        <div class="row2 keep">
+          <label>Your name <input name="name" maxlength="40"></label>
+          <label>Currency <select name="currency" class="currencySelect"></select></label>
+        </div>
+        <h4>Your jobs</h4>
+        <p class="small-print">Each job has its own hourly pay. Changing a rate only affects new shifts. Removing a job keeps its past shifts.</p>
+        <div class="job-editor" data-editor></div>
+        <button class="link add-job" type="button" data-add-job>+ Add another job</button>
+        <div class="sec-row" id="remindRow" hidden>
+          <div><b>Reminders</b><p class="small-print" id="remindStatus"></p></div>
+          <button class="btn ghost small" type="button" id="remindBtn">Turn on</button>
+        </div>
+        <p class="error" role="alert" id="jobsMsg"></p>
+      </section>
+      <section class="stack" data-set="access">
+        <p class="small-print"><span id="accountEmail"></span><br><span id="lastSignIn" hidden></span></p>
+        <label>Current password <input name="curPass" type="password" autocomplete="current-password"></label>
+        <label id="curCodeRow" hidden>Authenticator code <input name="curCode" class="code-input small" autocomplete="one-time-code" inputmode="numeric" maxlength="6" autocapitalize="off"></label>
+        <p class="small-print">Changing your password, two-step sign-in or deleting the account needs your current password first.</p>
+        <div class="sec-row">
+          <div><b>Two-step sign-in</b><p class="small-print" id="mfaStatus">Checking…</p></div>
+          <button class="btn ghost small" type="button" id="mfaBtn" disabled>Turn on</button>
+        </div>
+        <div class="sec-row" id="lockRow" hidden>
+          <div><b>App lock</b><p class="small-print" id="lockStatus" translate="no"></p></div>
+          <button class="btn ghost small" type="button" id="lockBtn" data-t="Sicherheit öffnen|Open security"></button>
+        </div>
+        <div class="sec-row">
+          <div><b>Sessions</b><p class="small-print">Lost a phone or signed in on someone else's computer? Sign out everywhere ends every session, including this one.</p></div>
+          <button class="btn ghost small" type="button" id="signOutAllBtn">Sign out everywhere</button>
+        </div>
+        <h4>Change password</h4>
+        <label>New password <span class="opt">8+ characters, letters and numbers</span> <input name="newPass" type="password" autocomplete="new-password"></label>
+        <button class="btn ghost" type="button" id="changePassBtn">Change password</button>
+        <details class="sec-info">
+          <summary>How your data is protected</summary>
+          <ul>
+            <li data-t="Nur Sie sehen Ihre Schichten, und einen Kredit sehen nur die beiden, die ihn vereinbart haben. Die Datenbank prüft das bei jeder Anfrage.|Only you can see your shifts, and only the two sides of a loan can see it. The database checks this with every request."></li>
+            <li data-t="Neue Passwörter werden mit bekannten Datenlecks abgeglichen. Verschickt werden nur 5 Zeichen eines Fingerabdrucks davon, nie das Passwort.|New passwords are checked against known data leaks. Only 5 characters of a fingerprint of it are sent, never the password."></li>
+            <li data-t="Falsche Passwörter und Codes sind begrenzt, auf diesem Gerät und auf dem Server.|Wrong passwords and codes are limited, on this device and on the server."></li>
+            <li data-t="Mit der Anmeldung in zwei Schritten reicht ein gestohlenes Passwort allein nicht aus.|With two-step sign-in, a stolen password alone isn't enough."></li>
+            <li data-t="Meldet sich Ihr Konto an einem anderen Gerät an, sagt Rondo es Ihnen beim nächsten Öffnen.|If your account signs in on another device, Rondo tells you the next time you open it."></li>
+            <li data-t="Steuerangaben, Rechnungen, Ausgaben, Kontoauszüge und Lohnabrechnungen bleiben auf diesem Gerät, verschlüsselt mit AES-256.|Tax details, invoices, spending, bank statements and payslips stay on this device, encrypted with AES-256."></li>
+            <li data-t="Mitteilungen zeigen keine Namen und keine Beträge, solange Sie das nicht einschalten.|Notifications show no names or amounts unless you turn that on."></li>
+            <li data-t="Rondo liest nur die Kontoauszüge, die Sie auswählen, und fragt nie nach Ihrem Bankpasswort oder einer TAN.|Rondo reads only the bank statements you choose and never asks for a bank password or TAN."></li>
+            <li data-t="Die Seite führt nur ihren eigenen Code aus und lädt nichts von anderen Firmen.|The page runs only its own code and loads nothing from other companies."></li>
+            <li data-t="Keine Werbung, keine Tracker. Sie können Ihre Daten jederzeit mitnehmen und Ihr Konto löschen.|No ads, no trackers. You can take your data with you or delete your account at any time."></li>
+          </ul>
+        </details>
+        <h4>Delete account</h4>
+        <p class="small-print">Deleting your account removes it, your shifts and your open requests for good. Settled loans stay with the other person, without your name.</p>
+        <button class="btn danger" type="button" id="deleteAccountBtn">Delete my account</button>
+        <p class="error win-say" role="alert" id="settingsMsg"></p>
+      </section>
+      <section class="stack" data-set="data">
+        <p class="small-print">Your shifts are saved to your account and show up on every device you sign in on.</p>
+        <div class="rows" translate="no">
+          <button type="button" class="set-row" id="exportCsvBtn"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><b data-t="Schichten dieses Monats|This month's shifts"></b><small data-t="CSV für Excel oder Numbers|CSV for Excel or Numbers"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="exportLoansBtn"><svg class="ic" aria-hidden="true"><use href="#i-loans"/></svg><span><b data-t="Kredite und Zahlungen|Loans and payments"></b><small data-t="CSV mit Ihren Zinsen für die Steuererklärung|CSV with your interest for the tax return"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="printSheetBtn"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span><b data-t="Stundenzettel|Timesheet"></b><small data-t="Drucken oder als PDF sichern|Print or save as PDF"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="exportIcsBtn"><svg class="ic" aria-hidden="true"><use href="#i-day"/></svg><span><b data-t="Zahltage für den Kalender|Paydays for the calendar"></b><small data-t="ICS-Datei für Apple, Google und Outlook|ICS file for Apple, Google and Outlook"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </section>
+      <div class="foot" id="settingsFoot"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+  <dialog id="mfaDialog" class="sheet" aria-labelledby="mfaTitle">
+    <div class="win-head"><h3 id="mfaTitle" tabindex="-1" autofocus>Turn on two-step sign-in</h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <form id="mfaEnrollForm" class="win-body" method="dialog" novalidate>
+      <p class="small-print" data-t="1. Scannen Sie diesen Code mit einer Authenticator-App. Auf diesem Telefon öffnen Sie die App direkt oder kopieren den Schlüssel.|1. Scan this code with an authenticator app. On this phone, open the app directly or copy the key."></p>
+      <div class="qr-wrap"><img id="mfaQr" class="qr" alt="QR code to add Rondo to your authenticator app" width="176" height="176"></div>
+      <div class="secret"><code id="mfaSecret"></code></div>
+      <div class="btn-row">
+        <a class="btn ghost small" id="mfaUri" href="#">Open in authenticator</a>
+        <button class="btn ghost small" type="button" id="copySecretBtn">Copy key</button>
+      </div>
+      <p class="small-print">2. Enter the 6-digit code the app shows for Rondo.</p>
+      <label>Code <input name="code" class="code-input" required autocomplete="one-time-code" inputmode="numeric" maxlength="6" autocapitalize="off"></label>
+      <p class="error" role="alert"></p>
+      <div class="foot"><button class="btn primary" type="submit">Turn on</button></div>
+    </form>
+  </dialog>
+  <dialog id="askDialog" data-tools class="sheet ask" aria-labelledby="askTitle" translate="no">
+    <div class="win-head"><h3 id="askTitle" tabindex="-1">Rondo</h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <div class="win-body">
+    <p class="small-print" id="askSub"></p>
+    <ol class="ask-log" id="askLog" role="log" aria-live="polite" tabindex="0" aria-labelledby="askTitle"></ol>
+    <div class="ask-tries" id="askTries"></div>
+    </div>
+    <form id="askForm" class="ask-form">
+      <label class="sr-only" id="askLabel" for="askBox"></label>
+      <input id="askBox" name="question" maxlength="500" autocomplete="off" enterkeyhint="send" required>
+      <button class="btn primary" type="submit" id="askSend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <p class="small-print ask-foot" id="askFoot"></p>
+  </dialog>
+  <dialog id="invDialog" data-tools class="sheet" aria-labelledby="invTitle" translate="no">
+    <div class="win-head"><button class="btn icon win-back" type="button" data-tl="Zurück|Back" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h3 id="invTitle" tabindex="-1"></h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <div class="win-body" id="invBody"></div>
+  </dialog>
+  <dialog id="langDialog" class="sheet" aria-labelledby="langTitle" translate="no">
+    <div class="win-head"><button class="btn icon win-back" type="button" data-tl="Zurück|Back" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h3 id="langTitle" tabindex="-1"></h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <div class="win-body" id="langBody"></div>
+  </dialog>
+  <dialog id="moneyDialog" data-tools class="sheet" aria-labelledby="moneyTitle" translate="no">
+    <div class="win-head"><button class="btn icon win-back" type="button" data-tl="Zurück|Back" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h3 id="moneyTitle" tabindex="-1"></h3><button class="btn icon" type="button" data-close data-tl="Schließen|Close"><svg class="ic" aria-hidden="true"><use href="#i-shut"/></svg></button></div>
+    <div class="win-body" id="moneyBody"></div>
+  </dialog>
+  <dialog id="appLock" data-firm class="app-lock" aria-labelledby="appLockTitle" translate="no">
+    <div class="lock-mid"><svg class="mark big" viewBox="0 0 100 100" aria-hidden="true"><rect class="m-t" width="100" height="100" rx="25"/><path class="m-l" d="M22.5 79V44.5A29 29 0 1 1 71.5 65.5L58.8 56.5A14 14 0 1 0 37.5 44.5V79A7.5 7.5 0 0 1 22.5 79Z"/><path class="m-c" d="M57.4 60.4L75.4 73.4A7.5 7.5 0 0 1 66.6 85.6L48.6 72.6A7.5 7.5 0 0 1 57.4 60.4Z"/></svg><h2 id="appLockTitle"></h2><p id="lockHow"></p></div>
+    <div class="lock-low">
+      <button class="btn light big" type="button" id="unlockBtn"><svg class="ic" aria-hidden="true"><use href="#i-face"/></svg><span></span></button>
+      <p class="error" role="alert" id="unlockMsg"></p>
+      <button class="link" type="button" id="lockSignOut"></button>
+    </div>
+    <i class="rings" aria-hidden="true"></i>
+  </dialog>
+  <dialog id="payStage" data-firm class="stage" aria-labelledby="stageTitle" translate="no"></dialog>
+  <dialog id="phoneAsk" data-firm class="phone-ask" aria-label="Face ID" translate="no"></dialog>
+  <div class="toast" id="toast" popover="manual"><span id="toastMsg"></span><button type="button" id="toastBtn" hidden></button></div>
+  <p class="sr-only" id="toastSay" role="status"></p>
+  <div id="print"></div>
+  <script src="assets/supabase.8596965fe9.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec="></script>
+  <script src="assets/config.da94d0d33a.js" integrity="sha256-2pTQ0zooZipjqMQRQDcB1AEGEJl51npiMlIbPmsinAo="></script>
+  <script type="module" src="assets/app.1e29381934.js" integrity="sha256-Hik4GTTnQxYlIFCINxcMV8wPhPZa6Wo8+/Zv0H7xLcg="></script>
+</body>
+</html>
