@@ -1169,7 +1169,7 @@ function scenes() {
     ["#sign"],
   ])
     act($(s), run);
-  for (const p of $$(".phone")) act(p);
+  act($("#shelf .phone"));
   // A group of features that has just been chosen comes in one after another.
   $("#shelf").addEventListener("click", (e) => {
     if (!e.target.closest('[role="tab"]') || !moving()) return;
@@ -1190,7 +1190,6 @@ return { act, begin, rise, roll, drive, pies, scenes };
 const m7 = (() => {
 const { $, $$ } = m2;
 const { moving } = m3;
-const { bloom } = m5;
 const { rise } = m6;
 
 const EASE = "cubic-bezier(.6,0,.2,1)",
@@ -1235,42 +1234,37 @@ function away(box) {
       .finished.catch(() => {});
   }
   box.classList.add("away");
-  const place = (e) => {
-      const r = e.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
-    },
-    o = { duration: FLY, easing: EASE, fill: "both" },
-    fly = (e, from, to) => {
-      const a = place(from),
-        b = place(to),
-        by = b.w / a.w;
-      e.animate([{ transform: "none" }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${by})` }], o);
-      return by;
-    };
-  const ring = $("#ring"),
-    mark = $(".intro-ring", box),
-    line = $(".in-line", box),
-    word = $(".intro-word", box),
-    near = ring.getBoundingClientRect().top < innerHeight * 0.6, // on a phone the ring is further down
-    unit = mark.getBoundingClientRect().width / 44;
-
-  fly($(".intro-r", box), $(".intro-r", box), $(".brand .way"));
-  if ($(".brand .word").getClientRects().length) fly(word, word, $(".brand .word"));
-  else word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "both" });
-  if (near) {
-    const by = fly(mark, line, $(".track", ring)) * unit,
-      wide = ring.clientWidth / 520;
-    for (const c of $$(".in-all, .in-line", mark))
-      c.animate([{ strokeWidth: "2.4px" }, { strokeWidth: `${(3 * wide) / by}px` }], o);
-    $(".in-coin", mark).animate([{ r: "3.6px" }, { r: `${$(".coin", ring).offsetWidth / 2 / by}px` }], o);
-    line.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], o); // the coin goes round once more and takes its line along
-    $(".in-turn", mark).animate([{ transform: "none" }, { transform: "rotate(360deg)" }], o);
-    bloom(FLY - 40);
-  } else {
-    fly(mark, mark, $(".brand .way"));
-    line.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], o);
-    bloom(500);
-  }
+  const o = { duration: FLY, easing: EASE, fill: "both" },
+    glass = $("#phone .glass").getBoundingClientRect(),
+    mark = $(".intro-mark", box),
+    from = mark.getBoundingClientRect(),
+    to = $(".cover svg").getBoundingClientRect(),
+    round = getComputedStyle($("#phone")).borderTopLeftRadius,
+    scale = glass.width / $("#phone").offsetWidth;
+  // The blue page becomes the screen of the phone, and the sign goes with it.
+  box.animate(
+    [
+      { clipPath: "inset(0px 0px 0px 0px round 0px)" },
+      {
+        clipPath: `inset(${glass.top}px ${innerWidth - glass.right}px ${innerHeight - glass.bottom}px ${glass.left}px round ${parseFloat(round) * scale}px)`,
+      },
+    ],
+    o,
+  );
+  mark.animate(
+    [
+      { transform: "none" },
+      {
+        transform: `translate(${to.left + to.width / 2 - from.left - from.width / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(${to.width / from.width})`,
+      },
+    ],
+    o,
+  );
+  $(".intro-word", box).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "both" });
+  $(".in-line", box).animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], o); // the coin goes round once more and takes its line along
+  $(".in-turn", box).animate([{ transform: "none" }, { transform: "rotate(360deg)" }], o);
+  $(".in-coin", box).animate([{ r: "3.6px" }, { r: "2.2px" }], o);
+  $(".in-all", box).animate([{ strokeWidth: "2.4px" }, { strokeWidth: "1.4px" }], o);
   // The page comes in behind it.
   const come = (e, delay, move = "translateY(22px)") =>
     e.animate(
@@ -1278,13 +1272,15 @@ function away(box) {
         { opacity: 0, transform: move },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 620, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" },
+      { duration: 700, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
     );
-  rise($(".top h1"), 180);
-  [...$$(".top .say > :not(h1)")].forEach((e, i) => come(e, 520 + i * 110));
-  [...$$(".bar nav a")].forEach((e, i) => come(e, 260 + i * 45, "translateY(-14px)"));
-  come($(".tools"), 420, "translateY(-14px)");
-  $(".brand").animate([{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], { duration: FLY, fill: "backwards" });
+  rise($(".top h1"), 240);
+  come($(".sub"), 620);
+  come($(".top .go"), 760);
+  $(".drawn path").animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, delay: 1150, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" });
+  come($(".brand"), 300, "translateY(-14px)");
+  [...$$(".bar nav a")].forEach((e, i) => come(e, 340 + i * 45, "translateY(-14px)"));
+  come($(".tools"), 500, "translateY(-14px)");
   const fab = $(".chat-fab");
   if (fab) come(fab, 1000);
   return new Promise((r) => setTimeout(r, FLY + 20));
@@ -1371,7 +1367,7 @@ const { act, drive, roll } = m6;
 
 const today = new Date().toISOString().slice(0, 10);
 const SAVING = 54; // overnight money of households in Germany, October 2026 (Bundesbank)
-/** The blue part of a slider ends at its knob. */
+/** The coloured part of a slider ends at its knob. */
 const paint = (i) => i.style.setProperty("--at", ((i.value - i.min) / (i.max - i.min)) * 100 + "%");
 
 function gap() {
@@ -1529,8 +1525,13 @@ function earn() {
 }
 return { gap, bill, race, earn };
 })();
-/* ../website/js/phones.js */
+/* ../website/js/frames.js */
 const m10 = (() => {
+const FRAMES = {"board":{"en":[{"name":"board-1","how":"fade","ms":2000,"say":0,"tap":[147.8,211.8]},{"name":"board-2","how":"fade","ms":2400,"say":1,"tap":[53.3,211.8]},{"name":"board-3","how":"fade","ms":1800,"say":2}],"de":[{"name":"board-1","how":"fade","ms":2000,"say":0,"tap":[147.8,211.8]},{"name":"board-2","how":"fade","ms":2400,"say":1,"tap":[53.3,211.8]},{"name":"board-3","how":"fade","ms":1800,"say":2}]},"lend":{"en":[{"name":"lend-1","how":"fade","ms":700,"say":0,"drag":{"from":[53.25,211.796875],"to":[135.75,415.359375],"w":58,"text":"AB","color":"rgb(187, 57, 99)"}},{"name":"lend-2","how":"cut","ms":0,"say":0,"word":"Lend"},{"name":"lend-3","how":"cut","ms":420,"say":0},{"name":"lend-4","how":"sheet","ms":700,"say":1,"tap":[195,497.8]},{"name":"lend-5","how":"cut","ms":260,"say":1,"tap":[195,617.8]},{"name":"lend-6","how":"cut","ms":700,"say":1,"tap":[195,802]},{"name":"lend-7","how":"next","ms":1500,"say":2,"tap":[195,802]},{"name":"lend-8","how":"next","ms":1300,"say":2,"tap":[195,802]},{"name":"lend-9","how":"fade","ms":900,"say":3},{"name":"lend-10","how":"fade","ms":1700,"say":3},{"name":"lend-11","how":"fade","ms":2200,"say":3}],"de":[{"name":"lend-1","how":"fade","ms":700,"say":0,"drag":{"from":[53.25,211.796875],"to":[135.75,415.359375],"w":58,"text":"AB","color":"rgb(187, 57, 99)"}},{"name":"lend-2","how":"cut","ms":0,"say":0,"word":"Verleihen"},{"name":"lend-3","how":"cut","ms":420,"say":0},{"name":"lend-4","how":"sheet","ms":700,"say":1,"tap":[195,497.8]},{"name":"lend-5","how":"cut","ms":260,"say":1,"tap":[195,617.8]},{"name":"lend-6","how":"cut","ms":700,"say":1,"tap":[195,802]},{"name":"lend-7","how":"next","ms":1500,"say":2,"tap":[195,802]},{"name":"lend-8","how":"next","ms":1300,"say":2,"tap":[195,802]},{"name":"lend-9","how":"fade","ms":900,"say":3},{"name":"lend-10","how":"fade","ms":1700,"say":3},{"name":"lend-11","how":"fade","ms":2200,"say":3}]},"grow":{"en":[{"name":"grow-1","how":"fade","ms":1500,"say":0},{"name":"grow-2","how":"cut","ms":200,"say":0,"hold":[118.5,696.9]},{"name":"grow-3","how":"cut","ms":130,"say":0,"hold":[144,694.3]},{"name":"grow-4","how":"cut","ms":130,"say":0,"hold":[169.5,691.6]},{"name":"grow-5","how":"cut","ms":130,"say":0,"hold":[195,689]},{"name":"grow-6","how":"cut","ms":130,"say":0,"hold":[220.5,686.4]},{"name":"grow-7","how":"cut","ms":130,"say":1,"hold":[246,683.8]},{"name":"grow-8","how":"cut","ms":130,"say":1,"hold":[271.5,681.1]},{"name":"grow-9","how":"cut","ms":130,"say":1,"hold":[297,678.5]},{"name":"grow-10","how":"cut","ms":130,"say":1,"hold":[322.5,675.8]},{"name":"grow-11","how":"cut","ms":2400,"say":2}],"de":[{"name":"grow-1","how":"fade","ms":1500,"say":0},{"name":"grow-2","how":"cut","ms":200,"say":0,"hold":[118.5,696.9]},{"name":"grow-3","how":"cut","ms":130,"say":0,"hold":[144,694.3]},{"name":"grow-4","how":"cut","ms":130,"say":0,"hold":[169.5,691.6]},{"name":"grow-5","how":"cut","ms":130,"say":0,"hold":[195,689]},{"name":"grow-6","how":"cut","ms":130,"say":0,"hold":[220.5,686.4]},{"name":"grow-7","how":"cut","ms":130,"say":1,"hold":[246,683.8]},{"name":"grow-8","how":"cut","ms":130,"say":1,"hold":[271.5,681.1]},{"name":"grow-9","how":"cut","ms":130,"say":1,"hold":[297,678.5]},{"name":"grow-10","how":"cut","ms":130,"say":1,"hold":[322.5,675.8]},{"name":"grow-11","how":"cut","ms":2400,"say":2}]},"back":{"en":[{"name":"back-1","how":"fade","ms":1300,"say":0,"tap":[162.8,587.2]},{"name":"back-2","how":"sheet","ms":1500,"say":1,"tap":[195,491.2]},{"name":"back-3","how":"fade","ms":900,"say":2},{"name":"back-4","how":"fade","ms":1700,"say":2},{"name":"back-5","how":"fade","ms":2200,"say":2}],"de":[{"name":"back-1","how":"fade","ms":1300,"say":0,"tap":[162.8,595.6]},{"name":"back-2","how":"sheet","ms":1500,"say":1,"tap":[195,491.2]},{"name":"back-3","how":"fade","ms":900,"say":2},{"name":"back-4","how":"fade","ms":1700,"say":2},{"name":"back-5","how":"fade","ms":2200,"say":2}]},"shop":{"en":[{"name":"shop-1","how":"fade","ms":600,"say":0,"tap":[195,512.9]},{"name":"shop-2","how":"cut","ms":200,"say":0,"tap":[195,572.9]},{"name":"shop-3","how":"cut","ms":200,"say":0,"tap":[83.7,572.9]},{"name":"shop-4","how":"cut","ms":600,"say":0,"tap":[195,638.9]},{"name":"shop-5","how":"sheet","ms":2200,"say":0,"tap":[362,48.5]},{"name":"shop-6","how":"next","ms":2000,"say":1,"tap":[195,485.4]},{"name":"shop-7","how":"fade","ms":900,"say":2},{"name":"shop-8","how":"fade","ms":1700,"say":2},{"name":"shop-9","how":"fade","ms":2400,"say":2}],"de":[{"name":"shop-1","how":"fade","ms":600,"say":0,"tap":[195,512.9]},{"name":"shop-2","how":"cut","ms":200,"say":0,"tap":[195,572.9]},{"name":"shop-3","how":"cut","ms":200,"say":0,"tap":[83.7,572.9]},{"name":"shop-4","how":"cut","ms":600,"say":0,"tap":[195,638.9]},{"name":"shop-5","how":"sheet","ms":2200,"say":0,"tap":[362,48.5]},{"name":"shop-6","how":"next","ms":2000,"say":1,"tap":[195,485.4]},{"name":"shop-7","how":"fade","ms":900,"say":2},{"name":"shop-8","how":"fade","ms":1700,"say":2},{"name":"shop-9","how":"fade","ms":2400,"say":2}]},"work":{"en":[{"name":"work-1","how":"fade","ms":2000,"say":0},{"name":"work-2","how":"next","ms":2200,"say":1},{"name":"work-3","how":"next","ms":2400,"say":2}],"de":[{"name":"work-1","how":"fade","ms":2000,"say":0},{"name":"work-2","how":"next","ms":2200,"say":1},{"name":"work-3","how":"next","ms":2400,"say":2}]},"lock":{"en":[{"name":"lock-1","how":"fade","ms":1700,"say":0},{"name":"lock-2","how":"up","ms":1100,"say":1,"tap":[131.2,689.9]},{"name":"lock-3","how":"next","ms":1000,"say":1,"tap":[195,742]},{"name":"lock-4","how":"next","ms":2600,"say":2}],"de":[{"name":"lock-1","how":"fade","ms":1700,"say":0},{"name":"lock-2","how":"up","ms":1100,"say":1,"tap":[127.3,668.8]},{"name":"lock-3","how":"next","ms":1000,"say":1,"tap":[195,742]},{"name":"lock-4","how":"next","ms":2600,"say":2}]}};
+return { FRAMES };
+})();
+/* ../website/js/phones.js */
+const m11 = (() => {
 const { $, $$, el, onTongue, t, tongue } = m2;
 const { moving, tilt, whileSeen } = m3;
 
@@ -1595,43 +1596,6 @@ function screen(phone) {
   };
 }
 
-/** Steps with a phone beside them. They go on by themselves until somebody chooses one. */
-function tour(root, busy = () => false) {
-  const phone = screen($(".phone", root)),
-    steps = $$(".steps button", root);
-  let own = false,
-    now = -1;
-  function go(i) {
-    now = i;
-    steps.forEach((b, n) => {
-      b.classList.remove("run");
-      if (n === i) b.setAttribute("aria-current", "step");
-      else b.removeAttribute("aria-current");
-    });
-    phone.show(steps[i].dataset.shot.split(","), t("Bild aus der App: ", "Picture from the app: ") + $("b", steps[i]).textContent);
-  }
-  const run = (on) => steps.forEach((b, n) => b.classList.toggle("run", on && !own && !busy() && n === now));
-  steps.forEach((b, i) => {
-    b.addEventListener("click", () => {
-      own = true;
-      root.dispatchEvent(new CustomEvent("chosen"));
-      go(i);
-      const r = phone.glass.getBoundingClientRect(); // on a small screen the phone may be out of sight
-      if (r.bottom < innerHeight * 0.4 || r.top > innerHeight * 0.6) phone.glass.scrollIntoView({ block: "center", behavior: moving() ? "smooth" : "instant" });
-    });
-    b.addEventListener("animationend", () => {
-      if (own || busy()) return;
-      go((i + 1) % steps.length);
-      void b.offsetWidth; // so that the same step can start again
-      run(true);
-    });
-  });
-  go(0);
-  whileSeen(root, run, 0.4);
-  onTongue(phone.again);
-  return { stop: () => ((own = true), run(false)), again: phone.again };
-}
-
 /** The groups of features: tabs, a phone and a list. */
 function shelf(root) {
   const phone = screen($(".phone", root)),
@@ -1661,25 +1625,25 @@ function shelf(root) {
   onTongue(phone.again);
 }
 
-/** The real app in the phone. It is a demo with made-up people and keeps nothing on a server. */
-function liveApp(root) {
-  const button = $("#live"),
-    phone = $(".phone", root),
+/** The real app in the phone of the film. It is a demo with made-up people and keeps nothing on a server. */
+function liveApp(film) {
+  const root = $("#film"),
+    button = $("#live"),
+    phone = $("#phone"),
     glass = $(".glass", phone);
-  let frame = null;
+  let frame = null,
+    wanted = false; // somebody is on the way to it
   const words = () => {
     $("span", button).textContent = frame ? t("Zurück zu den Bildern", "Back to the pictures") : t("Die echte App hier bedienen", "Use the real app right here");
-    $("#liveNote").textContent = frame
-      ? t("Tippen Sie auf „Kontostand zeigen“: Das Telefon fragt nach Face ID. Dann verleihen, leihen oder bezahlen Sie.", "Tap “Show balance” and the phone asks for Face ID. Then lend, borrow or pay.")
-      : t("Sie öffnet sich im Telefon, mit erfundenen Personen. Nichts davon verlässt diese Seite.", "It opens in the phone, with made-up people. Nothing you do there leaves this page.");
   };
   const size = () => phone.style.setProperty("--px", glass.clientWidth);
   new ResizeObserver(size).observe(glass);
   function open() {
+    wanted = false;
     if (frame) return;
     try {
       localStorage.setItem("rondo.lang", tongue());
-      localStorage.setItem("rondo.look", "light");
+      localStorage.setItem("rondo.look", document.documentElement.dataset.look);
     } catch {
       /* a private window: the app picks its language itself */
     }
@@ -1696,6 +1660,7 @@ function liveApp(root) {
         /* an older browser shows them */
       }
     });
+    film.hold(true);
     glass.append(frame);
     words();
   }
@@ -1703,35 +1668,299 @@ function liveApp(root) {
     if (!frame) return;
     frame.remove();
     frame = null;
+    film.hold(false);
     words();
   }
-  button.addEventListener("click", () => {
-    if (frame) return shut();
-    steps.stop();
-    open();
-    phone.scrollIntoView({ block: "center", behavior: moving() ? "smooth" : "instant" });
+  button.addEventListener("click", () => (frame ? shut() : open()));
+  phone.addEventListener("click", () => film.now() === "try" && open());
+  root.addEventListener("step", (e) => {
+    if (e.detail !== "try") shut();
+    else if (wanted) open();
   });
-  root.addEventListener("chosen", shut);
-  const steps = tour(root, () => !!frame);
-  onTongue(() => {
+  const again = () => {
     words();
-    if (frame) {
-      shut();
-      open();
-    }
-  });
+    if (!frame) return;
+    shut();
+    open();
+  };
+  onTongue(again);
   return {
     open() {
-      steps.stop();
-      open();
-      phone.scrollIntoView({ block: "center", behavior: moving() ? "smooth" : "instant" });
+      if (film.now() === "try") return open();
+      wanted = true;
+      $("#try").scrollIntoView({ behavior: moving() ? "smooth" : "instant" });
     },
+    again,
   };
 }
-return { tour, shelf, liveApp };
+return { picture, shelf, liveApp };
+})();
+/* ../website/js/film.js */
+const m12 = (() => {
+const { FRAMES } = m10;
+const { picture } = m11;
+const { $, $$, el, onTongue, tongue } = m2;
+const { moving, whenStill, whileSeen } = m3;
+
+const IN = { fade: 340, cut: 0, sheet: 620, next: 560, up: 560 }, // how long a picture takes to come in
+  REACH = 520, // the finger on its way
+  PRESS = 260,
+  CARRY = 1150, // a coin on its way to somebody
+  REST = 1500, // before it all begins again
+  GLIDE = "cubic-bezier(.32,.72,0,1)",
+  OUT = "cubic-bezier(.16,1,.3,1)";
+const low = matchMedia("(max-height: 560px)"),
+  narrow = matchMedia("(max-width: 940px)");
+
+function film() {
+  const root = $("#film"),
+    stage = $("#filmStage"),
+    phone = $("#phone"),
+    glass = $(".glass", phone),
+    touch = $(".touch", phone),
+    line = $("#line i"),
+    steps = $$(".step", root),
+    kept = new Map();
+  let at = -1, // the step one is looking at
+    turn = 0, // which playing is the current one
+    seen = false,
+    held = false, // the real app is in the phone
+    finger = null,
+    going = null;
+
+  /* Pictures */
+  function image(name) {
+    const src = picture("film/" + name);
+    if (!kept.has(src)) {
+      const i = el("img");
+      i.alt = ""; // the words beside the phone say the same
+      i.decoding = "async";
+      i.src = src;
+      kept.set(src, i);
+    }
+    return kept.get(src);
+  }
+  const frames = (i) => (steps[i] && FRAMES[steps[i].id]?.[tongue()]) || null,
+    load = (i) => Promise.all((frames(i) || []).map((f) => image(f.name).decode().catch(() => {})));
+  function put(img, how) {
+    const old = $$("img", glass).filter((x) => x !== img),
+      done = () => old.forEach((x) => x.remove());
+    img.getAnimations().forEach((a) => a.cancel());
+    glass.append(img);
+    if (!IN[how] || !moving()) return done();
+    const way = {
+      fade: [{ opacity: 0 }, { opacity: 1 }],
+      up: [
+        { opacity: 0, transform: "translateY(9%)" },
+        { opacity: 1, transform: "none" },
+      ],
+      // the strip of the page above a window stays where it is
+      sheet: [
+        { transform: "translateY(98%)", clipPath: "inset(2.1% 0 0 0 round 5% 5% 0 0)" },
+        { transform: "none", clipPath: "inset(2.1% 0 0 0 round 5% 5% 0 0)" },
+      ],
+      next: [
+        { transform: "translateX(100%)", clipPath: "inset(3.2% 0 0 0)" },
+        { transform: "none", clipPath: "inset(3.2% 0 0 0)" },
+      ],
+    }[how];
+    img.animate(way, { duration: IN[how], easing: how === "fade" ? "ease-out" : GLIDE }).finished.then(done, () => {});
+  }
+
+  /* The finger. Places are in points of the app's screen. */
+  const spot = ([x, y], scale = 1) => {
+      const u = glass.clientWidth / 390;
+      return `translate(${x * u}px, ${y * u}px) translate(-50%, -50%) scale(${scale})`;
+    },
+    nap = (ms) => new Promise((r) => setTimeout(r, ms));
+  function move(to, ms, press = false, easing = GLIDE) {
+    const from = finger || [to[0] + 70, to[1] + 130];
+    const a = touch.animate(
+      [
+        { transform: spot(from, press ? 0.8 : 1), opacity: finger ? 1 : 0 },
+        { transform: spot(to, press ? 0.8 : 1), opacity: 1 },
+      ],
+      { duration: ms, easing, fill: "forwards" },
+    );
+    finger = to;
+    return a;
+  }
+  const press = () =>
+    touch.animate([{ transform: spot(finger) }, { transform: spot(finger, 0.72), offset: 0.5 }, { transform: spot(finger) }], { duration: PRESS, easing: "ease-in-out" });
+  function lift() {
+    if (finger) touch.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" });
+    finger = null;
+  }
+  function clear() {
+    touch.getAnimations().forEach((a) => a.cancel());
+    $$(".flying", phone).forEach((x) => x.remove());
+    finger = null;
+    if (going) going.cancel();
+    going = null;
+  }
+
+  /** A coin goes from one person to the other, as a finger would carry it. */
+  async function carry(d, away, over, live) {
+    move(d.from, REACH);
+    await nap(REACH);
+    if (!live()) return;
+    const coin = el("div", "flying", d.text, el("b", "", away.word || ""));
+    coin.style.setProperty("--face", d.color);
+    phone.append(coin);
+    put(image(away.name), "cut");
+    const mid = [(d.from[0] + d.to[0]) / 2 + 46, Math.min(d.from[1], d.to[1]) + Math.abs(d.to[1] - d.from[1]) * 0.42],
+      way = (s) => [{ transform: spot(d.from, s) }, { transform: spot(mid, s), offset: 0.5 }, { transform: spot(d.to, s) }],
+      o = { duration: CARRY, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" };
+    coin.animate(way(1.14), o);
+    touch.animate(way(0.8), o);
+    finger = d.to;
+    await nap(CARRY * 0.72);
+    if (!live()) return;
+    coin.classList.add("over");
+    put(image(over.name), "cut");
+    await nap(CARRY * 0.28 + over.ms + 420);
+    if (!live()) return;
+    lift();
+    coin.animate([{ transform: spot(d.to, 1.14) }, { transform: spot(d.to, 0.4), opacity: 0 }], { duration: 190, easing: "ease-in", fill: "forwards" }).finished.then(
+      () => coin.remove(),
+      () => {},
+    );
+    await nap(150);
+  }
+  const long = (f, i, list) =>
+    list[i - 1]?.drag || list[i - 2]?.drag
+      ? 0
+      : (IN[f.how] || 0) + f.ms + (f.tap ? REACH + PRESS : 0) + (f.hold && !list[i - 1]?.hold ? REACH : 0) + (f.drag ? REACH + CARRY + list[i + 2].ms + 570 : 0);
+
+  /** One step from its first picture to its last, and again, until somebody goes on. */
+  async function play() {
+    const mine = ++turn,
+      i = at,
+      step = steps[i],
+      list = frames(i),
+      says = $$(".says:not(.all) li", step),
+      live = () => mine === turn;
+    clear();
+    steps.forEach((s) => s.classList.remove("playing"));
+    if (held) return;
+    if (!list) {
+      // the first step shows the sign, the last one the app's own start
+      if (!i) $$("img", glass).forEach((x) => (moving() ? x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }).finished.then(() => live() && x.remove(), () => {}) : x.remove()));
+      else image("board-1").decode().then(() => live() && !held && put(image("board-1"), "fade"), () => {});
+      load(i + 1);
+      return;
+    }
+    const pictures = list.map((f) => image(f.name));
+    if (!moving() || !seen) {
+      // standing still it shows the moment that says most
+      const key = list.findLast((f) => f.how !== "cut" || !f.hold) || list[0];
+      image(key.name).decode().then(() => live() && put(image(key.name), "cut"), () => {});
+      return;
+    }
+    const say = (n) => says.forEach((li, k) => li.classList.toggle("on", k === n));
+    if (says.length) step.classList.add("playing");
+    say(0);
+    await load(i);
+    if (!live()) return;
+    load(i + 1);
+    const all = list.reduce((a, f, k) => a + long(f, k, list), 0);
+    for (;;) {
+      going = line.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: all, fill: "forwards" });
+      for (let k = 0; k < list.length; k++) {
+        const f = list[k];
+        put(pictures[k], f.how);
+        say(f.say);
+        if (f.hold && finger) move(f.hold, f.ms, true, "linear");
+        await nap((IN[f.how] || 0) + f.ms);
+        if (!live()) return;
+        if (f.hold && !finger) {
+          move(f.hold, REACH, true);
+          await nap(REACH);
+        } else if (f.tap) {
+          move(f.tap, REACH);
+          await nap(REACH);
+          if (!live()) return;
+          press();
+          await nap(PRESS * 0.6);
+          if (!list[k + 1]?.tap || list[k + 1].how !== "cut") setTimeout(() => live() && lift(), 120);
+          await nap(PRESS * 0.4);
+        } else if (f.drag) {
+          await carry(f.drag, list[k + 1], list[k + 2], live);
+          k += 2;
+        } else if (!f.hold && finger) lift();
+        if (!live()) return;
+      }
+      await nap(REST);
+      if (!live()) return;
+    }
+  }
+
+  /* Where the phone stands. Between two steps it follows the scrolling, like a camera that moves on. */
+  const smooth = (x) => x * x * (3 - 2 * x);
+  let first = { y: 0, s: 1 };
+  function measure() {
+    if (low.matches) first = { y: 0, s: 1 };
+    else {
+      const last = $(".top .go"),
+        under = last.offsetTop + last.offsetHeight + (narrow.matches ? 34 : 46);
+      first = { y: Math.min(under, stage.clientHeight * 0.82) - phone.offsetTop, s: narrow.matches ? 1.08 : 1.34 };
+    }
+    pose();
+  }
+  function pose() {
+    const shown = steps.findIndex((s) => s.classList.contains("on")),
+      show = document.body.classList.contains("show");
+    if (show && shown < 0) return;
+    const p = show ? shown : Math.max(0, Math.min(steps.length - 1, -root.getBoundingClientRect().top / stage.clientHeight)),
+      e = p < 1 ? 1 - smooth(moving() ? p : Math.round(p)) : 0,
+      now = Math.round(p);
+    phone.style.setProperty("--y", (e * first.y).toFixed(1) + "px");
+    phone.style.setProperty("--s", (1 + e * (first.s - 1)).toFixed(4));
+    steps.forEach((s, k) => s.style.setProperty("--near", Math.max(0, Math.min(1, 1.3 - Math.abs(p - k) * 2.6)).toFixed(3)));
+    if (now === at) return;
+    at = now;
+    root.dispatchEvent(new CustomEvent("step", { detail: steps[at].id }));
+    play();
+  }
+
+  addEventListener("scroll", pose, { passive: true });
+  new ResizeObserver(measure).observe(stage);
+  new ResizeObserver(measure).observe($(".top > .in"));
+  steps.forEach((s) =>
+    s.addEventListener("enter", () => {
+      measure();
+      if (moving()) play();
+    }),
+  );
+  whenStill(() => {
+    pose();
+    play();
+  });
+  whileSeen(
+    stage,
+    (on) => {
+      seen = on;
+      play();
+    },
+    0.3,
+  );
+  onTongue(() => at >= 0 && play());
+  new IntersectionObserver((l) => document.body.classList.toggle("filming", l.at(-1).isIntersecting), { threshold: 0.12 }).observe(stage);
+  document.documentElement.classList.add("film-on");
+  measure();
+  return {
+    /** The real app takes over the phone, or gives it back. */
+    hold(on) {
+      held = on;
+      play();
+    },
+    now: () => steps[at]?.id,
+  };
+}
+return { film };
 })();
 /* ../website/js/sign.js */
-const m11 = (() => {
+const m13 = (() => {
 const { $, el, eur, onTongue, t } = m2;
 
 const HOW = { name: "ECDSA", hash: "SHA-256" };
@@ -1762,7 +1991,7 @@ function sign() {
     }[state];
     const bytes = mark ? new Uint8Array(mark) : null;
     tiles.forEach((x, i) => {
-      x.style.backgroundColor = !bytes ? "" : state === "ok" ? `hsl(222 80% ${38 + (bytes[i] / 255) * 42}%)` : `hsl(8 72% ${34 + (bytes[i] / 255) * 34}%)`;
+      x.style.backgroundColor = !bytes ? "" : state === "ok" ? `hsl(41 100% ${30 + (bytes[i] / 255) * 40}%)` : `hsl(8 72% ${34 + (bytes[i] / 255) * 34}%)`;
     });
     buttons.cent.disabled = buttons.name.disabled = !mark;
   }
@@ -1797,7 +2026,7 @@ function sign() {
 return { sign };
 })();
 /* ../website/js/stage.js */
-const m12 = (() => {
+const m14 = (() => {
 const { $, $$, onTongue, t, tongue } = m2;
 const { moving } = m3;
 
@@ -1811,6 +2040,7 @@ function stage() {
   /** The largest size at which the whole scene fits. */
   function fit() {
     if (!on()) return;
+    if (scenes[at].classList.contains("step")) return scenes[at].style.setProperty("--zoom", 1); // the film fills every screen by itself
     const s = scenes[at],
       most = innerWidth > 1100 ? Math.min(2.2, innerWidth / 1130) : 1,
       fits = (z) => {
@@ -1904,15 +2134,15 @@ function stage() {
 return { stage };
 })();
 /* ../website/js/answers.js */
-const m13 = (() => {
+const m15 = (() => {
 const a = (id, go, words, de, en, faq = false) => ({ id, go, words, de, en, faq });
 
 const ANSWERS = [
-  a("what", "how", "was ist rondo what app does macht funktion erklaer explain about idea idee", ["Was ist Rondo?", "Eine App, mit der sich Menschen, die sich kennen, Geld leihen, und mit der man im Laden jetzt oder später bezahlt. Beide Seiten sehen denselben Betrag, denselben Zins und dieselben Tage. Dazu kommen Lohn, Steuern und Ausgaben, damit man weiß, was man verleihen kann."], ["What is Rondo?", "An app with which people who know each other lend each other money, and with which you pay a shop now or later. Both sides see the same amount, the same rate and the same days. Pay, tax and spending are included, so you know how much you can lend."]),
+  a("what", "board", "was ist rondo what app does macht funktion erklaer explain about idea idee", ["Was ist Rondo?", "Eine App, mit der sich Menschen, die sich kennen, Geld leihen, und mit der man im Laden jetzt oder später bezahlt. Beide Seiten sehen denselben Betrag, denselben Zins und dieselben Tage. Dazu kommen Lohn, Steuern und Ausgaben, damit man weiß, was man verleihen kann."], ["What is Rondo?", "An app with which people who know each other lend each other money, and with which you pay a shop now or later. Both sides see the same amount, the same rate and the same days. Pay, tax and spending are included, so you know how much you can lend."]),
   a("money", "safety", "geld konto guthaben halten haelt aufbewahr hold holds money balance wallet einlage deposit bank", ["Liegt mein Geld bei Rondo?", "Nein. Bezahlt wird direkt von einer Person zur anderen, mit PayPal oder bar. Rondo schreibt nur auf, was vereinbart ist und was angekommen ist."], ["Does Rondo hold my money?", "No. The money goes straight from one person to the other, with PayPal or in cash. Rondo only writes down what was agreed and what has arrived."], true),
   a("loss", "rules", "nicht zurueck zahlt ausfall risiko verlust verlier default risk lose loss repay doesn pays back guarantee garantie inkasso mahnung", ["Was passiert, wenn jemand nicht zurückzahlt?", "Dafür kann keine App garantieren, und Rondo verspricht es auch nicht. Es gibt einen Vertrag, den beide bestätigt haben, und einen Verlauf mit jeder Zahlung. Damit lässt sich der Kredit beweisen. Kleine Beträge und eigene Grenzen halten einen möglichen Verlust klein."], ["What if somebody doesn't pay back?", "No app can guarantee that, and Rondo doesn't promise it. There is a contract both have confirmed and a history with every payment, so the loan can be proved. Small amounts and personal limits keep a possible loss small."], true),
   a("legal", "rules", "erlaubt legal recht gesetz bafin lizenz licence license erlaubnis kwg regulated regulier law allowed bank", ["Darf man das in Deutschland?", "Unter Bekannten gelegentlich Geld gegen Zinsen zu verleihen ist üblich und braucht nach unserer Lesart keine Erlaubnis. Wer das auf Dauer mit Gewinn tut, braucht eine. Darum begrenzt Rondo die Kredite mit Zinsen auf zwei je Person in 12 Monaten. Auch das liegt nah an der Grenze: Die BaFin sieht ein Geschäft meist ab dem zweiten oder dritten Kredit. Der Markt mit Fremden bleibt aus, bis eine Bank Partner ist. Eine Kanzlei für Bankrecht prüft das vor dem Start."], ["Is this allowed in Germany?", "Lending money to people you know now and then, with interest, is common and as we read the law needs no licence. Doing it for profit on a lasting basis does. That is why Rondo limits loans with interest to two per person in 12 months. Even that is close to the line: BaFin usually sees a business from the second or third loan on. The market with strangers stays off until a bank is our partner. A law firm for banking law checks this before the start."], true),
-  a("paypal", "how", "paypal bezahl zahlung payment warum why wero sepa ueberweis transfer karte", ["Warum PayPal?", "Weil es sehr viele schon haben und weil Rondo so kein Geld anfassen muss. Die App öffnet PayPal mit Betrag und Person. Bar geht auch. Eine schriftliche Antwort von PayPal zu privaten Krediten mit Zinsen steht noch aus."], ["Why PayPal?", "Because very many people already have it, and because this way Rondo never touches the money. The app opens PayPal with the amount and the person filled in. Cash works too. A written answer from PayPal about private loans with interest is still open."], true),
+  a("paypal", "lend", "paypal bezahl zahlung payment warum why wero sepa ueberweis transfer karte", ["Warum PayPal?", "Weil es sehr viele schon haben und weil Rondo so kein Geld anfassen muss. Die App öffnet PayPal mit Betrag und Person. Bar geht auch. Eine schriftliche Antwort von PayPal zu privaten Krediten mit Zinsen steht noch aus."], ["Why PayPal?", "Because very many people already have it, and because this way Rondo never touches the money. The app opens PayPal with the amount and the person filled in. Cash works too. A written answer from PayPal about private loans with interest is still open."], true),
   a("store", "status", "store appstore playstore google apple download herunterlad install installier iphone android wann when launch start verfuegbar available", ["Gibt es die App schon im Store?", "Noch nicht. Es gibt eine Android-App zum Installieren und die Version im Browser, beide als Demo mit erfundenen Personen. Apple nimmt Finanz-Apps nur von einer Firma an, sie muss also zuerst gegründet werden."], ["Is the app in the stores yet?", "Not yet. There is an Android app to install and the version in the browser, both as a demo with made-up people. Apple accepts finance apps only from a company, so that has to be founded first."], true),
   a("country", "status", "land laender country countries international weltweit world europa europe indien india ausland abroad global currency waehrung", ["Funktioniert es auch in anderen Ländern?", "Die App spricht 25 Sprachen. Regeln, Steuern und Währung sind heute für Deutschland gebaut. Jedes weitere Land braucht seine eigenen Regeln. Überweisungen zwischen Ländern, bei denen passende Paare im eigenen Land zahlen, sind eine Idee für später und brauchen Partner mit Lizenz."], ["Does it work in other countries?", "The app speaks 25 languages. Rules, tax and currency are built for Germany today. Every further country needs its own rules. Transfers between countries, where matching pairs each pay at home, are an idea for later and need licensed partners."], true),
   a("data", "safety", "daten datenschutz privat privacy data dsgvo gdpr verkauf sell sold server speicher store stored tracker cookies", ["Was passiert mit den Daten?", "Sie werden nie verkauft, und es gibt keine Werbung und keine Tracker. Lohn, Ausgaben und Steuern bleiben verschlüsselt auf dem Gerät. Kredite müssen beide Seiten sehen, dafür ist ein Server in Frankfurt vorgesehen. Alles lässt sich mitnehmen, und das Konto löscht man in der App."], ["What happens to the data?", "It is never sold, and there are no ads and no trackers. Pay, spending and tax stay on the device, encrypted. Loans have to be seen by both sides, so a server in Frankfurt is planned for them. You can take everything with you and delete the account in the app."], true),
@@ -1920,7 +2150,7 @@ const ANSWERS = [
   a("pros", "compare", "vorteil vorteile pro pros benefit benefits advantage warum why should nutzen strength staerke", ["Was sind die größten Vorteile?", "Wer zu 6 % verleiht, bekommt mehr als bei der Bank. Wer leiht, zahlt deutlich weniger als mit der Karte. Beide haben einen Vertrag, keine Mahngebühren und immer denselben Stand. Und ein kleiner Laden kann Kunden Zeit geben, ohne Kartengerät."], ["What are the biggest advantages?", "At 6%, lenders get more than at the bank and borrowers pay much less than on a card. Both have a contract, no reminder fees and always the same figures. And a small shop can give customers time without a card reader."]),
   a("rate", "gap", "zins zinsen zinssatz interest rate prozent percent hoch high 12 6 effektiv apr cost teuer", ["Wie hoch sind die Zinsen?", "Beide vereinbaren sie selbst, von 0 bis höchstens 12 % im Jahr. Vorgeschlagen sind 6 %. Bei 200 Euro und 90 Tagen sind das 2,96 Euro. Gezählt wird Tag für Tag, nie Zinsen auf Zinsen."], ["How high is the interest?", "The two agree on it themselves, from 0 to 12% a year at most. 6% is suggested. For 200 euros over 90 days that is 2.96 euros. It counts day by day, never interest on interest."]),
   a("shop", "bill", "laden geschaeft shop shopkeeper haendler merchant kasse till rechnung bill invoice spaeter later 30 tage days kunde customer", ["Wie bezahlt man im Laden?", "Das Geschäft tippt den Betrag ein und zeigt einen Code. Die Kundin scannt ihn und zahlt sofort oder innerhalb der freien Tage, üblich sind 30. Danach gilt der gesetzliche Verzugszins. Eine Mahngebühr gibt es nicht."], ["How do you pay in a shop?", "The shop types in the amount and shows a code. The customer scans it and pays at once or within the free days, usually 30. After that the statutory rate for late payment applies. There is no reminder fee."]),
-  a("business", "accounts", "business firma unternehmen company konto account geschaeftskonto beides both hybrid", ["Kann man privat und als Geschäft dabei sein?", "Ja. Mit einer Anmeldung hat man zwei getrennte Konten, jedes mit eigener PayPal-Adresse und eigenem Verlauf. Ein Tipp wechselt zwischen beiden."], ["Can I use it privately and as a business?", "Yes. One sign-in gives you two separate accounts, each with its own PayPal address and history. One tap switches between them."]),
+  a("business", "board", "business firma unternehmen company konto account geschaeftskonto beides both hybrid", ["Kann man privat und als Geschäft dabei sein?", "Ja. Mit einer Anmeldung hat man zwei getrennte Konten, jedes mit eigener PayPal-Adresse und eigenem Verlauf. Ein Tipp wechselt zwischen beiden."], ["Can I use it privately and as a business?", "Yes. One sign-in gives you two separate accounts, each with its own PayPal address and history. One tap switches between them."]),
   a("earn", "earn", "verdien geld umsatz revenue make makes money earn earns income geschaeftsmodell business model monet gebuehr fee fees einnahmen profit", ["Wie verdient Rondo Geld?", "Geplant sind 0,9 % einer bezahlten Rechnung, die das Geschäft zahlt, und 10 % der Zinsen, die zahlt, wer verleiht. Dazu kommt ein Monatspreis für größere Geschäfte. In der Startphase kostet alles nichts."], ["How does Rondo make money?", "The plan is 0.9% of a paid bill, paid by the shop, and 10% of the interest, paid by the lender. A monthly price for larger businesses comes on top. During the launch phase everything is free."]),
   a("free", "earn", "kosten kostet kostenlos gratis free cost costs price preis abo subscription", ["Was kostet Rondo?", "Die App ist kostenlos, und in der Startphase gibt es keine Gebühren. Spätere Gebühren stehen vor jedem Vertrag da und gelten nie für bestehende Verträge. Wer leiht, zahlt nie eine Gebühr an Rondo."], ["What does Rondo cost?", "The app is free, and there are no fees during the launch phase. Later fees are shown before every contract and never apply to existing ones. Borrowers never pay Rondo a fee."]),
   a("safe", "safety", "sicher sicherheit safe safety security secure hack face id fingerabdruck fingerprint betrug fraud scam passwort password schutz protect", ["Wie sicher ist die App?", "Jeder Schritt mit Geld braucht Face ID, Fingerabdruck oder den Code des Handys, gebunden an Betrag und Person. Den Rest prüft die Datenbank selbst. Bei Gefahr sperrt ein Tipp das Konto auf allen Geräten. Auf echten Handys wird das als Nächstes erprobt."], ["How safe is the app?", "Every step with money needs Face ID, fingerprint or the phone's code, tied to amount and person. The database checks the rest itself. In danger one tap locks the account on all devices. Trials on real phones come next."]),
@@ -1939,7 +2169,8 @@ const ANSWERS = [
 /** What the guided tour says at each stop. */
 const TOUR = [
   ["gap", "Hier beginnt die Idee: Zwischen dem Sparzins und der Kreditkarte ist viel Platz. Schieben Sie den Zinssatz.", "The idea starts here: there is a lot of room between savings and a credit card. Move the rate."],
-  ["how", "So läuft ein Kredit ab. Die echte App lässt sich gleich im Telefon bedienen.", "This is how a loan goes. You can use the real app right in the phone."],
+  ["lend", "So läuft ein Kredit ab. Der Film zeigt die echte App.", "This is how a loan goes. The film shows the real app."],
+  ["try", "Hier lässt sich die echte App im Telefon bedienen.", "Here you can use the real app in the phone."],
   ["features", "Alle Funktionen, in fünf Gruppen, mit Bildern aus der App.", "All features in five groups, with pictures from the app."],
   ["compare", "Und das ist der Unterschied zu Karte, später zahlen, Marktplatz und Teilen-App.", "And this is the difference to a card, paying later, a marketplace and a splitting app."],
   ["safety", "Probieren Sie es aus: Freigeben und dann einen Cent ändern.", "Try it: approve, then change one cent."],
@@ -1949,10 +2180,10 @@ const TOUR = [
 return { ANSWERS, TOUR };
 })();
 /* ../website/js/ask.js */
-const m14 = (() => {
+const m16 = (() => {
 const { $, $$, el, icon, onTongue, t, tongue } = m2;
 const { moving } = m3;
-const { ANSWERS, TOUR } = m13;
+const { ANSWERS, TOUR } = m15;
 
 const plain = (s) =>
   s
@@ -2116,20 +2347,21 @@ function ask() {
 return { ask };
 })();
 /* ../website/js/main.js */
-const m15 = (() => {
+const m17 = (() => {
 const { LANGUAGES } = m0;
 const { path } = m1;
 const { $, $$, el, eur, onTongue, t, tongue } = m2;
 const { moving } = m3;
-const { goRound } = m5;
-const { begin, pies, scenes: play } = m6;
+const { bloom, goRound } = m5;
+const { act, begin, pies, scenes: play } = m6;
 const { intro } = m7;
 const { judge } = m8;
 const { bill, earn, gap, race } = m9;
-const { liveApp, shelf, tour } = m10;
-const { sign } = m11;
-const { stage } = m12;
-const { ask } = m14;
+const { film } = m12;
+const { liveApp, shelf } = m11;
+const { sign } = m13;
+const { stage } = m14;
+const { ask } = m16;
 
 pies($(".facts"));
 gap();
@@ -2138,8 +2370,7 @@ race();
 earn();
 sign();
 judge();
-const app = liveApp($("#tour"));
-tour($("#kinds"));
+const app = liveApp(film());
 shelf($("#shelf"));
 $$(".never li").forEach((li, i) => li.style.setProperty("--i", i));
 $$("[data-try]").forEach((b) => b.addEventListener("click", () => app.open()));
@@ -2165,9 +2396,39 @@ onTongue(() => {
   $("#tongues").replaceChildren(...names(), ...names());
 });
 
-/* The bar: white below the blue opening, the coin goes around once from top to bottom, and the section is marked */
+/* Dark or light. js/look.js has already set what was chosen before. */
+const look = $("#look"),
+  html = document.documentElement;
+function dress() {
+  const light = html.dataset.look === "light";
+  look.setAttribute("aria-label", light ? t("Dunkle Ansicht", "Dark look") : t("Helle Ansicht", "Light look"));
+  $("use", look).setAttribute("href", `icons.svg#i-${light ? "moon" : "sun"}`);
+  $('meta[name="theme-color"]').content = light ? "#DCDDE0" : "#1A1B1E";
+}
+look.addEventListener("click", () => {
+  html.dataset.look = html.dataset.look === "light" ? "dark" : "light";
+  try {
+    localStorage.setItem("rondo.site.look", html.dataset.look);
+  } catch {
+    /* a private window */
+  }
+  dress();
+  app.again();
+});
+onTongue(dress);
+
+/* On the left one line for every scene */
+const marks = $$(".scene").map((s) => {
+  const a = el("a", "", el("span"));
+  a.href = "#" + s.id;
+  return [s, a];
+});
+$("#marks").append(...marks.map(([, a]) => a));
+onTongue(() => marks.forEach(([s, a]) => (a.firstChild.textContent = tongue() === "de" ? s.dataset.nameDe || s.dataset.name : s.dataset.name)));
+
+/* The bar: clear while the film runs, the coin goes around once from top to bottom, and the section is marked */
 const bar = $("#bar"),
-  first = $("#top"),
+  first = $("#film"),
   coin = $(".way-coin"),
   done = $(".way-done"),
   links = $$("#nav a"),
@@ -2182,12 +2443,17 @@ function follow() {
   coin.setAttribute("cx", (22 + Math.cos(a) * 19).toFixed(2));
   coin.setAttribute("cy", (22 + Math.sin(a) * 19).toFixed(2));
   done.style.strokeDasharray = `${part * 100} 100`;
-  bar.classList.toggle("off", first.getBoundingClientRect().bottom < 64);
-  let at = null;
-  for (const s of scenes) if (s.getBoundingClientRect().top < innerHeight * 0.4) at = s.id;
-  for (const l of links)
-    if (l.hash === "#" + at) l.setAttribute("aria-current", "true");
-    else l.removeAttribute("aria-current");
+  bar.classList.toggle("off", first.getBoundingClientRect().bottom < innerHeight - 8);
+  let at = null,
+    named = null; // the last scene so far that the bar names
+  for (const s of scenes)
+    if (s.getBoundingClientRect().top < innerHeight * 0.4) {
+      at = s.id;
+      if (links.some((l) => l.hash === "#" + at)) named = at;
+    }
+  const mark = (a, on) => (on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  links.forEach((l) => mark(l, l.hash === "#" + named));
+  marks.forEach(([s, a]) => mark(a, s.id === at));
 }
 const soon = () => {
   if (!waiting) waiting = !!requestAnimationFrame(follow);
@@ -2246,6 +2512,7 @@ onTongue(() => {
   $("#scan figcaption").textContent = online ? t("Scannen oder antippen: Der Code öffnet die App als Demo.", "Scan or tap it: the code opens the app as a demo.") : t("Der Code des Geschäfts", "The shop's code");
 });
 
+act($("#ring"), () => bloom());
 stage();
 ask();
 play();
