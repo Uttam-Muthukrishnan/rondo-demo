@@ -10,16 +10,36 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Rondo: lend to people you know</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rondo">
+  <meta property="og:title" content="Rondo: lend money to people you know">
+  <meta property="og:description" content="A demo with made-up people. No money moves.">
+  <meta property="og:url" content="https://uttam-muthukrishnan.github.io/rondo-demo/website/">
+  <meta property="og:image" content="https://uttam-muthukrishnan.github.io/rondo-demo/website/img/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Rondo logo and a ring with 90 days: 200 euros have become 200.99 euros after 30 days.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Rondo is an app for private loans and shop bills. What it does, how it differs, how it stays safe and how it earns.">
   <meta name="theme-color" content="#1B47C9">
   <link rel="icon" type="image/svg+xml" href="../rondo/icons/icon.svg">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/scenes.css">
   <link rel="stylesheet" href="css/ask.css">
+  <link rel="stylesheet" href="css/motion.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#gap" data-de="Zum Inhalt">Skip to the content</a>
+
+<!-- The opening: the coin goes around once, the sign and the name appear, and the ring flies to its place in the page. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <svg class="intro-ring" viewBox="0 0 44 44"><circle class="in-all" cx="22" cy="22" r="19"/><circle class="in-line" cx="22" cy="22" r="19" pathLength="100"/><g class="in-turn"><circle class="in-coin" cx="22" cy="3" r="3.6"/></g></svg>
+    <svg class="intro-r" viewBox="0 0 44 44"><path class="r-a" d="M14.4 34.8V20.9a11.7 11.7 0 1 1 19.8 8.5l-5.1-3.7a5.7 5.7 0 1 0-8.6-4.8v13.9a3 3 0 0 1-6.1 0Z"/><path class="r-b" d="m28.5 27.3 7.3 5.2a3 3 0 0 1-3.5 4.9L25 32.2a3 3 0 0 1 3.5-4.9Z"/></svg>
+  </div>
+  <svg class="intro-word" viewBox="0 7 258 80"><path pathLength="100" d="M7 80V40M7 60a18 19 0 0 1 17-19.5"/><path pathLength="100" d="M35 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z"/><path pathLength="100" d="M95 80V40M95 60a18 20 0 0 1 36 0V80"/><path pathLength="100" d="M151 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM191 14V80"/><path pathLength="100" class="amber" d="M211 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z"/></svg>
+</div>
 
 <header class="bar" id="bar">
   <a class="brand" href="#top" aria-label="Rondo">
@@ -69,7 +89,7 @@
     <p class="lead" data-de="Wer im Nebenjob 600 Euro verdient und im nächsten Monat 800, hat 200 Euro übrig. Die Bank zahlt dafür fast nichts. Jemand im Freundeskreis braucht genau 200 Euro und zahlt mit der Karte etwa 17 %. Dazwischen ist viel Platz.">Somebody earns 600 euros in one month and 800 in the next, so 200 are left over. The bank pays almost nothing for them. A friend needs exactly 200 euros and would pay about 17% on a card. There is a lot of room in between.</p>
     <div class="scale" id="scale">
       <div class="line-box">
-        <span class="mark sav"><b data-de="0,54 %">0.54%</b><span data-de="Tagesgeld und Girokonto">Overnight money at a bank</span></span>
+        <span class="mark sav"><b data-de="0,54 %">0.54%</b><span data-de="Tagesgeld und Girokonto">Account at a bank</span></span>
         <span class="mark bank"><b data-de="9,17 %">9.17%</b><span data-de="Bankkredit">Bank loan</span></span>
         <span class="mark card"><b data-de="etwa 17 %">about 17%</b><span data-de="Kreditkarte in Raten">Credit card in instalments</span></span>
         <div class="axis" aria-hidden="true"><i class="room"></i></div>
@@ -78,8 +98,8 @@
       <div class="picks"><div class="pick" role="group" data-pick="sum" aria-label="Amount" data-de-label="Betrag"><button type="button" value="20000" aria-pressed="true">€200</button><button type="button" value="50000" aria-pressed="false">€500</button><button type="button" value="100000" aria-pressed="false">€1,000</button></div>
       <div class="pick" role="group" data-pick="days" aria-label="Days" data-de-label="Tage"><button type="button" value="30" aria-pressed="false" data-de="30 Tage">30 days</button><button type="button" value="90" aria-pressed="true" data-de="90 Tage">90 days</button><button type="button" value="365" aria-pressed="false" data-de="1 Jahr">1 year</button></div></div>
       <div class="sides" aria-live="polite">
-        <p><span data-de="Wer verleiht, bekommt">Who lends gets</span><b class="gets"></b><small class="gets-else"></small></p>
-        <p><span data-de="Wer leiht, zahlt">Who borrows pays</span><b class="pays"></b><small class="pays-else"></small></p>
+        <p><span data-de="Wer verleiht, bekommt">The lender gets</span><b class="gets"></b><small class="gets-else"></small></p>
+        <p><span data-de="Wer leiht, zahlt">The borrower pays</span><b class="pays"></b><small class="pays-else"></small></p>
       </div>
     </div>
     <p class="fine" data-de="Höchstens 12 % im Jahr, vorgeschlagen sind 6 %. Geld bei der Bank ist durch die Einlagensicherung geschützt, ein Kredit an eine Person nicht. Zinsen der Banken: Bundesbank, Oktober 2026.">12% a year at most, 6% is suggested. Money at a bank is protected by deposit insurance, a loan to a person is not. Rates at banks: Bundesbank, October 2026.</p>
@@ -105,8 +125,13 @@
 
 <section class="scene bill" id="bill" data-name="One bill, two views" data-name-de="Eine Rechnung, zwei Seiten">
   <div class="in">
+    <div class="beside">
+    <div class="say">
     <h2 data-de="Eine Rechnung, von zwei Seiten gesehen.">One bill, seen from both sides.</h2>
     <p class="lead" data-de="Das Geschäft tippt den Betrag ein und zeigt einen Code. Die Kundin scannt ihn und zahlt sofort oder innerhalb der freien Tage. Danach gilt der gesetzliche Verzugszins, eine Mahngebühr gibt es nicht.">The shop types in the amount and shows a code. The customer scans it and pays at once or within the free days. After that the statutory rate for late payment applies. There is no reminder fee.</p>
+    </div>
+    <figure class="scan" id="scan"><div class="scan-card"><svg aria-hidden="true"><path/></svg><i aria-hidden="true"></i><b class="scan-sum" aria-hidden="true"></b></div><figcaption></figcaption></figure>
+    </div>
     <div class="both" id="billBox">
       <div class="slip cust"><p class="who"><span class="face her"><b>MS</b></span><span><b>Mia Sommer</b><small data-de="Kundin">Customer</small></span></p><p class="slip-say" data-de="Sie zahlen">You pay</p><p class="slip-sum"></p><p class="slip-why"></p></div>
       <div class="slip shop"><p class="who"><span class="face biz"><b>FA</b></span><span><b>Fahrradhilfe Alex</b><small data-de="Geschäft">Shop</small></span></p><p class="slip-say" data-de="Sie bekommen">You receive</p><p class="slip-sum"></p><p class="slip-why"></p></div>
@@ -157,7 +182,7 @@
           <div><dt data-de="Kassieren mit Code">Payment by code</dt><dd data-de="Betrag tippen, Code zeigen, fertig. Kein Kartengerät.">Type the amount, show the code, done. No card reader.</dd></div>
           <div><dt data-de="Jetzt oder später">Now or later</dt><dd data-de="Üblich sind 30 Tage ohne Zinsen, möglich sind bis zu 50.">30 days without interest as a rule, up to 50 are possible.</dd></div>
           <div><dt data-de="Offene Beträge">Open sums</dt><dd data-de="Was hereinkommt und was überfällig ist, auf einen Blick.">What is coming in and what is overdue, at a glance.</dd></div>
-          <div><dt data-de="Rechnung als PDF">Invoice as a PDF</dt><dd data-de="Mit fortlaufender Nummer und Ihren Angaben.">With running numbers and your details.</dd></div>
+          <div><dt data-de="Rechnung als PDF">Bill as a PDF</dt><dd data-de="Mit Zahlungsziel, allen Zahlungen und einer Kennung.">With the day it is due, every payment and a reference.</dd></div>
           <div><dt data-de="Zahlung nicht gefunden">Payment not found</dt><dd data-de="Der PayPal-Code klärt es. Solange eine Zahlung unterwegs ist, gibt es keine Erinnerung.">The PayPal code settles it. While a payment is on its way there is no reminder.</dd></div>
           <div><dt data-de="Kredite zwischen Geschäften">Loans between businesses</dt><dd data-de="Bis 10.000 Euro, mit denselben klaren Regeln.">Up to 10,000 euros, with the same clear rules.</dd></div>
         </dl>
@@ -193,19 +218,19 @@
 
 <section class="scene compare" id="compare" data-name="The difference" data-name-de="Der Unterschied">
   <div class="in">
-    <h2 data-de="Was andere können und was nur Rondo verbindet.">What others do, and what only Rondo puts together.</h2>
-    <p class="lead" data-de="Für jeden Teil gibt es schon etwas. Nichts davon passt für 200 Euro zwischen zwei Menschen, die sich kennen.">There is already something for every single part. None of it fits 200 euros between two people who know each other.</p>
+    <h2 data-de="Was andere können und was Rondo verbindet.">What others do, and what Rondo puts together.</h2>
+    <p class="lead" data-de="Für jeden Teil gibt es schon etwas. Rondo ist für den Fall dazwischen gemacht: 200 Euro zwischen zwei Menschen, die sich kennen.">There is already something for every single part. Rondo is made for the case in between: 200 euros between two people who know each other.</p>
     <div class="pick wrap versus" role="group" data-pick="versus" aria-label="Compare Rondo with" data-de-label="Rondo vergleichen mit">
       <button type="button" value="1" aria-pressed="true" data-de="Kreditkarte">Credit card</button><button type="button" value="2" aria-pressed="false" data-de="Später zahlen">Pay later</button><button type="button" value="3" aria-pressed="false" data-de="Kreditmarktplatz">Loan marketplace</button><button type="button" value="4" aria-pressed="false" data-de="Teilen-App">Splitting app</button><button type="button" value="5" aria-pressed="false" data-de="Handschlag">Handshake</button>
     </div>
     <table id="versus" data-show="1">
       <thead><tr><td></td><th scope="col">Rondo</th><th scope="col" data-de="Kreditkarte in Raten">Credit card in instalments</th><th scope="col" data-de="Jetzt kaufen, später zahlen">Buy now, pay later</th><th scope="col" data-de="Kreditmarktplatz">Loan marketplace</th><th scope="col" data-de="App zum Teilen von Ausgaben">App for splitting expenses</th><th scope="col" data-de="Handschlag">Handshake</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-de="Was es kostet">What it costs</th><td data-de="6 % im Jahr empfohlen, höchstens 12 %">6% a year suggested, 12% at most</td><td data-de="etwa 17 % im Jahr">about 17% a year</td><td data-de="anfangs oft nichts, danach Zinsen und Mahngebühren">often nothing at first, then interest and reminder fees</td><td data-de="je nach Bonität, dazu Gebühren">depends on the credit check, plus fees</td><td data-de="kein Kredit, kein Zins">no loan, no interest</td><td data-de="nichts oder nie geklärt">nothing, or never settled</td></tr>
+        <tr><th scope="row" data-de="Was es kostet">What it costs</th><td data-de="6 % im Jahr als Vorschlag, höchstens 12 %">6% a year suggested, 12% at most</td><td data-de="etwa 17 % im Jahr">about 17% a year</td><td data-de="anfangs oft nichts, danach Zinsen und Mahngebühren">often nothing at first, then interest and reminder fees</td><td data-de="je nach Bonität, dazu Gebühren">depends on the credit check, plus fees</td><td data-de="kein Kredit, kein Zins">no loan, no interest</td><td data-de="nichts oder nie geklärt">nothing, or never settled</td></tr>
         <tr><th scope="row" data-de="Wer die Zinsen bekommt">Who gets the interest</th><td data-de="der Mensch, der verleiht">the person who lends</td><td data-de="die Bank">the bank</td><td data-de="der Anbieter">the provider</td><td data-de="fremde Anleger">investors you don't know</td><td data-de="niemand">nobody</td><td data-de="niemand">nobody</td></tr>
         <tr><th scope="row" data-de="200 Euro für ein paar Wochen">200 euros for a few weeks</th><td data-de="ja, auf den Tag genau">yes, exact to the day</td><td data-de="ja, zum hohen Zins">yes, at a high rate</td><td data-de="nur beim Einkauf">only when shopping</td><td data-de="selten, eher größere Summen und Jahre">rarely, rather larger sums and years</td><td data-de="notiert nur, wer wem etwas schuldet">only notes who owes whom</td><td data-de="ja">yes</td></tr>
-        <tr><th scope="row" data-de="Beide sehen denselben Stand">Both see the same state</th><td data-de="ja, jede Zahlung wird bestätigt">yes, every payment is confirmed</td><td data-de="nein">no</td><td data-de="nein">no</td><td data-de="über den Anbieter">through the provider</td><td data-de="ja, ohne Vertrag">yes, without a contract</td><td data-de="nein, nur aus der Erinnerung">no, only from memory</td></tr>
-        <tr><th scope="row" data-de="Gebühr für eine Erinnerung">Fee for a reminder</th><td data-de="nie">never</td><td data-de="möglich">possible</td><td data-de="31 % der Nutzer haben schon eine gezahlt">31% of users have paid one</td><td data-de="möglich">possible</td><td data-de="keine">none</td><td data-de="keine, dafür peinlich">none, but awkward</td></tr>
+        <tr><th scope="row" data-de="Beide sehen denselben Stand">Both see the same figures</th><td data-de="ja, jede Zahlung wird bestätigt">yes, every payment is confirmed</td><td data-de="nein">no</td><td data-de="nein">no</td><td data-de="über den Anbieter">through the provider</td><td data-de="ja, ohne Vertrag">yes, without a contract</td><td data-de="nein, nur aus der Erinnerung">no, only from memory</td></tr>
+        <tr><th scope="row" data-de="Gebühr für eine Erinnerung">Fee for a reminder</th><td data-de="nie">never</td><td data-de="möglich">possible</td><td data-de="31 % der Nutzer haben in sechs Monaten eine gezahlt">31% of users paid one within six months</td><td data-de="möglich">possible</td><td data-de="keine">none</td><td data-de="keine, dafür peinlich">none, but awkward</td></tr>
         <tr><th scope="row" data-de="Rechnung im kleinen Laden">Bill in a small shop</th><td data-de="ja, mit Code und freien Tagen">yes, with a code and free days</td><td data-de="nur mit Kartengerät">only with a card reader</td><td data-de="wenn der Laden angebunden ist">if the shop is connected</td><td data-de="nein">no</td><td data-de="nein">no</td><td data-de="Zettel an der Kasse">a note at the till</td></tr>
         <tr><th scope="row" data-de="Lohn, Steuern und Budget">Pay, tax and budget</th><td data-de="ja, alles dabei">yes, all included</td><td data-de="nein">no</td><td data-de="nein">no</td><td data-de="nein">no</td><td data-de="nur Ausgaben">spending only</td><td data-de="nein">no</td></tr>
       </tbody>
@@ -218,17 +243,20 @@
 <section class="scene pay" id="payback" data-name="Paying back" data-name-de="Zurückzahlen">
   <div class="in">
     <h2 data-de="Die Karte verlangt nur wenig. Darum dauert es so lange.">The card asks for very little. That is why it takes so long.</h2>
-    <p class="lead" data-de="Viele Karten mit Ratenzahlung wollen im Monat nur etwa 3 % der offenen Summe. Rondo zeigt vorher, was das heißt, und lässt Sie den Monatsbetrag selbst wählen.">Many cards with instalments ask for only about 3% of the open sum a month. Rondo shows what that means beforehand and lets you choose the monthly amount yourself.</p>
+    <p class="lead" data-de="Viele Karten mit Ratenzahlung wollen im Monat nur 3 oder 5 % der offenen Summe. Rondo zeigt vorher, was das heißt, und lässt Sie den Monatsbetrag selbst wählen.">Many cards with instalments ask for only 3 or 5% of the open sum a month. Rondo shows what that means beforehand and lets you choose the monthly amount yourself.</p>
     <div class="race" id="race">
       <div class="knobs">
         <label><span data-de="Offen sind">Open today</span><output class="k-debt"></output><input type="range" name="debt" min="10000" max="100000" step="10000" value="100000"></label>
         <label><span data-de="Zurück im Monat">Back each month</span><output class="k-month"></output><input type="range" name="month" min="1000" max="20000" step="1000" value="5000"></label>
       </div>
+      <div class="course">
       <ol class="lanes">
         <li class="us"><p><b data-de="Rondo, 6 %">Rondo, 6%</b><span></span></p><i><u></u></i></li>
         <li><p><b data-de="Karte, gleicher Monatsbetrag">Card, same amount each month</b><span></span></p><i><u></u></i></li>
         <li><p><b data-de="Karte, nur das Minimum">Card, the minimum only</b><span></span></p><i><u></u></i></li>
       </ol>
+      <p class="rerun"><button type="button" class="btn small" id="rerun" data-de="Noch einmal laufen lassen">Run it again</button></p>
+      </div>
     </div>
     <p class="fine" data-de="Gerechnet mit 17 % effektivem Jahreszins und einer Mindestrate von 3 %, mindestens 5 Euro. Echte Karten weichen davon ab.">Worked out with an effective 17% a year and a minimum of 3%, at least 5 euros. Real cards differ.</p>
   </div>
@@ -261,37 +289,48 @@
   <div class="in two">
     <div class="say">
       <h2 data-de="Das Geld ist da. Der Bedarf auch.">The money is there. So is the need.</h2>
-      <p class="lead" data-de="Private Haushalte in Deutschland haben 1.938 Milliarden Euro täglich verfügbar bei Banken liegen, zu 0,54 % Zinsen. Kredite auf Kreditkarten kosten im Schnitt 17,68 %.">Private households in Germany keep 1,938 billion euros at banks as overnight money, at 0.54% interest. Credit on credit cards costs 17.68% on average.</p>
+      <p class="lead" data-de="Private Haushalte in Deutschland haben 1.938 Milliarden Euro täglich verfügbar bei Banken liegen, zu 0,54 % Zinsen. Kredite auf Kreditkarten kosten im Schnitt 17,68 %.">Private households in Germany keep 1,938 billion euros at banks that they can use any day, at 0.54% interest. Credit on credit cards costs 17.68% on average.</p>
       <ul class="facts">
-        <li><b data-de="38 %">38%</b><span data-de="haben in den letzten sechs Monaten etwas gekauft und später bezahlt. 2022 waren es 25 %.">bought something in the past six months and paid later. In 2022 it was 25%.</span></li>
-        <li><b data-de="31 %">31%</b><span data-de="von ihnen haben dabei mindestens eine Mahngebühr gezahlt.">of them paid at least one reminder fee.</span></li>
-        <li><b data-de="33 %">33%</b><span data-de="der Menschen, die kurzfristig Geld brauchten, liehen es in der Familie, 13 % bei Freunden. Zur Bank gingen 40 %.">of people who needed money at short notice borrowed it from family, 13% from friends. 40% went to a bank.</span></li>
-        <li><b data-de="25 %">25%</b><span data-de="haben kein ausreichendes Polster für einen Engpass.">have no sufficient buffer when money runs short.</span></li>
+        <li><b data-de="38 %">38%</b><span data-de="haben in den letzten sechs Monaten etwas gekauft und später bezahlt. Im Mai 2022 waren es 25 %.">bought something in the past six months and paid later. In May 2022 it was 25%.</span></li>
+        <li><b data-de="31 %">31%</b><span data-de="von ihnen haben in dieser Zeit mindestens eine Mahngebühr gezahlt.">of them paid at least one reminder fee in that time.</span></li>
+        <li><b data-de="33 %">33%</b><span data-de="der Menschen, die zusätzlich Geld brauchten, liehen es in der Familie, 13 % bei Freunden. Zur Bank gingen 40 %.">of people who needed extra money borrowed it from family, 13% from friends. 40% went to a bank.</span></li>
+        <li><b data-de="25 %">25%</b><span data-de="der befragten Erwachsenen hatten nicht genug Reserven.">of the adults asked did not have enough in reserve.</span></li>
       </ul>
     </div>
     <figure class="balls" id="balls">
-      <svg viewBox="0 0 480 480" role="img" aria-label="Three circles, their areas to scale: 1,938 billion euros of overnight money, 27.4 billion of overdrafts, 7.0 billion of card credit" data-de-label="Drei Kreise, die Flächen maßstäblich: 1.938 Milliarden Euro täglich fällig, 27,4 Milliarden Überziehungskredite, 7,0 Milliarden Kreditkartenkredite"><circle class="b1" cx="240" cy="210" r="206"/><circle class="b2" cx="36" cy="452" r="24.5"/><circle class="b3" cx="284" cy="452" r="12.4"/></svg>
+      <svg viewBox="0 0 480 480" role="img" aria-label="Three circles, their areas to scale: 1,938 billion euros available any day, 27.4 billion of overdrafts, 7.0 billion of card credit" data-de-label="Drei Kreise, die Flächen maßstäblich: 1.938 Milliarden Euro täglich fällig, 27,4 Milliarden Überziehungskredite, 7,0 Milliarden Kreditkartenkredite"><circle class="b1" cx="240" cy="210" r="206"/><circle class="b2" cx="36" cy="452" r="24.5"/><circle class="b3" cx="284" cy="452" r="12.4"/></svg>
       <figcaption><p class="c1"><b data-de="1.938 Mrd. €">€1,938 bn</b><span data-de="liegen bereit, zu 0,54 %">lie ready, at 0.54%</span></p><p class="c2"><b data-de="27,4 Mrd. €">€27.4 bn</b><span data-de="Konto überzogen, zu 9,69 %">overdrawn accounts, at 9.69%</span></p><p class="c3"><b data-de="7,0 Mrd. €">€7.0 bn</b><span data-de="Kartenkredite, zu 17,68 %">card credit, at 17.68%</span></p></figcaption>
     </figure>
   </div>
   <div class="in"><details class="src"><summary data-de="Quellen">Sources</summary><ul>
     <li><a href="https://www.bundesbank.de/resource/blob/650658/f5b4b4a5b39f66ba429e07537328630e/472B63F073F071307366337C94F8C870/s510atsuhde-data.pdf" target="_blank" rel="noopener" data-de="Deutsche Bundesbank, Zinsstatistik vom 2. Dezember 2026: Einlagen, Überziehungen, Kartenkredite und Konsumentenkredite im Oktober 2026">Deutsche Bundesbank, interest rate statistics of 2 December 2026: deposits, overdrafts, card credit and consumer loans in October 2026</a></li>
     <li><a href="https://www.it-finanzmagazin.de/bnpl-nutzung-hoechststand-bonitaetspruefung-255521/" target="_blank" rel="noopener" data-de="Nordlight Research für die Schufa, 1.000 Personen, September und Oktober 2026: später zahlen, Mahngebühren">Nordlight Research for Schufa, 1,000 people, September and October 2026: paying later, reminder fees</a></li>
-    <li><a href="https://www.cash-online.de/a/jeder-vierte-pumpt-sich-geld-678308/" target="_blank" rel="noopener" data-de="YouGov für Barclays, 2.027 Personen, Mai 2024: Polster und Geldgeber.">YouGov for Barclays, 2,027 people, May 2024: buffer and lenders</a></li>
+    <li><a href="https://www.cash-online.de/a/jeder-vierte-pumpt-sich-geld-678308/" target="_blank" rel="noopener" data-de="YouGov für Barclays, 2.027 Personen, Mai 2024: Reserven und Geldgeber">YouGov for Barclays, 2,027 people, May 2024: reserves and lenders</a></li>
+    <li><a href="https://www.finanztip.de/kreditkarten/revolving-kreditkarten/" target="_blank" rel="noopener" data-de="Finanztip: Mindestraten von Kreditkarten mit Ratenzahlung">Finanztip: minimum payments of credit cards with instalments</a></li>
   </ul></details></div>
 </section>
 
 <section class="scene rules" id="rules" data-name="Rules" data-name-de="Regeln">
   <div class="in">
+    <div class="beside">
+    <div class="say">
     <h2 data-de="Rund um das deutsche Recht gebaut.">Built around German law.</h2>
     <p class="lead" data-de="Jede Grenze in der App hat einen Grund. App und Datenbank prüfen dieselben Regeln.">Every limit in the app has a reason. The app and the database check the same rules.</p>
+    </div>
+    <div class="judge" id="judge">
+      <h3 data-de="Versuchen Sie, eine Regel zu brechen">Try to break a rule</h3>
+      <p class="judge-ask"><button type="button" value="rate" data-de="Zu 15 % verleihen">Lend at 15%</button><button type="button" value="licence" data-de="Dritter Kredit mit Zinsen">A third loan with interest</button><button type="button" value="lenders" data-de="Sechster offener Kredit">A sixth open loan</button><button type="button" value="fine" data-de="200 Euro zu 6 %">200 euros at 6%</button></p>
+      <p class="judge-say" role="status"><b></b><span></span></p>
+      <p class="judge-how" data-de="Es antwortet derselbe Programmteil wie in der App.">The answer comes from the same code as in the app.</p>
+    </div>
+    </div>
     <dl class="law">
-      <div><dt data-de="12 %">12%</dt><dd><b data-de="Höchster Zins im Jahr">Highest rate a year</b><span data-de="Weit über dem Markt wäre ein Kredit nichtig (§ 138 BGB). Der Markt liegt bei etwa 9 %.">A loan far above the market would be void (§ 138 BGB). The market is at about 9%.</span></dd></div>
-      <div><dt data-de="2 Kredite">2 loans</dt><dd><b data-de="mit Zinsen, je Person in 12 Monaten">with interest, per person in 12 months</b><span data-de="Wer auf Dauer mit Gewinn verleiht, braucht eine Erlaubnis (§ 32 KWG).">Whoever lends for profit on a lasting basis needs a licence (§ 32 KWG).</span></dd></div>
+      <div><dt data-de="12 %">12%</dt><dd><b data-de="Höchster Zins im Jahr">Highest rate a year</b><span data-de="Weit über dem Markt kann ein Kredit nichtig sein (§ 138 BGB). Der Markt liegt bei etwa 9 %.">A loan far above the market can be void (§ 138 BGB). The market is at about 9%.</span></dd></div>
+      <div><dt data-de="2 Kredite">2 loans</dt><dd><b data-de="mit Zinsen, je Person in 12 Monaten">with interest, per person in 12 months</b><span data-de="Wer auf Dauer mit Gewinn verleiht, braucht eine Erlaubnis (§ 32 KWG). Die BaFin sieht das meist ab dem zweiten oder dritten Kredit.">Whoever lends for profit on a lasting basis needs a licence (§ 32 KWG). BaFin usually sees that from the second or third loan on.</span></dd></div>
       <div><dt data-de="5 offen">5 open</dt><dd><b data-de="Kredite je Person, die leiht">loans per person who borrows</b><span data-de="Geld von vielen anzunehmen kann ein Bankgeschäft sein.">Taking money from many people can be banking business.</span></dd></div>
       <div><dt data-de="Kein Zins">No interest</dt><dd><b data-de="auf Zinsen">on interest</b><span data-de="Im Voraus lässt sich das nicht vereinbaren (§ 248 BGB). Rondo rechnet einfach, Tag für Tag.">That can't be agreed in advance (§ 248 BGB). Rondo counts simply, day by day.</span></dd></div>
-      <div><dt data-de="50 Tage">50 days</dt><dd><b data-de="darf ein Geschäft höchstens frei warten">at most may a shop wait free of charge</b><span data-de="Bis dahin gelten die Regeln für Verbraucherkredite nicht (§ 506 BGB). Im Fernabsatz sind es 14 Tage.">Up to then the rules for consumer credit don't apply (§ 506 BGB). For distance selling it is 14 days.</span></dd></div>
-      <div><dt data-de="3 Monate">3 months</dt><dd><b data-de="Frist, wenn kein Ende vereinbart ist">notice if no end is agreed</b><span data-de="So steht es im Gesetz (§ 488 BGB). Früher zurückzahlen geht immer.">As the law says (§ 488 BGB). Paying back earlier is always possible.</span></dd></div>
+      <div><dt data-de="50 Tage">50 days</dt><dd><b data-de="wartet ein Geschäft höchstens kostenlos">is the longest a shop waits free of charge</b><span data-de="Bis dahin gelten die Regeln für Verbraucherkredite nicht (§ 506 BGB). Für größere Firmen im Onlinehandel sind es 14 Tage.">Up to then the rules for consumer credit don't apply (§ 506 BGB). For larger companies selling online it is 14 days.</span></dd></div>
+      <div><dt data-de="3 Monate">3 months</dt><dd><b data-de="Frist, wenn kein Ende vereinbart ist">notice if no end is agreed</b><span data-de="So steht es im Gesetz (§ 488 BGB). In Rondo geht früher zurückzahlen immer.">As the law says (§ 488 BGB). In Rondo, paying back earlier is always possible.</span></dd></div>
     </dl>
     <p class="fine" data-de="So lesen wir Gesetz und Hinweise der BaFin. Vor dem ersten echten Kredit prüft das eine Kanzlei für Bankrecht.">This is how we read the law and BaFin's guidance. A law firm for banking law will check it before the first real loan.</p>
   </div>
@@ -302,8 +341,8 @@
     <h2 data-de="Kostenlos für alle. Rondo verdient, wenn etwas gelingt.">Free for everyone. Rondo earns when something works out.</h2>
     <ul class="ways">
       <li><b data-de="0,9 %">0.9%</b><span data-de="einer bezahlten Rechnung. Das zahlt das Geschäft.">of a paid bill. The shop pays it.</span></li>
-      <li><b data-de="10 %">10%</b><span data-de="der Zinsen. Das zahlt, wer verleiht, nie wer leiht.">of the interest. Who lends pays it, never who borrows.</span></li>
-      <li><b>Plus</b><span data-de="Monatspreis für Geschäfte mit mehreren Personen, Rechten und doppelter Freigabe. Preis offen.">A monthly price for businesses with several people, rights and double approval. Price open.</span></li>
+      <li><b data-de="10 %">10%</b><span data-de="der Zinsen. Das zahlt, wer verleiht, nie wer leiht.">of the interest. The lender pays it, never the borrower.</span></li>
+      <li><b>Plus</b><span data-de="Monatspreis für Geschäfte mit mehreren Personen, Rechten und doppelter Freigabe. Der Preis steht noch nicht fest.">A monthly price for businesses with several people, rights and double approval. The price is not set yet.</span></li>
     </ul>
     <div class="till" id="earnBox">
       <div class="knobs">
@@ -344,8 +383,10 @@
       <p class="mail"><a class="btn dark" href="mailto:uttamkrishnan.de@gmail.com?subject=Rondo">uttamkrishnan.de@gmail.com</a><button type="button" class="btn line" id="copy" data-de="Adresse kopieren">Copy the address</button></p>
       <p class="maker"><b>Uttam Muthukrishnan</b><span data-de="Idee und Entwicklung">Idea and development</span></p>
     </div>
+    <div class="home" id="home">
     <svg class="closed" id="closed" viewBox="-3 -3 50 50" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="100"/><path d="M14.4 34.8V20.9a11.7 11.7 0 1 1 19.8 8.5l-5.1-3.7a5.7 5.7 0 1 0-8.6-4.8v13.9a3 3 0 0 1-6.1 0Z"/><path class="r-b" d="m28.5 27.3 7.3 5.2a3 3 0 0 1-3.5 4.9L25 32.2a3 3 0 0 1 3.5-4.9Z"/><g><circle class="back" cx="22" cy="2" r="2.6"/></g></svg>
     <figure class="qr" id="qr" hidden><svg aria-hidden="true"><path/></svg><figcaption data-de="Diese Seite auf dem Handy öffnen">Open this page on your phone</figcaption></figure>
+    </div>
   </div>
 </section>
 </main>
@@ -353,7 +394,7 @@
 <footer class="foot"><div class="in">
   <p dir="ltr">© 2026 Uttam Muthukrishnan. Rondo</p>
   <p><a href="../rondo/legal.html" data-de="Impressum und Datenschutz">Legal notice and privacy</a></p>
-  <p data-de="Rondo ist keine Bank und hält kein Geld. Alle Personen und Beträge auf dieser Seite sind erfunden. PayPal, Face ID, iPhone und Android sind Marken ihrer Inhaber, zu denen Rondo keine Verbindung hat.">Rondo is not a bank and holds no money. All people and amounts on this page are made up. PayPal, Face ID, iPhone and Android are trademarks of their owners, with whom Rondo has no connection.</p>
+  <p data-de="Rondo ist keine Bank und hält kein Geld. Alle Personen auf dieser Seite und ihre Beträge sind erfunden. Die Zahlen zum Markt stammen aus den dort genannten Quellen. PayPal, Face ID, iPhone und Android sind Marken ihrer Inhaber, zu denen Rondo keine Verbindung hat.">Rondo is not a bank and holds no money. All people on this page and their amounts are made up. The figures about the market come from the sources named there. PayPal, Face ID, iPhone and Android are trademarks of their owners, with whom Rondo has no connection.</p>
 </div></footer>
 
 <div class="stage" id="stage" hidden><button type="button" class="round" data-step="-1" aria-label="Back" data-de-label="Zurück"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-back"/></svg></button><p><b id="stageName"></b><span id="stageAt"></span></p><button type="button" class="round" data-step="1" aria-label="Next" data-de-label="Weiter"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-next"/></svg></button><button type="button" class="btn small" id="leave" data-de="Beenden">Exit</button></div>

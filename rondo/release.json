@@ -1,6 +1,6 @@
 {
  "app": "Rondo",
- "version": "c44295913a",
+ "version": "5ef2c2d850",
  "demo": true,
  "files": {
   "assets/lang-ar.8c4b5bab42.json": "8c4b5bab4225cc0e936e83aff7ed292aec4360ef248106127bd3a9c2cc9b0891",
@@ -31,7 +31,7 @@
   "assets/app.1e29381934.js": "1e29381934e743162520508837170c57cc0f84f65ae96a3cfbf66fd07ef12dc8",
   "assets/supabase.8596965fe9.js": "8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7",
   "assets/app.ba70c95bd7.css": "ba70c95bd7a9a436de588776ddad167d252d01eeb677ed9e35402ea203d858cd",
-  "index.html": "ffdd87dd0eb84e92b74ceb5af9623abf7b619c1430d4d62c19fc5addee81560d",
+  "index.html": "19a81fc03084dffcba5c90e632e607d84abeb97bb2cbd77d4e7c5930403d284b",
   "assets/legal.54e837e365.css": "54e837e365aed5abe519492f1a93e787419981dbbe2b9ffc23bc343e84d72b7a",
   "legal.html": "eb092fa2558875fdea869bd0db971a443f64056c34367c9c258cd7a3cfdfc212",
   "manifest.webmanifest": "680dc5d5aac4f675e4a78fc2bba3b4ee72f093ce7833c0d89f8162ab8ac63587",
@@ -46,6 +46,6 @@
   "api/v1/de/2027.json": "f23ca2392637d962d79624e7ab4fd0de4d22fed0044123d5021cd23e42646682",
   "api/v1/index.json": "8fae56a3ac93d6d63b85e516f9f850d38bee0756512ffe6ac2bbfe655369720d",
   "api/v1/rules/de.json": "d23e46d3554db9393b8b030b0bcd546cde574843381bfcea2a6c2f8c4b28c9e4",
-  "sw.js": "24d926692d3630d3c83f102d5e2a6e868fa3a536e40356f93a055141c343d80a"
+  "sw.js": "984e9f7efd851c34e393f0b4322e3dec047e6fb346432d7815eaa33ec95be893"
  }
 }

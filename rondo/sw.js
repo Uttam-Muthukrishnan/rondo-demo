@@ -6,7 +6,7 @@
 // Its caches have their own names, so they never clear those of another app on the same address.
 const SCOPE = self.registration.scope;
 const FAMILY = "rondo-v";
-const VERSION = "c44295913a"; // made from the contents of the files below by scripts/release.mjs
+const VERSION = "5ef2c2d850"; // made from the contents of the files below by scripts/release.mjs
 const CACHE = FAMILY + VERSION;
 const SHELL = [
   "./",

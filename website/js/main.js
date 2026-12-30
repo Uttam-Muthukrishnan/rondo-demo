@@ -1,6 +1,404 @@
 /* Rondo — © 2026 Uttam Muthukrishnan. All rights reserved. */
-/* ../rondo/src/domain/loans.js */
+/* ../rondo/src/core/languages.js */
 const m0 = (() => {
+const LANGUAGES = [
+  ["en", "English", "English", "en-GB"],
+  ["de", "Deutsch", "German", "de-DE"],
+  ["ar", "العربية", "Arabic", "ar-AE-u-ca-gregory-nu-latn"],
+  ["bn", "বাংলা", "Bengali", "bn-BD-u-nu-latn"],
+  ["zh", "简体中文", "Chinese (Simplified)", "zh-CN"],
+  ["es", "Español", "Spanish", "es-ES"],
+  ["fr", "Français", "French", "fr-FR"],
+  ["hi", "हिन्दी", "Hindi", "hi-IN-u-nu-latn"],
+  ["id", "Bahasa Indonesia", "Indonesian", "id-ID"],
+  ["it", "Italiano", "Italian", "it-IT"],
+  ["ja", "日本語", "Japanese", "ja-JP"],
+  ["sw", "Kiswahili", "Swahili", "sw-KE"],
+  ["ko", "한국어", "Korean", "ko-KR"],
+  ["nl", "Nederlands", "Dutch", "nl-NL"],
+  ["fa", "فارسی", "Persian", "fa-IR-u-ca-gregory-nu-latn"],
+  ["pl", "Polski", "Polish", "pl-PL"],
+  ["pt", "Português", "Portuguese", "pt-BR"],
+  ["ru", "Русский", "Russian", "ru-RU"],
+  ["ta", "தமிழ்", "Tamil", "ta-IN-u-nu-latn"],
+  ["te", "తెలుగు", "Telugu", "te-IN-u-nu-latn"],
+  ["th", "ไทย", "Thai", "th-TH-u-ca-gregory-nu-latn"],
+  ["tr", "Türkçe", "Turkish", "tr-TR"],
+  ["uk", "Українська", "Ukrainian", "uk-UA"],
+  ["ur", "اردو", "Urdu", "ur-PK-u-nu-latn"],
+  ["vi", "Tiếng Việt", "Vietnamese", "vi-VN"],
+].map(([code, name, english, locale]) => ({ code, name, english, locale, rtl: ["ar", "fa", "ur"].includes(code) }));
+
+/** The first language of the device that the app speaks, or English. */
+function best(wanted) {
+  for (const w of wanted) {
+    const two = String(w).toLowerCase().split("-")[0],
+      hit = LANGUAGES.find((l) => l.code === two);
+    if (hit) return hit.code;
+  }
+  return "en";
+}
+return { LANGUAGES, best };
+})();
+/* ../rondo/src/domain/qr.js */
+const m1 = (() => {
+const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22];
+const BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9];
+const EXP = new Uint8Array(512);
+const LOG = new Uint8Array(256);
+
+for (let i = 0, x = 1; i < 255; i++) {
+  EXP[i] = EXP[i + 255] = x;
+  LOG[x] = i;
+  x <<= 1;
+  if (x & 256) x ^= 0x11d;
+}
+const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+function rs(data, n) {
+  let g = [1];
+  for (let i = 0; i < n; i++) {
+    const h = new Array(g.length + 1).fill(0);
+    g.forEach((c, k) => {
+      h[k] ^= c;
+      h[k + 1] ^= mul(c, EXP[i]);
+    });
+    g = h;
+  }
+  const r = [...data, ...new Array(n).fill(0)];
+  for (let i = 0; i < data.length; i++) {
+    const f = r[i];
+    if (f) for (let k = 0; k < g.length; k++) r[i + k] ^= mul(g[k], f);
+  }
+  return r.slice(data.length);
+}
+const marks = (v) => {
+  if (v === 1) return [];
+  const n = Math.floor(v / 7) + 2,
+    step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2,
+    out = [6];
+  for (let p = v * 4 + 10; out.length < n; p -= step) out.splice(1, 0, p);
+  return out;
+};
+const room = (v) => {
+  const a = marks(v).length;
+  return Math.floor(((16 * v + 128) * v + 64 - (a ? (25 * a - 10) * a - 55 : 0) - (v > 6 ? 36 : 0)) / 8);
+};
+
+/** The code as rows of true (dark) and false. Throws if the text is too long. */
+function matrix(text) {
+  const bytes = [...new TextEncoder().encode(text)];
+  let v = 1;
+  const fits = (n) => room(n) - ECC[n] * BLOCKS[n];
+  while (v < 14 && bytes.length + (v < 10 ? 2 : 3) > fits(v)) v++;
+  if (v > 13) throw new Error("too long");
+  let bits =
+    "0100" + bytes.length.toString(2).padStart(v < 10 ? 8 : 16, "0") + bytes.map((b) => b.toString(2).padStart(8, "0")).join("");
+  const all = fits(v) * 8;
+  bits += "0".repeat(Math.min(4, all - bits.length));
+  bits += "0".repeat((8 - (bits.length % 8)) % 8);
+  const data = bits.match(/.{8}/g).map((b) => parseInt(b, 2));
+  for (let p = 0xec; data.length < all / 8; p ^= 0xec ^ 0x11) data.push(p);
+  const n = BLOCKS[v],
+    short = n - (room(v) % n),
+    size = Math.floor(room(v) / n) - ECC[v],
+    blocks = [];
+  for (let i = 0, at = 0; i < n; i++) {
+    const d = data.slice(at, (at += size + (i < short ? 0 : 1)));
+    blocks.push([d, rs(d, ECC[v])]);
+  }
+  const words = [];
+  for (let i = 0; i <= size; i++)
+    blocks.forEach(([d]) => {
+      if (i < d.length) words.push(d[i]);
+    });
+  for (let i = 0; i < ECC[v]; i++) blocks.forEach(([, e]) => words.push(e[i]));
+
+  const w = v * 4 + 17,
+    m = Array.from({ length: w }, () => new Array(w).fill(null)),
+    put = (y, x, d) => {
+      if (y >= 0 && x >= 0 && y < w && x < w) m[y][x] = d;
+    };
+  for (let i = 0; i < w; i++) {
+    m[6][i] = m[i][6] = i % 2 === 0;
+  }
+  [
+    [3, 3],
+    [3, w - 4],
+    [w - 4, 3],
+  ].forEach(([y, x]) => {
+    for (let a = -4; a < 5; a++)
+      for (let b = -4; b < 5; b++) {
+        const d = Math.max(Math.abs(a), Math.abs(b));
+        put(y + a, x + b, d !== 2 && d !== 4);
+      }
+  });
+  const al = marks(v);
+  al.forEach((y, i) =>
+    al.forEach((x, k) => {
+      if ((!i && !k) || (!i && k === al.length - 1) || (i === al.length - 1 && !k)) return;
+      for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) m[y + a][x + b] = Math.max(Math.abs(a), Math.abs(b)) !== 1;
+    }),
+  );
+  const format = (mask) => {
+    let r = mask;
+    for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >> 9) * 0x537);
+    const f = ((mask << 10) | r) ^ 0x5412,
+      bit = (i) => ((f >> i) & 1) === 1; // level M is 00
+    for (let i = 0; i < 6; i++) m[i][8] = bit(i);
+    m[7][8] = bit(6);
+    m[8][8] = bit(7);
+    m[8][7] = bit(8);
+    for (let i = 9; i < 15; i++) m[8][14 - i] = bit(i);
+    for (let i = 0; i < 8; i++) m[8][w - 1 - i] = bit(i);
+    for (let i = 8; i < 15; i++) m[w - 15 + i][8] = bit(i);
+    m[w - 8][8] = true;
+  };
+  if (v > 6) {
+    let r = v;
+    for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >> 11) * 0x1f25);
+    const f = (v << 12) | r;
+    for (let i = 0; i < 18; i++) {
+      const d = ((f >> i) & 1) === 1,
+        a = w - 11 + (i % 3),
+        b = Math.floor(i / 3);
+      m[b][a] = d;
+      m[a][b] = d;
+    }
+  }
+  format(0);
+  const free = m.map((r) => r.map((c) => c === null)),
+    stream = words.map((b) => b.toString(2).padStart(8, "0")).join("");
+  let k = 0;
+  for (let x = w - 1; x > 0; x -= 2) {
+    if (x === 6) x = 5;
+    for (let s = 0; s < w; s++)
+      for (let j = 0; j < 2; j++) {
+        const up = ((x + 1) & 2) === 0,
+          y = up ? w - 1 - s : s;
+        if (free[y][x - j]) m[y][x - j] = stream[k++] === "1";
+      }
+  }
+
+  const MASK = [
+    (y, x) => (y + x) % 2,
+    (y) => y % 2,
+    (y, x) => x % 3,
+    (y, x) => (y + x) % 3,
+    (y, x) => (Math.floor(y / 2) + Math.floor(x / 3)) % 2,
+    (y, x) => ((y * x) % 2) + ((y * x) % 3),
+    (y, x) => (((y * x) % 2) + ((y * x) % 3)) % 2,
+    (y, x) => (((y + x) % 2) + ((y * x) % 3)) % 2,
+  ];
+  const flip = (i) => {
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (free[y][x] && MASK[i](y, x) === 0) m[y][x] = !m[y][x];
+  };
+  const bad = () => {
+    let p = 0,
+      dark = 0;
+    const lines = [...m, ...m.map((_, x) => m.map((r) => r[x]))];
+    lines.forEach((l) => {
+      let run = 1;
+      for (let i = 1; i <= w; i++) {
+        if (i < w && l[i] === l[i - 1]) run++;
+        else {
+          if (run > 4) p += run - 2;
+          run = 1;
+        }
+      }
+      const s = l.map((c) => (c ? 1 : 0)).join("");
+      for (let i = 0; i + 11 <= w; i++) {
+        const q = s.substr(i, 11);
+        if (q === "10111010000" || q === "00001011101") p += 40;
+      }
+    });
+    for (let y = 0; y < w; y++)
+      for (let x = 0; x < w; x++) {
+        if (m[y][x]) dark++;
+        if (y && x && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) p += 3;
+      }
+    return p + Math.floor(Math.abs((dark * 20) / (w * w) - 10)) * 10;
+  };
+  let best = 0,
+    least = Infinity;
+  for (let i = 0; i < 8; i++) {
+    flip(i);
+    format(i);
+    const b = bad();
+    if (b < least) {
+      least = b;
+      best = i;
+    }
+    flip(i);
+  }
+  flip(best);
+  format(best);
+  return m;
+}
+
+/** As one SVG path in a square of `size + 8` modules (four free ones on every side). */
+function path(text) {
+  const m = matrix(text);
+  return { size: m.length + 8, d: m.map((r, y) => r.map((c, x) => (c ? `M${x + 4} ${y + 4}h1v1h-1z` : "")).join("")).join("") };
+}
+return { matrix, path };
+})();
+/* ../website/js/tongue.js */
+const m2 = (() => {
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+const KEY = "rondo.site.lang",
+  kept = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null; // a private window
+    }
+  },
+  asked = new URLSearchParams(location.search).get("lang"),
+  first = (l) => (["de", "en"].includes(l) ? l : null);
+let now = first(asked) || first(kept()) || (/^de\b/i.test(navigator.language || "") ? "de" : "en");
+
+const tongue = () => now;
+const t = (de, en) => firm(now === "de" ? de : en);
+/** A number and its unit stay on one line. */
+const firm = (s) => s.replace(/(\d) (%|€|Euro|Mrd\.|Tage|Monate)/g, "$1\u00a0$2").replace(/§ /g, "§\u00a0");
+
+const listeners = [],
+  english = new WeakMap(),
+  labels = new WeakMap();
+/** Runs now and again whenever the language changes. */
+function onTongue(run) {
+  listeners.push(run);
+  run();
+}
+function write() {
+  document.documentElement.lang = now;
+  document.title = t("Rondo: Leihen unter Menschen, die sich kennen", "Rondo: lend to people you know");
+  for (const e of $$("[data-de]")) {
+    if (!english.has(e)) english.set(e, e.textContent);
+    e.textContent = t(e.dataset.de, english.get(e));
+  }
+  for (const e of $$("[data-de-label]")) {
+    if (!labels.has(e)) labels.set(e, e.getAttribute("aria-label"));
+    e.setAttribute("aria-label", t(e.dataset.deLabel, labels.get(e)));
+  }
+  for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === now));
+}
+write();
+for (const b of $$("[data-lang]"))
+  b.addEventListener("click", () => {
+    now = b.dataset.lang;
+    try {
+      localStorage.setItem(KEY, now);
+    } catch {
+      /* a private window */
+    }
+    write();
+    listeners.forEach((run) => run());
+  });
+
+/* Numbers in the form of the language */
+const form = (o) => (n) => new Intl.NumberFormat(now === "de" ? "de-DE" : "en-GB", o).format(n);
+const cents = form({ style: "currency", currency: "EUR" }),
+  whole = form({ style: "currency", currency: "EUR", maximumFractionDigits: 0 }),
+  share = form({ style: "percent", maximumFractionDigits: 2 });
+const eur = (c) => cents(c / 100);
+const euros = (c) => whole(c / 100);
+const pct = (r) => share(r / 10000);
+const count = form({});
+
+function el(tag, cls, ...kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.append(...kids.filter((k) => k !== null && k !== undefined));
+  return e;
+}
+function icon(name) {
+  const NS = "http://www.w3.org/2000/svg",
+    s = document.createElementNS(NS, "svg"),
+    u = document.createElementNS(NS, "use");
+  s.setAttribute("class", "ic");
+  s.setAttribute("aria-hidden", "true");
+  u.setAttribute("href", `icons.svg#i-${name}`);
+  s.append(u);
+  return s;
+}
+return { $, $$, tongue, t, onTongue, eur, euros, pct, count, el, icon };
+})();
+/* ../website/js/motion.js */
+const m3 = (() => {
+const { $ } = m2;
+
+const less = matchMedia("(prefers-reduced-motion: reduce)"),
+  button = $("#still"),
+  watchers = [],
+  calmers = [];
+let stopped = less.matches;
+
+const moving = () => !stopped;
+/** Runs whenever the movement is switched off. */
+const whenStill = (run) => calmers.push(run);
+/** Calls run(true) when the element comes into view and may move, run(false) when it leaves or everything stands still. */
+function whileSeen(element, run, share = 0.35) {
+  const w = { seen: false, on: false, run };
+  watchers.push(w);
+  new IntersectionObserver(
+    (list) => {
+      w.seen = list[list.length - 1].isIntersecting;
+      tell(w);
+    },
+    { threshold: share },
+  ).observe(element);
+}
+function tell(w) {
+  const on = w.seen && !stopped && !document.hidden;
+  if (on !== w.on) w.run((w.on = on));
+}
+function stand(on) {
+  stopped = on;
+  button.setAttribute("aria-pressed", String(on));
+  $("use", button).setAttribute("href", `icons.svg#i-${on ? "play" : "pause"}`);
+  document.body.classList.toggle("still", on);
+  watchers.forEach(tell);
+  if (on) calmers.forEach((run) => run());
+}
+document.addEventListener("visibilitychange", () => watchers.forEach(tell));
+less.addEventListener("change", () => stand(less.matches));
+button.addEventListener("click", () => stand(!stopped));
+stand(stopped);
+
+/** Leans towards the mouse, as if one could look around it. Only with a real mouse, and not while off() says so. */
+const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+function tilt(e, most, off = () => false) {
+  let seen = false,
+    asked = 0;
+  new IntersectionObserver((list) => (seen = list[list.length - 1].isIntersecting)).observe(e);
+  const lean = (x, y) => {
+    e.style.setProperty("--ry", x.toFixed(2) + "deg");
+    e.style.setProperty("--rx", y.toFixed(2) + "deg");
+  };
+  addEventListener(
+    "pointermove",
+    (p) => {
+      if (!seen || asked || !mouse.matches) return;
+      asked = requestAnimationFrame(() => {
+        asked = 0;
+        if (stopped || off()) return lean(0, 0);
+        const r = e.getBoundingClientRect(),
+          part = (at, mid, size) => Math.max(-1, Math.min(1, (at - mid) / size));
+        lean(part(p.clientX, r.left + r.width / 2, innerWidth / 2) * most, -part(p.clientY, r.top + r.height / 2, innerHeight / 2) * most);
+      });
+    },
+    { passive: true },
+  );
+  calmers.push(() => lean(0, 0));
+}
+return { moving, whenStill, whileSeen, stand, tilt };
+})();
+/* ../rondo/src/domain/loans.js */
+const m4 = (() => {
 const DAY = 86400000;
 const YEAR = 365;
 const UNIT = 10000 * YEAR; // cents x rate x days / UNIT = cents of interest
@@ -449,149 +847,11 @@ function record(deals, id) {
 }
 return { plus, gap, months, FACTS, LIMITS, FEES, late, sum, received, cost, effective, cardCost, payoff, minimumOnly, freeUntil, dueOn, fee, check, step, moves, lost, owes, capOn, match, surplus, record };
 })();
-/* ../website/js/tongue.js */
-const m1 = (() => {
-const $ = (s, root = document) => root.querySelector(s);
-const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-
-const KEY = "rondo.site.lang",
-  kept = () => {
-    try {
-      return localStorage.getItem(KEY);
-    } catch {
-      return null; // a private window
-    }
-  },
-  asked = new URLSearchParams(location.search).get("lang"),
-  first = (l) => (["de", "en"].includes(l) ? l : null);
-let now = first(asked) || first(kept()) || (/^de\b/i.test(navigator.language || "") ? "de" : "en");
-
-const tongue = () => now;
-const t = (de, en) => firm(now === "de" ? de : en);
-/** A number and its unit stay on one line. */
-const firm = (s) => s.replace(/(\d) (%|€|Euro|Mrd\.|Tage|Monate)/g, "$1\u00a0$2").replace(/§ /g, "§\u00a0");
-
-const listeners = [],
-  english = new WeakMap(),
-  labels = new WeakMap();
-/** Runs now and again whenever the language changes. */
-function onTongue(run) {
-  listeners.push(run);
-  run();
-}
-function write() {
-  document.documentElement.lang = now;
-  document.title = t("Rondo: Leihen unter Menschen, die sich kennen", "Rondo: lend to people you know");
-  for (const e of $$("[data-de]")) {
-    if (!english.has(e)) english.set(e, e.textContent);
-    e.textContent = t(e.dataset.de, english.get(e));
-  }
-  for (const e of $$("[data-de-label]")) {
-    if (!labels.has(e)) labels.set(e, e.getAttribute("aria-label"));
-    e.setAttribute("aria-label", t(e.dataset.deLabel, labels.get(e)));
-  }
-  for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === now));
-}
-write();
-for (const b of $$("[data-lang]"))
-  b.addEventListener("click", () => {
-    now = b.dataset.lang;
-    try {
-      localStorage.setItem(KEY, now);
-    } catch {
-      /* a private window */
-    }
-    write();
-    listeners.forEach((run) => run());
-  });
-
-/* Numbers in the form of the language */
-const form = (o) => (n) => new Intl.NumberFormat(now === "de" ? "de-DE" : "en-GB", o).format(n);
-const cents = form({ style: "currency", currency: "EUR" }),
-  whole = form({ style: "currency", currency: "EUR", maximumFractionDigits: 0 }),
-  share = form({ style: "percent", maximumFractionDigits: 2 });
-const eur = (c) => cents(c / 100);
-const euros = (c) => whole(c / 100);
-const pct = (r) => share(r / 10000);
-const count = form({});
-
-function el(tag, cls, ...kids) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  e.append(...kids.filter((k) => k !== null && k !== undefined));
-  return e;
-}
-function icon(name) {
-  const NS = "http://www.w3.org/2000/svg",
-    s = document.createElementNS(NS, "svg"),
-    u = document.createElementNS(NS, "use");
-  s.setAttribute("class", "ic");
-  s.setAttribute("aria-hidden", "true");
-  u.setAttribute("href", `icons.svg#i-${name}`);
-  s.append(u);
-  return s;
-}
-return { $, $$, tongue, t, onTongue, eur, euros, pct, count, el, icon };
-})();
-/* ../website/js/motion.js */
-const m2 = (() => {
-const { $ } = m1;
-
-const less = matchMedia("(prefers-reduced-motion: reduce)"),
-  button = $("#still"),
-  watchers = [];
-let stopped = less.matches;
-
-const moving = () => !stopped;
-/** Calls run(true) when the element comes into view and may move, run(false) when it leaves or everything stands still. */
-function whileSeen(element, run, share = 0.35) {
-  const w = { seen: false, on: false, run };
-  watchers.push(w);
-  new IntersectionObserver(
-    (list) => {
-      w.seen = list[list.length - 1].isIntersecting;
-      tell(w);
-    },
-    { threshold: share },
-  ).observe(element);
-}
-function tell(w) {
-  const on = w.seen && !stopped && !document.hidden;
-  if (on !== w.on) w.run((w.on = on));
-}
-function stand(on) {
-  stopped = on;
-  button.setAttribute("aria-pressed", String(on));
-  $("use", button).setAttribute("href", `icons.svg#i-${on ? "play" : "pause"}`);
-  document.body.classList.toggle("still", on);
-  watchers.forEach(tell);
-}
-document.addEventListener("visibilitychange", () => watchers.forEach(tell));
-less.addEventListener("change", () => stand(less.matches));
-button.addEventListener("click", () => stand(!stopped));
-stand(stopped);
-
-/** Bars and circles grow once, when they are first seen. */
-function growWhenSeen(scene) {
-  if (stopped) return;
-  scene.classList.add("wait");
-  const o = new IntersectionObserver(
-    (list) => {
-      if (!list.some((e) => e.isIntersecting)) return;
-      scene.classList.remove("wait");
-      o.disconnect();
-    },
-    { threshold: 0.3 },
-  );
-  o.observe(scene);
-}
-return { moving, whileSeen, stand, growWhenSeen };
-})();
 /* ../website/js/ring.js */
-const m3 = (() => {
-const { cardCost, cost, LIMITS } = m0;
-const { $, eur, onTongue, pct, t } = m1;
-const { moving, whileSeen } = m2;
+const m5 = (() => {
+const { cardCost, cost, LIMITS } = m4;
+const { $, $$, el, eur, onTongue, pct, t } = m2;
+const { moving, tilt, whileSeen } = m3;
 
 const SUM = 20000,
   DAYS = 90,
@@ -665,8 +925,13 @@ function run(on) {
       rest -= dt;
       if (rest <= 0) show(0);
     } else {
+      const before = day;
       show(Math.min(DAYS, day + (dt / 15000) * DAYS));
-      if (day >= DAYS) rest = 3200;
+      if (before < DAYS / 2 && day >= DAYS / 2) greet($(".her", box));
+      if (day >= DAYS) {
+        rest = 3200;
+        home();
+      }
     }
     turn = requestAnimationFrame(step);
   };
@@ -676,6 +941,39 @@ const take = () => {
   free = false;
   cancelAnimationFrame(turn);
 };
+
+/* The two moments of a loan: the money is there, and it is home again with interest. */
+function greet(face) {
+  const wave = el("i", "ring-wave");
+  wave.style.top = getComputedStyle(face).top;
+  box.append(wave);
+  wave.animate([{ transform: "scale(1)", opacity: 0.8 }, { transform: "scale(3)", opacity: 0 }], { duration: 1100, easing: "ease-out" }).finished.then(() => wave.remove(), () => wave.remove());
+  face.animate([{ scale: 1 }, { scale: 1.2 }, { scale: 1 }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+}
+function home() {
+  const plus = el("b", "ring-plus", "+" + eur(cost(SUM, LIMITS.usual, DAYS)));
+  plus.setAttribute("aria-hidden", "true");
+  box.append(plus);
+  greet($(".you", box));
+  plus.animate([{ transform: "translate(-50%, 0) scale(.6)", opacity: 0 }, { transform: "translate(-50%, -70%) scale(1)", opacity: 1, offset: 0.2 }, { transform: "translate(-50%, -90%)", opacity: 1, offset: 0.8 }, { transform: "translate(-50%, -130%)", opacity: 0 }], { duration: 2600 }).finished.then(() => plus.remove(), () => plus.remove());
+}
+/** The lines grow out one day after another, then the two people and the coin appear. */
+function bloom(delay = 0) {
+  if (!moving()) return;
+  const o = (from, ms) => ({ duration: ms, delay: delay + from, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+  $(".track", box).animate([{ opacity: 0 }, { opacity: 1 }], o(0, 160));
+  lines.forEach((pair, i) => {
+    const [x, y] = at(i + 1, FROM);
+    pair.forEach((l, k) => {
+      l.style.transformOrigin = `${x}px ${y}px`;
+      l.animate([{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "none" }], o(30 + i * 8 + (1 - k) * 90, 420));
+    });
+  });
+  $$(".face", box).forEach((f, i) => f.animate([{ scale: 0, opacity: 0 }, { scale: 1.16, opacity: 1, offset: 0.6 }, { scale: 1, opacity: 1 }], o(40 + i * 330, 460)));
+  coin.animate([{ opacity: 0 }, { opacity: 1 }], o(20, 120));
+  $(".mid", box).animate([{ opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1 }], o(240, 520));
+  $(".ring-hint", box).animate([{ opacity: 0 }, { opacity: 1 }], o(900, 500));
+}
 
 /* By hand */
 function toward(e) {
@@ -687,9 +985,11 @@ function toward(e) {
 }
 coin.addEventListener("pointerdown", (e) => {
   take();
+  box.classList.add("held"); // it stands still while the coin is moved
   coin.setPointerCapture(e.pointerId);
 });
 coin.addEventListener("pointermove", (e) => coin.hasPointerCapture(e.pointerId) && toward(e));
+coin.addEventListener("lostpointercapture", () => box.classList.remove("held"));
 coin.addEventListener("keydown", (e) => {
   const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key],
     to = e.key === "Home" ? 0 : e.key === "End" ? DAYS : by ? Math.max(0, Math.min(DAYS, Math.round(day) + by)) : null;
@@ -700,256 +1000,374 @@ coin.addEventListener("keydown", (e) => {
 });
 
 onTongue(() => show(day || (moving() ? 0 : 30)));
-whileSeen(box, run, 0.2);
+tilt(box, 7, () => box.classList.contains("held"));
+/** From now on the coin goes round by itself while it can be seen. */
+const goRound = () => whileSeen(box, run, 0.2);
+return { bloom, goRound };
 })();
-/* ../rondo/src/core/languages.js */
-const m4 = (() => {
-const LANGUAGES = [
-  ["en", "English", "English", "en-GB"],
-  ["de", "Deutsch", "German", "de-DE"],
-  ["ar", "العربية", "Arabic", "ar-AE-u-ca-gregory-nu-latn"],
-  ["bn", "বাংলা", "Bengali", "bn-BD-u-nu-latn"],
-  ["zh", "简体中文", "Chinese (Simplified)", "zh-CN"],
-  ["es", "Español", "Spanish", "es-ES"],
-  ["fr", "Français", "French", "fr-FR"],
-  ["hi", "हिन्दी", "Hindi", "hi-IN-u-nu-latn"],
-  ["id", "Bahasa Indonesia", "Indonesian", "id-ID"],
-  ["it", "Italiano", "Italian", "it-IT"],
-  ["ja", "日本語", "Japanese", "ja-JP"],
-  ["sw", "Kiswahili", "Swahili", "sw-KE"],
-  ["ko", "한국어", "Korean", "ko-KR"],
-  ["nl", "Nederlands", "Dutch", "nl-NL"],
-  ["fa", "فارسی", "Persian", "fa-IR-u-ca-gregory-nu-latn"],
-  ["pl", "Polski", "Polish", "pl-PL"],
-  ["pt", "Português", "Portuguese", "pt-BR"],
-  ["ru", "Русский", "Russian", "ru-RU"],
-  ["ta", "தமிழ்", "Tamil", "ta-IN-u-nu-latn"],
-  ["te", "తెలుగు", "Telugu", "te-IN-u-nu-latn"],
-  ["th", "ไทย", "Thai", "th-TH-u-ca-gregory-nu-latn"],
-  ["tr", "Türkçe", "Turkish", "tr-TR"],
-  ["uk", "Українська", "Ukrainian", "uk-UA"],
-  ["ur", "اردو", "Urdu", "ur-PK-u-nu-latn"],
-  ["vi", "Tiếng Việt", "Vietnamese", "vi-VN"],
-].map(([code, name, english, locale]) => ({ code, name, english, locale, rtl: ["ar", "fa", "ur"].includes(code) }));
+/* ../website/js/reveal.js */
+const m6 = (() => {
+const { $, $$, el, tongue } = m2;
+const { moving, whenStill } = m3;
 
-/** The first language of the device that the app speaks, or English. */
-function best(wanted) {
-  for (const w of wanted) {
-    const two = String(w).toLowerCase().split("-")[0],
-      hit = LANGUAGES.find((l) => l.code === two);
-    if (hit) return hit.code;
+const EASE = "cubic-bezier(.2,.8,.2,1)",
+  acts = [];
+let open = false; // nothing plays behind the opening
+const eye = new IntersectionObserver(
+  (list) => list.filter((x) => x.isIntersecting).forEach((x) => acts.filter((a) => a.e === x.target && !a.seen).forEach(play)),
+  {
+    rootMargin: "0px 0px -10% 0px",
+  },
+);
+function play(a) {
+  a.seen = true;
+  eye.unobserve(a.e);
+  if (moving()) {
+    a.e.classList.add("wait");
+    void a.e.offsetWidth; // so that it can start again
   }
-  return "en";
+  a.e.classList.remove("wait");
+  if (moving() && a.run) a.run(a.e);
 }
-return { LANGUAGES, best };
-})();
-/* ../rondo/src/domain/qr.js */
-const m5 = (() => {
-const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22];
-const BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9];
-const EXP = new Uint8Array(512);
-const LOG = new Uint8Array(256);
-
-for (let i = 0, x = 1; i < 255; i++) {
-  EXP[i] = EXP[i + 255] = x;
-  LOG[x] = i;
-  x <<= 1;
-  if (x & 256) x ^= 0x11d;
+/** Lets an element play when it is first seen. Its look before that is in css/motion.css, under .wait */
+function act(e, run) {
+  const a = { e, run, seen: false };
+  acts.push(a);
+  e.closest(".scene").addEventListener("enter", () => play(a));
+  if (!moving()) return;
+  e.classList.add("wait");
+  if (open) eye.observe(e);
 }
-const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
-
-function rs(data, n) {
-  let g = [1];
-  for (let i = 0; i < n; i++) {
-    const h = new Array(g.length + 1).fill(0);
-    g.forEach((c, k) => {
-      h[k] ^= c;
-      h[k + 1] ^= mul(c, EXP[i]);
-    });
-    g = h;
-  }
-  const r = [...data, ...new Array(n).fill(0)];
-  for (let i = 0; i < data.length; i++) {
-    const f = r[i];
-    if (f) for (let k = 0; k < g.length; k++) r[i + k] ^= mul(g[k], f);
-  }
-  return r.slice(data.length);
+/** The opening is over. */
+function begin() {
+  open = true;
+  acts.filter((a) => !a.seen).forEach((a) => eye.observe(a.e));
 }
-const marks = (v) => {
-  if (v === 1) return [];
-  const n = Math.floor(v / 7) + 2,
-    step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2,
-    out = [6];
-  for (let p = v * 4 + 10; out.length < n; p -= step) out.splice(1, 0, p);
-  return out;
-};
-const room = (v) => {
-  const a = marks(v).length;
-  return Math.floor(((16 * v + 128) * v + 64 - (a ? (25 * a - 10) * a - 55 : 0) - (v > 6 ? 36 : 0)) / 8);
-};
+const showAll = () => acts.forEach((a) => a.e.classList.remove("wait"));
+whenStill(showAll);
+addEventListener("beforeprint", showAll);
 
-/** The code as rows of true (dark) and false. Throws if the text is too long. */
-function matrix(text) {
-  const bytes = [...new TextEncoder().encode(text)];
-  let v = 1;
-  const fits = (n) => room(n) - ECC[n] * BLOCKS[n];
-  while (v < 14 && bytes.length + (v < 10 ? 2 : 3) > fits(v)) v++;
-  if (v > 13) throw new Error("too long");
-  let bits =
-    "0100" + bytes.length.toString(2).padStart(v < 10 ? 8 : 16, "0") + bytes.map((b) => b.toString(2).padStart(8, "0")).join("");
-  const all = fits(v) * 8;
-  bits += "0".repeat(Math.min(4, all - bits.length));
-  bits += "0".repeat((8 - (bits.length % 8)) % 8);
-  const data = bits.match(/.{8}/g).map((b) => parseInt(b, 2));
-  for (let p = 0xec; data.length < all / 8; p ^= 0xec ^ 0x11) data.push(p);
-  const n = BLOCKS[v],
-    short = n - (room(v) % n),
-    size = Math.floor(room(v) / n) - ECC[v],
-    blocks = [];
-  for (let i = 0, at = 0; i < n; i++) {
-    const d = data.slice(at, (at += size + (i < short ? 0 : 1)));
-    blocks.push([d, rs(d, ECC[v])]);
-  }
-  const words = [];
-  for (let i = 0; i <= size; i++)
-    blocks.forEach(([d]) => {
-      if (i < d.length) words.push(d[i]);
-    });
-  for (let i = 0; i < ECC[v]; i++) blocks.forEach(([, e]) => words.push(e[i]));
-
-  const w = v * 4 + 17,
-    m = Array.from({ length: w }, () => new Array(w).fill(null)),
-    put = (y, x, d) => {
-      if (y >= 0 && x >= 0 && y < w && x < w) m[y][x] = d;
-    };
-  for (let i = 0; i < w; i++) {
-    m[6][i] = m[i][6] = i % 2 === 0;
-  }
-  [
-    [3, 3],
-    [3, w - 4],
-    [w - 4, 3],
-  ].forEach(([y, x]) => {
-    for (let a = -4; a < 5; a++)
-      for (let b = -4; b < 5; b++) {
-        const d = Math.max(Math.abs(a), Math.abs(b));
-        put(y + a, x + b, d !== 2 && d !== 4);
-      }
-  });
-  const al = marks(v);
-  al.forEach((y, i) =>
-    al.forEach((x, k) => {
-      if ((!i && !k) || (!i && k === al.length - 1) || (i === al.length - 1 && !k)) return;
-      for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) m[y + a][x + b] = Math.max(Math.abs(a), Math.abs(b)) !== 1;
+/** A heading comes up word by word. Afterwards it is plain text again. */
+function rise(h, delay = 0) {
+  const full = h.textContent,
+    words = full.split(" ").map((w) => el("span", "up", el("span", "", w))),
+    last = delay + (words.length - 1) * 55 + 760;
+  h.setAttribute("aria-label", full);
+  h.replaceChildren(...words.flatMap((w, i) => (i ? [" ", w] : [w])));
+  words.forEach((w, i) =>
+    w.firstChild.animate([{ transform: "translateY(112%) rotate(5deg)" }, { transform: "none" }], {
+      duration: 760,
+      delay: delay + i * 55,
+      easing: EASE,
+      fill: "backwards",
     }),
   );
-  const format = (mask) => {
-    let r = mask;
-    for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >> 9) * 0x537);
-    const f = ((mask << 10) | r) ^ 0x5412,
-      bit = (i) => ((f >> i) & 1) === 1; // level M is 00
-    for (let i = 0; i < 6; i++) m[i][8] = bit(i);
-    m[7][8] = bit(6);
-    m[8][8] = bit(7);
-    m[8][7] = bit(8);
-    for (let i = 9; i < 15; i++) m[8][14 - i] = bit(i);
-    for (let i = 0; i < 8; i++) m[8][w - 1 - i] = bit(i);
-    for (let i = 8; i < 15; i++) m[w - 15 + i][8] = bit(i);
-    m[w - 8][8] = true;
-  };
-  if (v > 6) {
-    let r = v;
-    for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >> 11) * 0x1f25);
-    const f = (v << 12) | r;
-    for (let i = 0; i < 18; i++) {
-      const d = ((f >> i) & 1) === 1,
-        a = w - 11 + (i % 3),
-        b = Math.floor(i / 3);
-      m[b][a] = d;
-      m[a][b] = d;
-    }
-  }
-  format(0);
-  const free = m.map((r) => r.map((c) => c === null)),
-    stream = words.map((b) => b.toString(2).padStart(8, "0")).join("");
-  let k = 0;
-  for (let x = w - 1; x > 0; x -= 2) {
-    if (x === 6) x = 5;
-    for (let s = 0; s < w; s++)
-      for (let j = 0; j < 2; j++) {
-        const up = ((x + 1) & 2) === 0,
-          y = up ? w - 1 - s : s;
-        if (free[y][x - j]) m[y][x - j] = stream[k++] === "1";
-      }
-  }
-
-  const MASK = [
-    (y, x) => (y + x) % 2,
-    (y) => y % 2,
-    (y, x) => x % 3,
-    (y, x) => (y + x) % 3,
-    (y, x) => (Math.floor(y / 2) + Math.floor(x / 3)) % 2,
-    (y, x) => ((y * x) % 2) + ((y * x) % 3),
-    (y, x) => (((y * x) % 2) + ((y * x) % 3)) % 2,
-    (y, x) => (((y + x) % 2) + ((y * x) % 3)) % 2,
-  ];
-  const flip = (i) => {
-    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) if (free[y][x] && MASK[i](y, x) === 0) m[y][x] = !m[y][x];
-  };
-  const bad = () => {
-    let p = 0,
-      dark = 0;
-    const lines = [...m, ...m.map((_, x) => m.map((r) => r[x]))];
-    lines.forEach((l) => {
-      let run = 1;
-      for (let i = 1; i <= w; i++) {
-        if (i < w && l[i] === l[i - 1]) run++;
-        else {
-          if (run > 4) p += run - 2;
-          run = 1;
-        }
-      }
-      const s = l.map((c) => (c ? 1 : 0)).join("");
-      for (let i = 0; i + 11 <= w; i++) {
-        const q = s.substr(i, 11);
-        if (q === "10111010000" || q === "00001011101") p += 40;
-      }
-    });
-    for (let y = 0; y < w; y++)
-      for (let x = 0; x < w; x++) {
-        if (m[y][x]) dark++;
-        if (y && x && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) p += 3;
-      }
-    return p + Math.floor(Math.abs((dark * 20) / (w * w) - 10)) * 10;
-  };
-  let best = 0,
-    least = Infinity;
-  for (let i = 0; i < 8; i++) {
-    flip(i);
-    format(i);
-    const b = bad();
-    if (b < least) {
-      least = b;
-      best = i;
-    }
-    flip(i);
-  }
-  flip(best);
-  format(best);
-  return m;
+  setTimeout(() => {
+    h.removeAttribute("aria-label");
+    if (h.firstChild === words[0]) h.textContent = full; // the language may have changed meanwhile
+  }, last + 40);
 }
 
-/** As one SVG path in a square of `size + 8` modules (four free ones on every side). */
-function path(text) {
-  const m = matrix(text);
-  return { size: m.length + 8, d: m.map((r, y) => r.map((c, x) => (c ? `M${x + 4} ${y + 4}h1v1h-1z` : "")).join("")).join("") };
+/** A number in a text counts up to its value. */
+function roll(e, ms = 1200) {
+  const full = e.textContent,
+    found = /\d[\d.,]*/.exec(full);
+  if (!found) return;
+  const de = tongue() === "de",
+    digits = found[0].replace(/[.,]$/, ""),
+    goal = Number(de ? digits.replace(/\./g, "").replace(",", ".") : digits.replace(/,/g, "")),
+    after = digits.split(de ? "," : ".")[1]?.length || 0,
+    form = new Intl.NumberFormat(de ? "de-DE" : "en-GB", { minimumFractionDigits: after, maximumFractionDigits: after }),
+    from = performance.now();
+  let last = full;
+  const step = (now) => {
+    if (e.textContent !== last) return; // somebody else has written here
+    const part = moving() ? Math.min(1, Math.max(0, (now - from) / ms)) : 1;
+    e.textContent = last = part === 1 ? full : full.replace(digits, form.format(goal * (1 - Math.pow(1 - part, 3))));
+    if (part < 1) requestAnimationFrame(step);
+  };
+  step(from);
 }
-return { matrix, path };
+
+/** Moves a slider by itself along some values, until somebody takes it. */
+function drive(input, stops, ms) {
+  if (input.dataset.taken) return;
+  const quiet = $$("[aria-live]", input.closest(".in")), // nobody wants to hear every step read out
+    from = performance.now(),
+    each = ms / (stops.length - 1),
+    set = (v) => {
+      input.value = v;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+  const mine = (input.dataset.run = String(from));
+  quiet.forEach((q) => q.setAttribute("aria-live", "off"));
+  const end = () => quiet.forEach((q) => q.setAttribute("aria-live", "polite"));
+  const step = (now) => {
+    if (input.dataset.taken || input.dataset.run !== mine) return end();
+    const at = Math.max(0, now - from) / each,
+      i = Math.min(stops.length - 2, Math.floor(at)),
+      part = Math.min(1, at - i),
+      soft = part < 0.5 ? 2 * part * part : 1 - Math.pow(2 - 2 * part, 2) / 2;
+    if (at >= stops.length - 1 || !moving()) {
+      set(stops.at(-1));
+      return end();
+    }
+    set(stops[i] + (stops[i + 1] - stops[i]) * soft);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+for (const i of $$('input[type="range"]'))
+  for (const kind of ["pointerdown", "keydown"]) i.addEventListener(kind, () => (i.dataset.taken = "yes"));
+
+/** Percentages as a ring: the coin stands at the end of the share. */
+function pies(list) {
+  const NS = "http://www.w3.org/2000/svg",
+    make = (tag, at, ...kids) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(at)) e.setAttribute(k, v);
+      e.append(...kids);
+      return e;
+    };
+  $$("li", list).forEach((li, i) => {
+    const b = $("b", li),
+      box = el("span", "pie"),
+      part = parseInt(b.textContent, 10);
+    li.style.setProperty("--i", i);
+    li.style.setProperty("--part", part);
+    b.replaceWith(box);
+    box.append(
+      make(
+        "svg",
+        { viewBox: "0 0 80 80", "aria-hidden": "true" },
+        make("circle", { class: "all", cx: 40, cy: 40, r: 34 }),
+        make("circle", { class: "part", cx: 40, cy: 40, r: 34, pathLength: 100 }),
+        make("g", {}, make("circle", { class: "dot", cx: 40, cy: 6, r: 5 })),
+      ),
+      b,
+    );
+  });
+}
+
+/** Everything that plays by itself, without a module of its own. */
+function scenes() {
+  for (const h of $$(".scene h2")) act(h, () => rise(h));
+  for (const group of $$(".law, .guards, .ways, .road, .facts"))
+    [...group.children].forEach((x, i) => x.style.setProperty("--i", i));
+  $$("#versus tr").forEach((tr, i) => tr.style.setProperty("--i", i));
+  const numbers = (s) => (e) => $$(s, e).forEach((x) => roll(x));
+  for (const [s, run] of [
+    ["#versus"],
+    [".never"],
+    ["#balls", numbers("b")],
+    [".facts", numbers("b")],
+    [".law", numbers("dt")],
+    [".guards"],
+    [".ways", numbers("b")],
+    [".road"],
+    ["#home"],
+    ["#sign"],
+  ])
+    act($(s), run);
+  for (const p of $$(".phone")) act(p);
+  // A group of features that has just been chosen comes in one after another.
+  $("#shelf").addEventListener("click", (e) => {
+    if (!e.target.closest('[role="tab"]') || !moving()) return;
+    $$("dl:not([hidden]) > div", e.currentTarget).forEach((d, i) =>
+      d.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 380, delay: i * 40, easing: EASE, fill: "backwards" },
+      ),
+    );
+  });
+}
+return { act, begin, rise, roll, drive, pies, scenes };
+})();
+/* ../website/js/intro.js */
+const m7 = (() => {
+const { $, $$ } = m2;
+const { moving } = m3;
+const { bloom } = m5;
+const { rise } = m6;
+
+const EASE = "cubic-bezier(.6,0,.2,1)",
+  FLY = 900;
+
+/** Resolves when the page is open. */
+function intro() {
+  const box = $("#intro"),
+    again = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+  if (!moving() || again) {
+    box.remove();
+    return Promise.resolve();
+  }
+  return new Promise((open) => {
+    const own = box.getAnimations({ subtree: true }).filter((a) => !["give-up", "in-spin"].includes(a.animationName));
+    let left = false;
+    const leave = () => {
+      if (left) return;
+      left = true;
+      for (const k of ["pointerdown", "keydown", "wheel", "touchmove"]) removeEventListener(k, leave);
+      away(box).then(() => {
+        box.remove();
+        open();
+      });
+    };
+    for (const k of ["pointerdown", "keydown", "wheel", "touchmove"]) addEventListener(k, leave, { passive: true });
+    Promise.allSettled(own.map((a) => a.finished)).then(() => setTimeout(leave, 120));
+    setTimeout(leave, 4000); // whatever happens
+  });
+}
+
+function away(box) {
+  box.getAnimations().forEach((a) => a.cancel()); // it no longer has to go by itself
+  if (scrollY > 60 || document.body.classList.contains("show")) {
+    // Somewhere further down: the blue closes like the ring itself.
+    return box
+      .animate([{ clipPath: "circle(100% at 50% 50%)" }, { clipPath: "circle(0% at 50% 50%)" }], {
+        duration: 650,
+        easing: EASE,
+        fill: "forwards",
+      })
+      .finished.catch(() => {});
+  }
+  box.classList.add("away");
+  const place = (e) => {
+      const r = e.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
+    },
+    o = { duration: FLY, easing: EASE, fill: "both" },
+    fly = (e, from, to) => {
+      const a = place(from),
+        b = place(to),
+        by = b.w / a.w;
+      e.animate([{ transform: "none" }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${by})` }], o);
+      return by;
+    };
+  const ring = $("#ring"),
+    mark = $(".intro-ring", box),
+    line = $(".in-line", box),
+    word = $(".intro-word", box),
+    near = ring.getBoundingClientRect().top < innerHeight * 0.6, // on a phone the ring is further down
+    unit = mark.getBoundingClientRect().width / 44;
+
+  fly($(".intro-r", box), $(".intro-r", box), $(".brand .way"));
+  if ($(".brand .word").getClientRects().length) fly(word, word, $(".brand .word"));
+  else word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "both" });
+  if (near) {
+    const by = fly(mark, line, $(".track", ring)) * unit,
+      wide = ring.clientWidth / 520;
+    for (const c of $$(".in-all, .in-line", mark))
+      c.animate([{ strokeWidth: "2.4px" }, { strokeWidth: `${(3 * wide) / by}px` }], o);
+    $(".in-coin", mark).animate([{ r: "3.6px" }, { r: `${$(".coin", ring).offsetWidth / 2 / by}px` }], o);
+    line.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], o); // the coin goes round once more and takes its line along
+    $(".in-turn", mark).animate([{ transform: "none" }, { transform: "rotate(360deg)" }], o);
+    bloom(FLY - 40);
+  } else {
+    fly(mark, mark, $(".brand .way"));
+    line.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], o);
+    bloom(500);
+  }
+  // The page comes in behind it.
+  const come = (e, delay, move = "translateY(22px)") =>
+    e.animate(
+      [
+        { opacity: 0, transform: move },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 620, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" },
+    );
+  rise($(".top h1"), 180);
+  [...$$(".top .say > :not(h1)")].forEach((e, i) => come(e, 520 + i * 110));
+  [...$$(".bar nav a")].forEach((e, i) => come(e, 260 + i * 45, "translateY(-14px)"));
+  come($(".tools"), 420, "translateY(-14px)");
+  $(".brand").animate([{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], { duration: FLY, fill: "backwards" });
+  const fab = $(".chat-fab");
+  if (fab) come(fab, 1000);
+  return new Promise((r) => setTimeout(r, FLY + 20));
+}
+return { intro };
+})();
+/* ../website/js/judge.js */
+const m8 = (() => {
+const { check, LIMITS } = m4;
+const { $, $$, onTongue, pct, t } = m2;
+const { moving } = m3;
+
+const day = new Date().toISOString().slice(0, 10),
+  loan = (id, from, to, rate = LIMITS.usual) => ({
+    id,
+    kind: "loan",
+    state: "running",
+    made: day,
+    cents: 20000,
+    rate,
+    free: 0,
+    end: null,
+    creditor: { id: from },
+    debtor: { id: to },
+  }),
+  many = (n, make) => Array.from({ length: n }, (_, i) => make(i));
+const TRIES = {
+  rate: () => check(loan("new", "a", "b", 1500), { day }),
+  licence: () => check(loan("new", "a", "b"), { day, past: many(LIMITS.withInterest, (i) => loan(`x${i}`, "a", `c${i}`)) }),
+  lenders: () => check(loan("new", "a", "b"), { day, past: many(LIMITS.lenders, (i) => loan(`x${i}`, `c${i}`, "b", 0)) }),
+  fine: () => check(loan("new", "a", "b"), { day }),
+};
+const why = {
+  rate: () =>
+    t(`Mehr als ${pct(LIMITS.rate)} im Jahr nimmt die App nicht an.`, `The app takes no more than ${pct(LIMITS.rate)} a year.`),
+  licence: () =>
+    t(
+      `Mit Zinsen sind es höchstens ${LIMITS.withInterest} Kredite in 12 Monaten. Ohne Zinsen geht es weiter.`,
+      `With interest it is ${LIMITS.withInterest} loans in 12 months at most. Without interest you can go on.`,
+    ),
+  lenders: () =>
+    t(`Mehr als ${LIMITS.lenders} offene Kredite kann niemand haben.`, `Nobody can have more than ${LIMITS.lenders} open loans.`),
+};
+
+function judge() {
+  const box = $("#judge"),
+    say = $(".judge-say", box),
+    buttons = $$("button", box);
+  let now = "rate";
+  function show(stamp) {
+    const no = TRIES[now]();
+    box.dataset.at = no.length ? "no" : "ok";
+    $("b", say).textContent = no.length ? t("Abgelehnt", "Refused") : t("Erlaubt", "Allowed");
+    $("span", say).textContent = no.length
+      ? no.map((code) => why[code]()).join(" ")
+      : t("Betrag, Zins und Zahl der Kredite passen.", "Amount, rate and number of loans are fine.");
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.value === now)));
+    if (stamp && moving())
+      $("b", say).animate(
+        [
+          { transform: "rotate(-14deg) scale(2.1)", opacity: 0 },
+          { transform: "rotate(-4deg) scale(.94)", opacity: 1, offset: 0.7 },
+          { transform: "rotate(-4deg)" },
+        ],
+        { duration: 340, easing: "ease-in" },
+      );
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      now = b.value;
+      show(true);
+    }),
+  );
+  onTongue(() => show(false));
+}
+return { judge };
 })();
 /* ../website/js/figures.js */
-const m6 = (() => {
-const { cardCost, cost, FACTS, FEES, late, LIMITS, minimumOnly, payoff } = m0;
-const { $, $$, count, eur, euros, onTongue, pct, t } = m1;
+const m9 = (() => {
+const { cardCost, cost, FACTS, FEES, late, LIMITS, minimumOnly, payoff } = m4;
+const { $, $$, count, eur, euros, onTongue, pct, t } = m2;
+const { moving } = m3;
+const { act, drive, roll } = m6;
 
 const today = new Date().toISOString().slice(0, 10);
 const SAVING = 54; // overnight money of households in Germany, October 2026 (Bundesbank)
@@ -989,6 +1407,10 @@ function gap() {
     $$('[data-pick="sum"] button', box).forEach((b) => (b.textContent = euros(+b.value)));
     show();
   });
+  act(box, () => {
+    $$(".mark b", box).forEach((b) => roll(b));
+    drive(rate, [0, 1200, 600], 3200);
+  });
 }
 
 function bill() {
@@ -1019,6 +1441,7 @@ function bill() {
   }
   day.addEventListener("input", show);
   onTongue(show);
+  act(box, () => drive(day, [0, 48, 12], 5200));
 }
 
 const span = (n) => {
@@ -1032,7 +1455,11 @@ function race() {
   const box = $("#race"),
     debt = $('[name="debt"]', box),
     month = $('[name="month"]', box),
-    lanes = $$(".lanes li", box);
+    lanes = $$(".lanes li", box),
+    result = (r) => (r ? t(`${span(r.months)}, ${eur(r.interest)} Zinsen`, `${span(r.months)}, ${eur(r.interest)} interest`) : t("Wird so nie fertig", "Never done this way"));
+  let runs = [],
+    longest = 0,
+    turn = 0;
   function show() {
     const cents = +debt.value,
       each = +month.value;
@@ -1040,17 +1467,41 @@ function race() {
     paint(month);
     $(".k-debt", box).textContent = euros(cents);
     $(".k-month", box).textContent = euros(each);
-    const runs = [payoff(cents, LIMITS.usual, each, today), payoff(cents, FACTS.card, each, today), minimumOnly(cents, today)],
-      longest = Math.max(...runs.map((r) => (r ? r.months : 0)));
+    runs = [payoff(cents, LIMITS.usual, each, today), payoff(cents, FACTS.card, each, today), minimumOnly(cents, today)];
+    longest = Math.max(...runs.map((r) => (r ? r.months : 0)));
+    cancelAnimationFrame(turn);
+    box.classList.remove("racing");
     lanes.forEach((li, i) => {
-      const r = runs[i];
-      $("span", li).textContent = r ? t(`${span(r.months)}, ${eur(r.interest)} Zinsen`, `${span(r.months)}, ${eur(r.interest)} interest`) : t("Wird so nie fertig", "Never done this way");
-      $("u", li).style.width = r ? (r.months / longest) * 100 + "%" : "100%";
+      $("span", li).textContent = result(runs[i]);
+      $("u", li).style.width = runs[i] ? (runs[i].months / longest) * 100 + "%" : "100%";
     });
+  }
+  /** All three start on the same day, and every month takes the same time. */
+  function go() {
+    show();
+    if (!moving()) return;
+    box.classList.add("racing");
+    const from = performance.now(),
+      ms = Math.min(6000, Math.max(3000, longest * 45));
+    const step = (now) => {
+      const month = (Math.max(0, now - from) / ms) * longest;
+      if (month >= longest || !moving()) return show();
+      lanes.forEach((li, i) => {
+        const end = runs[i] ? runs[i].months : longest,
+          there = month >= end,
+          said = there ? result(runs[i]) : t(`Monat ${Math.floor(month) + 1}`, `Month ${Math.floor(month) + 1}`);
+        if ($("span", li).textContent !== said) $("span", li).textContent = said;
+        $("u", li).style.width = (Math.min(month, end) / longest) * 100 + "%";
+      });
+      turn = requestAnimationFrame(step);
+    };
+    turn = requestAnimationFrame(step);
   }
   debt.addEventListener("input", show);
   month.addEventListener("input", show);
+  $("#rerun").addEventListener("click", go);
   onTongue(show);
+  act(box, go);
 }
 
 function earn() {
@@ -1074,13 +1525,14 @@ function earn() {
   }
   [shops, bills, loans].forEach((i) => i.addEventListener("input", show));
   onTongue(show);
+  act(box, () => roll($(".e-month", box), 1500));
 }
 return { gap, bill, race, earn };
 })();
 /* ../website/js/phones.js */
-const m7 = (() => {
-const { $, $$, el, onTongue, t, tongue } = m1;
-const { moving, whileSeen } = m2;
+const m10 = (() => {
+const { $, $$, el, onTongue, t, tongue } = m2;
+const { moving, tilt, whileSeen } = m3;
 
 const picture = (name) => `img/${name}-${tongue()}.webp`;
 
@@ -1129,6 +1581,7 @@ function screen(phone) {
     seen = on;
     next();
   });
+  tilt(phone, 9, () => !!$("iframe", glass)); // straight while somebody uses the app in it
   return {
     show(list, text) {
       names = list;
@@ -1278,8 +1731,8 @@ function liveApp(root) {
 return { tour, shelf, liveApp };
 })();
 /* ../website/js/sign.js */
-const m8 = (() => {
-const { $, el, eur, onTongue, t } = m1;
+const m11 = (() => {
+const { $, el, eur, onTongue, t } = m2;
 
 const HOW = { name: "ECDSA", hash: "SHA-256" };
 
@@ -1344,8 +1797,9 @@ function sign() {
 return { sign };
 })();
 /* ../website/js/stage.js */
-const m9 = (() => {
-const { $, $$, onTongue, t, tongue } = m1;
+const m12 = (() => {
+const { $, $$, onTongue, t, tongue } = m2;
+const { moving } = m3;
 
 function stage() {
   const scenes = $$(".scene"),
@@ -1374,11 +1828,21 @@ function stage() {
     fits(low);
   }
   function go(i) {
+    const before = at;
     at = Math.max(0, Math.min(scenes.length - 1, i));
-    scenes.forEach((s, n) => s.classList.toggle("on", n === at));
-    scenes[at].scrollTop = 0;
-    say();
-    fit();
+    if (before === at) return;
+    const change = () => {
+      if (!on()) return;
+      scenes.forEach((s, n) => s.classList.toggle("on", n === at));
+      scenes[at].scrollTop = 0;
+      say();
+      fit();
+      scenes[at].dispatchEvent(new Event("enter")); // everything in it plays from the start
+    };
+    // The next scene opens as a circle out of the bar at the bottom.
+    if (before < 0 || !moving() || !document.startViewTransition) return change();
+    const v = document.startViewTransition(change);
+    for (const k of ["ready", "finished"]) v[k].catch(() => {}); // the next key came before it was over
   }
   const say = () => {
     if (!on()) return;
@@ -1440,32 +1904,32 @@ function stage() {
 return { stage };
 })();
 /* ../website/js/answers.js */
-const m10 = (() => {
+const m13 = (() => {
 const a = (id, go, words, de, en, faq = false) => ({ id, go, words, de, en, faq });
 
 const ANSWERS = [
   a("what", "how", "was ist rondo what app does macht funktion erklaer explain about idea idee", ["Was ist Rondo?", "Eine App, mit der sich Menschen, die sich kennen, Geld leihen, und mit der man im Laden jetzt oder später bezahlt. Beide Seiten sehen denselben Betrag, denselben Zins und dieselben Tage. Dazu kommen Lohn, Steuern und Ausgaben, damit man weiß, was man verleihen kann."], ["What is Rondo?", "An app with which people who know each other lend each other money, and with which you pay a shop now or later. Both sides see the same amount, the same rate and the same days. Pay, tax and spending are included, so you know how much you can lend."]),
   a("money", "safety", "geld konto guthaben halten haelt aufbewahr hold holds money balance wallet einlage deposit bank", ["Liegt mein Geld bei Rondo?", "Nein. Bezahlt wird direkt von einer Person zur anderen, mit PayPal oder bar. Rondo schreibt nur auf, was vereinbart ist und was angekommen ist."], ["Does Rondo hold my money?", "No. The money goes straight from one person to the other, with PayPal or in cash. Rondo only writes down what was agreed and what has arrived."], true),
   a("loss", "rules", "nicht zurueck zahlt ausfall risiko verlust verlier default risk lose loss repay doesn pays back guarantee garantie inkasso mahnung", ["Was passiert, wenn jemand nicht zurückzahlt?", "Dafür kann keine App garantieren, und Rondo verspricht es auch nicht. Es gibt einen Vertrag, den beide bestätigt haben, und einen Verlauf mit jeder Zahlung. Damit lässt sich der Kredit beweisen. Kleine Beträge und eigene Grenzen halten einen möglichen Verlust klein."], ["What if somebody doesn't pay back?", "No app can guarantee that, and Rondo doesn't promise it. There is a contract both have confirmed and a history with every payment, so the loan can be proved. Small amounts and personal limits keep a possible loss small."], true),
-  a("legal", "rules", "erlaubt legal recht gesetz bafin lizenz licence license erlaubnis kwg regulated regulier law allowed bank", ["Darf man das in Deutschland?", "Unter Bekannten gelegentlich Geld gegen Zinsen zu verleihen ist üblich und braucht nach unserer Lesart keine Erlaubnis. Wer das auf Dauer mit Gewinn tut, braucht eine. Darum begrenzt Rondo die Kredite mit Zinsen auf zwei je Person in 12 Monaten. Der Markt mit Fremden bleibt aus, bis eine Bank Partner ist. Eine Kanzlei für Bankrecht prüft das vor dem Start."], ["Is this allowed in Germany?", "Lending money to people you know now and then, with interest, is common and as we read the law needs no licence. Doing it for profit on a lasting basis does. That is why Rondo limits loans with interest to two per person in 12 months. The market with strangers stays off until a bank is our partner. A law firm for banking law checks this before the start."], true),
-  a("paypal", "how", "paypal bezahl zahlung payment warum why wero sepa ueberweis transfer karte", ["Warum PayPal?", "Weil es fast alle schon haben und weil Rondo so kein Geld anfassen muss. Die App öffnet PayPal mit Betrag und Person. Bar geht auch. Eine schriftliche Antwort von PayPal zu privaten Krediten mit Zinsen steht noch aus."], ["Why PayPal?", "Because almost everybody has it, and because this way Rondo never touches the money. The app opens PayPal with the amount and the person filled in. Cash works too. A written answer from PayPal about private loans with interest is still open."], true),
+  a("legal", "rules", "erlaubt legal recht gesetz bafin lizenz licence license erlaubnis kwg regulated regulier law allowed bank", ["Darf man das in Deutschland?", "Unter Bekannten gelegentlich Geld gegen Zinsen zu verleihen ist üblich und braucht nach unserer Lesart keine Erlaubnis. Wer das auf Dauer mit Gewinn tut, braucht eine. Darum begrenzt Rondo die Kredite mit Zinsen auf zwei je Person in 12 Monaten. Auch das liegt nah an der Grenze: Die BaFin sieht ein Geschäft meist ab dem zweiten oder dritten Kredit. Der Markt mit Fremden bleibt aus, bis eine Bank Partner ist. Eine Kanzlei für Bankrecht prüft das vor dem Start."], ["Is this allowed in Germany?", "Lending money to people you know now and then, with interest, is common and as we read the law needs no licence. Doing it for profit on a lasting basis does. That is why Rondo limits loans with interest to two per person in 12 months. Even that is close to the line: BaFin usually sees a business from the second or third loan on. The market with strangers stays off until a bank is our partner. A law firm for banking law checks this before the start."], true),
+  a("paypal", "how", "paypal bezahl zahlung payment warum why wero sepa ueberweis transfer karte", ["Warum PayPal?", "Weil es sehr viele schon haben und weil Rondo so kein Geld anfassen muss. Die App öffnet PayPal mit Betrag und Person. Bar geht auch. Eine schriftliche Antwort von PayPal zu privaten Krediten mit Zinsen steht noch aus."], ["Why PayPal?", "Because very many people already have it, and because this way Rondo never touches the money. The app opens PayPal with the amount and the person filled in. Cash works too. A written answer from PayPal about private loans with interest is still open."], true),
   a("store", "status", "store appstore playstore google apple download herunterlad install installier iphone android wann when launch start verfuegbar available", ["Gibt es die App schon im Store?", "Noch nicht. Es gibt eine Android-App zum Installieren und die Version im Browser, beide als Demo mit erfundenen Personen. Apple nimmt Finanz-Apps nur von einer Firma an, sie muss also zuerst gegründet werden."], ["Is the app in the stores yet?", "Not yet. There is an Android app to install and the version in the browser, both as a demo with made-up people. Apple accepts finance apps only from a company, so that has to be founded first."], true),
   a("country", "status", "land laender country countries international weltweit world europa europe indien india ausland abroad global currency waehrung", ["Funktioniert es auch in anderen Ländern?", "Die App spricht 25 Sprachen. Regeln, Steuern und Währung sind heute für Deutschland gebaut. Jedes weitere Land braucht seine eigenen Regeln. Überweisungen zwischen Ländern, bei denen passende Paare im eigenen Land zahlen, sind eine Idee für später und brauchen Partner mit Lizenz."], ["Does it work in other countries?", "The app speaks 25 languages. Rules, tax and currency are built for Germany today. Every further country needs its own rules. Transfers between countries, where matching pairs each pay at home, are an idea for later and need licensed partners."], true),
   a("data", "safety", "daten datenschutz privat privacy data dsgvo gdpr verkauf sell sold server speicher store stored tracker cookies", ["Was passiert mit den Daten?", "Sie werden nie verkauft, und es gibt keine Werbung und keine Tracker. Lohn, Ausgaben und Steuern bleiben verschlüsselt auf dem Gerät. Kredite müssen beide Seiten sehen, dafür ist ein Server in Frankfurt vorgesehen. Alles lässt sich mitnehmen, und das Konto löscht man in der App."], ["What happens to the data?", "It is never sold, and there are no ads and no trackers. Pay, spending and tax stay on the device, encrypted. Loans have to be seen by both sides, so a server in Frankfurt is planned for them. You can take everything with you and delete the account in the app."], true),
   a("different", "compare", "unterschied anders different difference besser better konkurrenz competition competitor wettbewerb vergleich compare splitwise klarna kreditkarte credit card", ["Was ist anders als bei anderen Apps?", "Apps zum Teilen notieren nur, wer wem etwas schuldet. Kreditkarten kosten etwa 17 %. Marktplätze sind für große Summen und viele Jahre. Rondo verbindet kleine Kredite unter Bekannten, einen bestätigten Vertrag, Zinsen nach Tagen und Rechnungen im Laden. Die Zinsen bekommt der Mensch, der verleiht."], ["How is it different from other apps?", "Apps for splitting expenses only note who owes whom. Credit cards cost about 17%. Marketplaces are for large sums over years. Rondo puts together small loans between people who know each other, a confirmed contract, interest by the day and bills in shops. The interest goes to the person who lends."]),
-  a("pros", "compare", "vorteil vorteile pro pros benefit benefits advantage warum why should nutzen strength staerke", ["Was sind die größten Vorteile?", "Wer verleiht, bekommt mehr als bei der Bank. Wer leiht, zahlt deutlich weniger als mit der Karte. Beide haben einen Vertrag, keine Mahngebühren und immer denselben Stand. Und ein kleiner Laden kann Kunden Zeit geben, ohne Kartengerät."], ["What are the biggest advantages?", "Who lends gets more than at the bank. Who borrows pays much less than on a card. Both have a contract, no reminder fees and always the same state. And a small shop can give customers time without a card reader."]),
+  a("pros", "compare", "vorteil vorteile pro pros benefit benefits advantage warum why should nutzen strength staerke", ["Was sind die größten Vorteile?", "Wer zu 6 % verleiht, bekommt mehr als bei der Bank. Wer leiht, zahlt deutlich weniger als mit der Karte. Beide haben einen Vertrag, keine Mahngebühren und immer denselben Stand. Und ein kleiner Laden kann Kunden Zeit geben, ohne Kartengerät."], ["What are the biggest advantages?", "At 6%, lenders get more than at the bank and borrowers pay much less than on a card. Both have a contract, no reminder fees and always the same figures. And a small shop can give customers time without a card reader."]),
   a("rate", "gap", "zins zinsen zinssatz interest rate prozent percent hoch high 12 6 effektiv apr cost teuer", ["Wie hoch sind die Zinsen?", "Beide vereinbaren sie selbst, von 0 bis höchstens 12 % im Jahr. Vorgeschlagen sind 6 %. Bei 200 Euro und 90 Tagen sind das 2,96 Euro. Gezählt wird Tag für Tag, nie Zinsen auf Zinsen."], ["How high is the interest?", "The two agree on it themselves, from 0 to 12% a year at most. 6% is suggested. For 200 euros over 90 days that is 2.96 euros. It counts day by day, never interest on interest."]),
   a("shop", "bill", "laden geschaeft shop shopkeeper haendler merchant kasse till rechnung bill invoice spaeter later 30 tage days kunde customer", ["Wie bezahlt man im Laden?", "Das Geschäft tippt den Betrag ein und zeigt einen Code. Die Kundin scannt ihn und zahlt sofort oder innerhalb der freien Tage, üblich sind 30. Danach gilt der gesetzliche Verzugszins. Eine Mahngebühr gibt es nicht."], ["How do you pay in a shop?", "The shop types in the amount and shows a code. The customer scans it and pays at once or within the free days, usually 30. After that the statutory rate for late payment applies. There is no reminder fee."]),
   a("business", "accounts", "business firma unternehmen company konto account geschaeftskonto beides both hybrid", ["Kann man privat und als Geschäft dabei sein?", "Ja. Mit einer Anmeldung hat man zwei getrennte Konten, jedes mit eigener PayPal-Adresse und eigenem Verlauf. Ein Tipp wechselt zwischen beiden."], ["Can I use it privately and as a business?", "Yes. One sign-in gives you two separate accounts, each with its own PayPal address and history. One tap switches between them."]),
   a("earn", "earn", "verdien geld umsatz revenue make makes money earn earns income geschaeftsmodell business model monet gebuehr fee fees einnahmen profit", ["Wie verdient Rondo Geld?", "Geplant sind 0,9 % einer bezahlten Rechnung, die das Geschäft zahlt, und 10 % der Zinsen, die zahlt, wer verleiht. Dazu kommt ein Monatspreis für größere Geschäfte. In der Startphase kostet alles nichts."], ["How does Rondo make money?", "The plan is 0.9% of a paid bill, paid by the shop, and 10% of the interest, paid by the lender. A monthly price for larger businesses comes on top. During the launch phase everything is free."]),
-  a("free", "earn", "kosten kostet kostenlos gratis free cost costs price preis abo subscription", ["Was kostet Rondo?", "Die App ist kostenlos, und in der Startphase gibt es keine Gebühren. Spätere Gebühren stehen vor jedem Vertrag da und gelten nie für bestehende Verträge. Wer leiht, zahlt nie eine Gebühr an Rondo."], ["What does Rondo cost?", "The app is free, and there are no fees during the launch phase. Later fees are shown before every contract and never apply to existing ones. Who borrows never pays Rondo a fee."]),
+  a("free", "earn", "kosten kostet kostenlos gratis free cost costs price preis abo subscription", ["Was kostet Rondo?", "Die App ist kostenlos, und in der Startphase gibt es keine Gebühren. Spätere Gebühren stehen vor jedem Vertrag da und gelten nie für bestehende Verträge. Wer leiht, zahlt nie eine Gebühr an Rondo."], ["What does Rondo cost?", "The app is free, and there are no fees during the launch phase. Later fees are shown before every contract and never apply to existing ones. Borrowers never pay Rondo a fee."]),
   a("safe", "safety", "sicher sicherheit safe safety security secure hack face id fingerabdruck fingerprint betrug fraud scam passwort password schutz protect", ["Wie sicher ist die App?", "Jeder Schritt mit Geld braucht Face ID, Fingerabdruck oder den Code des Handys, gebunden an Betrag und Person. Den Rest prüft die Datenbank selbst. Bei Gefahr sperrt ein Tipp das Konto auf allen Geräten. Auf echten Handys wird das als Nächstes erprobt."], ["How safe is the app?", "Every step with money needs Face ID, fingerprint or the phone's code, tied to amount and person. The database checks the rest itself. In danger one tap locks the account on all devices. Trials on real phones come next."]),
   a("lost", "safety", "handy verloren phone lost stolen gestohlen geklaut diebstahl sperren lock block", ["Was ist, wenn das Handy weg ist?", "Sie melden sich auf einem anderen Gerät an und sperren das Konto mit einem Tipp. Danach geht nichts mehr hinaus. Ein neues Handy muss ein altes freigeben, oder es dauert 24 Stunden."], ["What if the phone is lost?", "You sign in on another device and lock the account with one tap. After that nothing goes out. A new phone has to be allowed by an old one, or it takes 24 hours."]),
   a("market", "status", "fremde fremden stranger strangers markt marketplace p2p peer matching anleger", ["Können auch Fremde einander leihen?", "In der Demo ist der Markt schon zu sehen: Eine Anfrage wird automatisch auf mehrere Angebote verteilt. Eingeschaltet wird er erst mit einer Bank als Partner, die auch die Identität prüft."], ["Can strangers lend to each other?", "The demo already shows the market: one request is shared out over several offers automatically. It is switched on only with a bank as partner, which also checks identities."]),
   a("work", "features", "arbeit lohn gehalt steuer steuerklasse steuerklassen minijob midijob werkstudent job jobs salary pay tax wage shift shifts schicht rechner calculator budget ausgaben spending payslip lohnzettel", ["Was hat das mit Lohn und Steuern zu tun?", "Wer mehrere Jobs hat, weiß oft nicht, was am Monatsende übrig bleibt. Rondo rechnet es aus: alle sechs Steuerklassen, Minijob, Zahltage und Ausgaben. Erst daraus wird klar, wie viel man verleihen und wann man zurückzahlen kann."], ["What do pay and tax have to do with it?", "People with several jobs often don't know what is left at the end of the month. Rondo works it out: all six tax classes, minijob, paydays and spending. Only then is it clear how much you can lend and when you can pay back."]),
   a("early", "payback", "frueher vorzeitig early teilzahlung raten parts instalment instalments zurueckzahlen repay plan mindest minimum", ["Kann man früher oder in Teilen zurückzahlen?", "Immer, ohne Kosten. Die Zinsen enden an dem Tag, an dem das Geld ankommt. Der Plan in der App zeigt vorher, wie viele Monate es dauert und was es kostet."], ["Can I pay back early or in parts?", "Always, at no cost. Interest ends on the day the money arrives. The plan in the app shows beforehand how many months it takes and what it costs."]),
   a("status", "status", "stand status fertig ready finished prototyp prototype demo roadmap naechste next plan zeitplan timeline", ["Wie weit ist Rondo?", "Alle Bereiche laufen als Demo, dazu eine Android-App und geprüfte Regeln für den Server. Als Nächstes kommen der eigene Server, echte Handys, die Firma und die Fragen an Kanzlei, BaFin und PayPal."], ["How far along is Rondo?", "Every part runs as a demo, plus an Android app and checked rules for the server. Next come our own server, real phones, the company and the questions to a law firm, BaFin and PayPal."]),
-  a("size", "market", "marktgroesse groesse market size potential zahlen numbers milliarden billion bedarf demand studie study quelle source", ["Wie groß ist der Markt?", "Private Haushalte in Deutschland haben 1.938 Milliarden Euro täglich verfügbar bei Banken liegen, zu 0,54 % Zinsen im Schnitt. Auf der anderen Seite stehen 7,0 Milliarden Euro Kartenkredite zu 17,68 % (Bundesbank, Oktober 2026)."], ["How big is the market?", "Private households in Germany keep 1,938 billion euros at banks as overnight money, at 0.54% on average. On the other side stand 7.0 billion euros of card credit at 17.68% (Bundesbank, October 2026)."]),
+  a("size", "market", "marktgroesse groesse market size potential zahlen numbers milliarden billion bedarf demand studie study quelle source", ["Wie groß ist der Markt?", "Private Haushalte in Deutschland haben 1.938 Milliarden Euro täglich verfügbar bei Banken liegen, zu 0,54 % Zinsen im Schnitt. Auf der anderen Seite stehen 7,0 Milliarden Euro Kartenkredite zu 17,68 % (Bundesbank, Oktober 2026)."], ["How big is the market?", "Private households in Germany keep 1,938 billion euros at banks that they can use any day, at 0.54% on average. On the other side stand 7.0 billion euros of card credit at 17.68% (Bundesbank, October 2026)."]),
   a("invest", "contact", "invest investieren investor investment kapital capital funding finanzier foerder grant beteilig stake summe amount bewertung valuation", ["Wie kann ich investieren?", "Am besten im Gespräch. Diese Seite nennt mit Absicht keine Summe und macht kein Angebot. Schreiben Sie an uttamkrishnan.de@gmail.com."], ["How can I invest?", "Best in a conversation. On purpose this page names no sum and makes no offer. Write to uttamkrishnan.de@gmail.com."]),
   a("team", "contact", "team wer steckt dahinter who behind gruender founder entwickler developer made uttam", ["Wer steckt hinter Rondo?", "Uttam Muthukrishnan, Idee und Entwicklung. Für Recht, Bankpartner und Vertrieb werden Mitstreiter gesucht."], ["Who is behind Rondo?", "Uttam Muthukrishnan, idea and development. People for law, bank partners and sales are wanted."]),
   a("contact", "contact", "kontakt contact mail email schreiben write erreichen reach sprechen talk termin meeting telefon phone call", ["Wie erreiche ich Sie?", "Per E-Mail an uttamkrishnan.de@gmail.com."], ["How can I reach you?", "By email at uttamkrishnan.de@gmail.com."]),
@@ -1485,10 +1949,10 @@ const TOUR = [
 return { ANSWERS, TOUR };
 })();
 /* ../website/js/ask.js */
-const m11 = (() => {
-const { $, $$, el, icon, onTongue, t, tongue } = m1;
-const { moving } = m2;
-const { ANSWERS, TOUR } = m10;
+const m14 = (() => {
+const { $, $$, el, icon, onTongue, t, tongue } = m2;
+const { moving } = m3;
+const { ANSWERS, TOUR } = m13;
 
 const plain = (s) =>
   s
@@ -1652,26 +2116,31 @@ function ask() {
 return { ask };
 })();
 /* ../website/js/main.js */
-const m12 = (() => {
-const { LANGUAGES } = m4;
-const { path } = m5;
-const { $, $$, el, onTongue, t, tongue } = m1;
-const { growWhenSeen, moving } = m2;
-const { bill, earn, gap, race } = m6;
-const { liveApp, shelf, tour } = m7;
-const { sign } = m8;
-const { stage } = m9;
-const { ask } = m11;
+const m15 = (() => {
+const { LANGUAGES } = m0;
+const { path } = m1;
+const { $, $$, el, eur, onTongue, t, tongue } = m2;
+const { moving } = m3;
+const { goRound } = m5;
+const { begin, pies, scenes: play } = m6;
+const { intro } = m7;
+const { judge } = m8;
+const { bill, earn, gap, race } = m9;
+const { liveApp, shelf, tour } = m10;
+const { sign } = m11;
+const { stage } = m12;
+const { ask } = m14;
 
+pies($(".facts"));
 gap();
 bill();
 race();
 earn();
 sign();
+judge();
 const app = liveApp($("#tour"));
 tour($("#kinds"));
 shelf($("#shelf"));
-["#compare", "#payback", "#market", "#contact"].forEach((s) => growWhenSeen($(s)));
 $$(".never li").forEach((li, i) => li.style.setProperty("--i", i));
 $$("[data-try]").forEach((b) => b.addEventListener("click", () => app.open()));
 
@@ -1754,17 +2223,35 @@ copy.addEventListener("click", async () => {
   }
   setTimeout(() => (copy.textContent = t("Adresse kopieren", "Copy the address")), 2400);
 });
-/* A code for the audience, once the page has an address others can open */
-if (location.protocol === "https:" && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
-  const q = path(location.origin + location.pathname),
-    svg = $("#qr svg");
-  svg.setAttribute("viewBox", `0 0 ${q.size} ${q.size}`);
-  $("path", svg).setAttribute("d", q.d);
+/* Two codes to scan. Both lead somewhere once the page has an address others can open: the shop's to the app, the last one to this page. */
+const online = location.protocol === "https:" && !/^(localhost|127\.|\[::1\])/.test(location.hostname),
+  draw = (svg, text) => {
+    const q = path(text);
+    svg.setAttribute("viewBox", `0 0 ${q.size} ${q.size}`);
+    $("path", svg).setAttribute("d", q.d);
+  };
+draw($("#scan svg"), online ? new URL("../rondo/", location.href).href : "Rondo");
+if (online) {
+  const card = $(".scan-card"),
+    link = el("a");
+  link.href = "../rondo/";
+  card.replaceWith(link);
+  link.append(card);
+  draw($("#qr svg"), location.origin + location.pathname);
   $("#qr").hidden = false;
-  $("#closed").remove();
+  $("#home").classList.add("open");
 }
+onTongue(() => {
+  $(".scan-sum").textContent = eur(8000);
+  $("#scan figcaption").textContent = online ? t("Scannen oder antippen: Der Code öffnet die App als Demo.", "Scan or tap it: the code opens the app as a demo.") : t("Der Code des Geschäfts", "The shop's code");
+});
 
 stage();
 ask();
+play();
+intro().then(() => {
+  begin();
+  goRound();
+});
 document.documentElement.dataset.ready = moving() ? "moving" : "still";
 })();

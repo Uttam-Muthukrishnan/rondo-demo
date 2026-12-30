@@ -1350,25 +1350,53 @@
 .show .scene.on > .in {
   zoom: var(--zoom, 1);
 }
-/* Two scenes hold a lot: heading and text side by side, tighter rows, larger letters */
+/* Some scenes hold a lot: heading and text side by side, tighter rows, larger letters */
 @media (min-width: 1000px) {
-  .show :is(.compare, .features) > .in {
+  .show :is(.compare, .features, .gap) > .in {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 56px;
     align-items: end;
     max-width: 1300px;
   }
-  .show :is(.compare, .features) h2 {
+  .show :is(.compare, .features, .gap, .earn) h2 {
     max-width: none;
     font-size: 44px;
   }
-  .show :is(.compare, .features) .lead {
+  .show :is(.compare, .features, .gap) .lead {
     margin: 0 0 4px;
   }
   .show :is(.compare table, .never, .shelf) {
     grid-column: 1 / -1;
     margin-top: 28px;
+  }
+  .show .gap > .in > :not(h2, .lead) {
+    grid-column: 1 / -1;
+  }
+  .show .fine {
+    max-width: none;
+  }
+  .show .scale {
+    margin-top: 28px;
+  }
+  .show .line-box {
+    height: 180px;
+  }
+  .show .ways {
+    margin-top: 22px;
+  }
+  .show .ways span {
+    max-width: 44ch;
+  }
+  .show .till {
+    margin-top: 28px;
+    padding-block: 28px;
+  }
+  .show .law {
+    margin-top: 28px;
+  }
+  .show .law > div {
+    padding: 16px 0;
   }
   .show .compare table {
     font-size: 17px;
