@@ -1,52 +1,55 @@
 /* Rondo website — © 2026 Uttam Muthukrishnan. All rights reserved.
-   Colours, letters, buttons, the bar at the top and the phone. The colours are the app's: charcoal or grey paper, amber for money that
-   comes home, and blue only for the few large moments. */
+   Colours, letters, buttons, the bar at the top and the phone. The colours are the app's: true white or true black, blue for what can be
+   pressed, amber for money that comes home. */
 
 :root {
-  --page: #1a1b1e;
-  --panel: #25262b;
-  --raise: #33353c;
-  --line: #383a42;
-  --ink: #f2f2f4;
-  --muted: #abacb5;
-  --pill: #e9e9ed;
-  --on-pill: #141518;
-  --own: #ffb224; /* Rondo in every figure */
-  --own-word: #ffb224;
-  --else: #70727d; /* everything that isn't Rondo */
-  --good: #7ee2b0;
-  --bad: #ffb4a8;
+  --page: #ffffff;
+  --panel: #f3f5fa;
+  --raise: #e6eaf3;
+  --line: #d9deea;
+  --ink: #0b0d13;
+  --muted: #555b69;
+  --pill: #1b47c9; /* what can be pressed */
+  --on-pill: #ffffff;
+  --blue-word: #1b47c9;
+  --own: #d07d00; /* Rondo in every figure */
+  --own-word: #7d4a00;
+  --else: #8a90a0; /* everything that isn't Rondo */
+  --good: #0a6640;
+  --bad: #b3231a;
   --coin: #ffb224;
   --on-coin: #1a1200;
   --blue: #1b47c9;
-  --on-blue: #dbe5ff;
+  --on-blue: #dde6ff;
   --case: #08080a;
-  --edge: #4a4c55;
-  --shade: rgb(0 0 0 / 0.55);
+  --edge-line: #3a3d47;
+  --shade: rgb(11 13 19 / 0.28);
   --serif: Georgia, "Noto Serif", "DejaVu Serif", serif;
   --sans: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --side: clamp(20px, 5vw, 64px);
+  --wide: clamp(1256px, 70vw, 1360px);
+  --edge: max(var(--side), calc((100% - var(--wide)) / 2)); /* where the bar, the film and every scene begin and end */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --glide: cubic-bezier(0.32, 0.72, 0, 1);
-  color-scheme: dark;
-}
-[data-look="light"] {
-  --page: #dcdde0;
-  --panel: #f2f2f4;
-  --raise: #d0d2d7;
-  --line: #bfc1c8;
-  --ink: #141518;
-  --muted: #4d4f57;
-  --pill: #17181b;
-  --on-pill: #f2f2f4;
-  --own: #e08a00;
-  --own-word: #7d4a00;
-  --else: #8a8c96;
-  --good: #0b6e45;
-  --bad: #a3261c;
-  --edge: #2c2d33;
-  --shade: rgb(20 21 24 / 0.35);
   color-scheme: light;
+}
+[data-look="dark"] {
+  --page: #000000;
+  --panel: #17181e;
+  --raise: #282a33;
+  --line: #31343f;
+  --ink: #f7f8fb;
+  --muted: #a7abb9;
+  --pill: #3a66ff;
+  --blue-word: #9db6ff;
+  --own: #ffb224;
+  --own-word: #ffb224;
+  --else: #6d7180;
+  --good: #5fdfad;
+  --bad: #ff998c;
+  --edge-line: #4a4d59;
+  --shade: rgb(0 0 0 / 0.6);
+  color-scheme: dark;
 }
 *,
 *::before,
@@ -60,7 +63,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--page) url("../img/grain.png");
+  background: var(--page);
   color: var(--ink);
   font: 400 18px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -278,7 +281,7 @@ input[type="range"]::-moz-range-thumb {
   align-items: center;
   gap: 24px;
   height: 64px;
-  padding: 0 var(--side);
+  padding: 0 var(--edge);
   transition: background-color 0.35s;
 }
 .bar.off {
@@ -303,20 +306,25 @@ input[type="range"]::-moz-range-thumb {
   opacity: 0.22;
 }
 .way-done {
-  stroke: var(--own);
-  stroke-dasharray: 0 100;
+  stroke: var(--coin);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--part, 0) * 100);
   transform: rotate(-90deg);
   transform-origin: 22px 22px;
 }
+.way-turn {
+  transform: rotate(calc(var(--part, 0) * 360deg));
+  transform-origin: 22px 22px;
+}
 .way .way-coin {
-  fill: var(--own);
+  fill: var(--coin);
   stroke: none;
 }
 .way .r-a {
   fill: currentColor;
 }
 .way .r-b {
-  fill: var(--own);
+  fill: var(--coin);
 }
 .word {
   width: 84px;
@@ -449,7 +457,7 @@ input[type="range"]::-moz-range-thumb {
   background: var(--case);
   box-shadow:
     0 0 0 calc(var(--w) * 0.026) var(--case),
-    0 0 0 calc(var(--w) * 0.026 + 2px) var(--edge),
+    0 0 0 calc(var(--w) * 0.026 + 2px) var(--edge-line),
     0 50px 70px -30px var(--shade);
 }
 .glass {
@@ -457,9 +465,9 @@ input[type="range"]::-moz-range-thumb {
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
-  background: #1a1b1e;
+  background: var(--page);
 }
-.glass img {
+.glass :is(img, video, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -471,7 +479,7 @@ input[type="range"]::-moz-range-thumb {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1; /* a picture that arrives late stays behind the app */
+  z-index: 9999; /* a picture that arrives late stays behind the app */
   width: 390px;
   height: 844px;
   border: 0;

@@ -334,12 +334,15 @@ const { $ } = m2;
 const less = matchMedia("(prefers-reduced-motion: reduce)"),
   button = $("#still"),
   watchers = [],
-  calmers = [];
+  calmers = [],
+  starters = [];
 let stopped = less.matches;
 
 const moving = () => !stopped;
 /** Runs whenever the movement is switched off. */
 const whenStill = (run) => calmers.push(run);
+/** Runs whenever it is switched on again. */
+const whenMoving = (run) => starters.push(run);
 /** Calls run(true) when the element comes into view and may move, run(false) when it leaves or everything stands still. */
 function whileSeen(element, run, share = 0.35) {
   const w = { seen: false, on: false, run };
@@ -362,12 +365,27 @@ function stand(on) {
   $("use", button).setAttribute("href", `icons.svg#i-${on ? "play" : "pause"}`);
   document.body.classList.toggle("still", on);
   watchers.forEach(tell);
-  if (on) calmers.forEach((run) => run());
+  (on ? calmers : starters).forEach((run) => run());
 }
 document.addEventListener("visibilitychange", () => watchers.forEach(tell));
 less.addEventListener("change", () => stand(less.matches));
 button.addEventListener("click", () => stand(!stopped));
 stand(stopped);
+
+/** Goes to a part of the page. Whatever is far away comes in softly, instead of a long ride past everything. */
+function travel(e) {
+  if (!e.dispatchEvent(new CustomEvent("visit", { cancelable: true }))) return; // a step of the film turns by itself
+  const go = (behavior) => e.scrollIntoView({ block: "start", behavior });
+  if (stopped) return go("instant");
+  if (Math.abs(e.getBoundingClientRect().top) < innerHeight * 1.3) return go("smooth");
+  if (!document.startViewTransition) return go("instant");
+  const html = document.documentElement;
+  html.classList.add("fading");
+  const v = document.startViewTransition(() => go("instant")),
+    end = () => html.classList.remove("fading");
+  v.ready.catch(() => {}); // somebody was faster
+  v.finished.then(end, end);
+}
 
 /** Leans towards the mouse, as if one could look around it. Only with a real mouse, and not while off() says so. */
 const mouse = matchMedia("(hover: hover) and (pointer: fine)");
@@ -395,7 +413,7 @@ function tilt(e, most, off = () => false) {
   );
   calmers.push(() => lean(0, 0));
 }
-return { moving, whenStill, whileSeen, stand, tilt };
+return { moving, whenStill, whenMoving, whileSeen, stand, travel, tilt };
 })();
 /* ../rondo/src/domain/loans.js */
 const m4 = (() => {
@@ -865,6 +883,8 @@ const box = $("#ring"),
   gone = $(".gone", box),
   lines = [];
 let day = 0,
+  told = -1, // the day the words and the lines say
+  size = box.clientWidth,
   free = true; // runs by itself until somebody takes the coin
 
 const angle = (d) => (d / DAYS) * 2 * Math.PI - Math.PI / 2;
@@ -889,8 +909,7 @@ function show(d) {
   const n = Math.round(d),
     [x, y] = at(d, WAY),
     [sx, sy] = at(0, WAY);
-  coin.style.left = (x / MID) * 50 + "%";
-  coin.style.top = (y / MID) * 50 + "%";
+  coin.style.translate = `${((x / MID / 2) * size).toFixed(2)}px ${((y / MID / 2) * size).toFixed(2)}px`;
   gone.setAttribute(
     "d",
     d >= DAYS - 0.01
@@ -899,7 +918,9 @@ function show(d) {
         ? `M${sx} ${sy}A${WAY} ${WAY} 0 ${d > DAYS / 2 ? 1 : 0} 1 ${x} ${y}`
         : "",
   );
-  lines.forEach((pair, i) => pair.forEach((l) => l.classList.toggle("on", i < n)));
+  if (n === told) return;
+  for (let i = Math.min(n, Math.max(told, 0)); i < Math.max(n, told); i++) lines[i].forEach((l) => l.classList.toggle("on", i < n));
+  told = n;
   const own = cost(SUM, LIMITS.usual, n),
     card = cardCost(SUM, n);
   $(".ring-day", box).textContent =
@@ -999,7 +1020,14 @@ coin.addEventListener("keydown", (e) => {
   show(to);
 });
 
-onTongue(() => show(day || (moving() ? 0 : 30)));
+onTongue(() => {
+  told = -1;
+  show(day || (moving() ? 0 : 30));
+});
+new ResizeObserver(() => {
+  size = box.clientWidth;
+  show(day);
+}).observe(box);
 tilt(box, 7, () => box.classList.contains("held"));
 /** From now on the coin goes round by itself while it can be seen. */
 const goRound = () => whileSeen(box, run, 0.2);
@@ -1151,7 +1179,7 @@ function pies(list) {
 
 /** Everything that plays by itself, without a module of its own. */
 function scenes() {
-  for (const h of $$(".scene h2")) act(h, () => rise(h));
+  for (const h of $$(".scene:not(.step) h2")) act(h, () => rise(h)); // the film moves its own words
   for (const group of $$(".law, .guards, .ways, .road, .facts"))
     [...group.children].forEach((x, i) => x.style.setProperty("--i", i));
   $$("#versus tr").forEach((tr, i) => tr.style.setProperty("--i", i));
@@ -1193,7 +1221,7 @@ const { moving } = m3;
 const { rise } = m6;
 
 const EASE = "cubic-bezier(.6,0,.2,1)",
-  FLY = 900;
+  FLY = 760;
 
 /** Resolves when the page is open. */
 function intro() {
@@ -1223,67 +1251,60 @@ function intro() {
 
 function away(box) {
   box.getAnimations().forEach((a) => a.cancel()); // it no longer has to go by itself
-  if (scrollY > 60 || document.body.classList.contains("show")) {
-    // Somewhere further down: the blue closes like the ring itself.
-    return box
-      .animate([{ clipPath: "circle(100% at 50% 50%)" }, { clipPath: "circle(0% at 50% 50%)" }], {
-        duration: 650,
-        easing: EASE,
-        fill: "forwards",
-      })
-      .finished.catch(() => {});
-  }
-  box.classList.add("away");
-  const o = { duration: FLY, easing: EASE, fill: "both" },
-    glass = $("#phone .glass").getBoundingClientRect(),
-    mark = $(".intro-mark", box),
+  const mark = $(".intro-mark", box),
     from = mark.getBoundingClientRect(),
-    to = $(".cover svg").getBoundingClientRect(),
-    round = getComputedStyle($("#phone")).borderTopLeftRadius,
-    scale = glass.width / $("#phone").offsetWidth;
-  // The blue page becomes the screen of the phone, and the sign goes with it.
-  box.animate(
-    [
-      { clipPath: "inset(0px 0px 0px 0px round 0px)" },
-      {
-        clipPath: `inset(${glass.top}px ${innerWidth - glass.right}px ${innerHeight - glass.bottom}px ${glass.left}px round ${parseFloat(round) * scale}px)`,
-      },
-    ],
-    o,
-  );
+    to = $(".brand .way").getBoundingClientRect(),
+    x = to.left + to.width / 2,
+    y = to.top + to.height / 2,
+    o = { duration: FLY, easing: EASE, fill: "both" };
+  box.classList.add("away");
+  // The sign goes to its place in the bar, and the blue closes around it.
   mark.animate(
     [
       { transform: "none" },
       {
-        transform: `translate(${to.left + to.width / 2 - from.left - from.width / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(${to.width / from.width})`,
+        transform: `translate(${x - from.left - from.width / 2}px, ${y - from.top - from.height / 2}px) scale(${to.width / from.width})`,
       },
     ],
     o,
   );
-  $(".intro-word", box).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "both" });
-  $(".in-line", box).animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], o); // the coin goes round once more and takes its line along
-  $(".in-turn", box).animate([{ transform: "none" }, { transform: "rotate(360deg)" }], o);
-  $(".in-coin", box).animate([{ r: "3.6px" }, { r: "2.2px" }], o);
-  $(".in-all", box).animate([{ strokeWidth: "2.4px" }, { strokeWidth: "1.4px" }], o);
+  $(".intro-word", box).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "both" });
+  const blue = box.animate(
+      [{ clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px at 50% 50%)` }, { clipPath: `circle(${to.width / 2}px at ${x}px ${y}px)` }],
+      o,
+    ),
+    done = blue.finished.then(() => box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).finished).catch(() => {});
+  if (scrollY > 60 || document.body.classList.contains("show")) return done;
   // The page comes in behind it.
-  const come = (e, delay, move = "translateY(22px)") =>
+  const come = (e, delay, move = "translateY(26px)", ms = 800) =>
     e.animate(
       [
         { opacity: 0, transform: move },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 700, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
+      { duration: ms, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
     );
-  rise($(".top h1"), 240);
-  come($(".sub"), 620);
-  come($(".top .go"), 760);
-  $(".drawn path").animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, delay: 1150, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" });
-  come($(".brand"), 300, "translateY(-14px)");
-  [...$$(".bar nav a")].forEach((e, i) => come(e, 340 + i * 45, "translateY(-14px)"));
-  come($(".tools"), 500, "translateY(-14px)");
+  rise($(".top h1"), 260);
+  come($(".sub"), 560);
+  come($(".top .go"), 680);
+  $("#phone").animate([{ translate: "0 46vh" }, { translate: "0 0" }], {
+    duration: 1300,
+    delay: 260,
+    easing: "cubic-bezier(.16,1,.3,1)",
+    fill: "backwards",
+  });
+  $(".drawn path").animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], {
+    duration: 900,
+    delay: 1050,
+    easing: "cubic-bezier(.6,0,.2,1)",
+    fill: "backwards",
+  });
+  come($(".brand .word"), 620, "translateX(-10px)", 500);
+  $$(".bar nav a").forEach((e, k) => come(e, 420 + k * 40, "translateY(-14px)"));
+  come($(".tools"), 560, "translateY(-14px)");
   const fab = $(".chat-fab");
   if (fab) come(fab, 1000);
-  return new Promise((r) => setTimeout(r, FLY + 20));
+  return done;
 }
 return { intro };
 })();
@@ -1527,15 +1548,65 @@ return { gap, bill, race, earn };
 })();
 /* ../website/js/frames.js */
 const m10 = (() => {
-const FRAMES = {"board":{"en":[{"name":"board-1","how":"fade","ms":2000,"say":0,"tap":[147.8,211.8]},{"name":"board-2","how":"fade","ms":2400,"say":1,"tap":[53.3,211.8]},{"name":"board-3","how":"fade","ms":1800,"say":2}],"de":[{"name":"board-1","how":"fade","ms":2000,"say":0,"tap":[147.8,211.8]},{"name":"board-2","how":"fade","ms":2400,"say":1,"tap":[53.3,211.8]},{"name":"board-3","how":"fade","ms":1800,"say":2}]},"lend":{"en":[{"name":"lend-1","how":"fade","ms":700,"say":0,"drag":{"from":[53.25,211.796875],"to":[135.75,415.359375],"w":58,"text":"AB","color":"rgb(187, 57, 99)"}},{"name":"lend-2","how":"cut","ms":0,"say":0,"word":"Lend"},{"name":"lend-3","how":"cut","ms":420,"say":0},{"name":"lend-4","how":"sheet","ms":700,"say":1,"tap":[195,497.8]},{"name":"lend-5","how":"cut","ms":260,"say":1,"tap":[195,617.8]},{"name":"lend-6","how":"cut","ms":700,"say":1,"tap":[195,802]},{"name":"lend-7","how":"next","ms":1500,"say":2,"tap":[195,802]},{"name":"lend-8","how":"next","ms":1300,"say":2,"tap":[195,802]},{"name":"lend-9","how":"fade","ms":900,"say":3},{"name":"lend-10","how":"fade","ms":1700,"say":3},{"name":"lend-11","how":"fade","ms":2200,"say":3}],"de":[{"name":"lend-1","how":"fade","ms":700,"say":0,"drag":{"from":[53.25,211.796875],"to":[135.75,415.359375],"w":58,"text":"AB","color":"rgb(187, 57, 99)"}},{"name":"lend-2","how":"cut","ms":0,"say":0,"word":"Verleihen"},{"name":"lend-3","how":"cut","ms":420,"say":0},{"name":"lend-4","how":"sheet","ms":700,"say":1,"tap":[195,497.8]},{"name":"lend-5","how":"cut","ms":260,"say":1,"tap":[195,617.8]},{"name":"lend-6","how":"cut","ms":700,"say":1,"tap":[195,802]},{"name":"lend-7","how":"next","ms":1500,"say":2,"tap":[195,802]},{"name":"lend-8","how":"next","ms":1300,"say":2,"tap":[195,802]},{"name":"lend-9","how":"fade","ms":900,"say":3},{"name":"lend-10","how":"fade","ms":1700,"say":3},{"name":"lend-11","how":"fade","ms":2200,"say":3}]},"grow":{"en":[{"name":"grow-1","how":"fade","ms":1500,"say":0},{"name":"grow-2","how":"cut","ms":200,"say":0,"hold":[118.5,696.9]},{"name":"grow-3","how":"cut","ms":130,"say":0,"hold":[144,694.3]},{"name":"grow-4","how":"cut","ms":130,"say":0,"hold":[169.5,691.6]},{"name":"grow-5","how":"cut","ms":130,"say":0,"hold":[195,689]},{"name":"grow-6","how":"cut","ms":130,"say":0,"hold":[220.5,686.4]},{"name":"grow-7","how":"cut","ms":130,"say":1,"hold":[246,683.8]},{"name":"grow-8","how":"cut","ms":130,"say":1,"hold":[271.5,681.1]},{"name":"grow-9","how":"cut","ms":130,"say":1,"hold":[297,678.5]},{"name":"grow-10","how":"cut","ms":130,"say":1,"hold":[322.5,675.8]},{"name":"grow-11","how":"cut","ms":2400,"say":2}],"de":[{"name":"grow-1","how":"fade","ms":1500,"say":0},{"name":"grow-2","how":"cut","ms":200,"say":0,"hold":[118.5,696.9]},{"name":"grow-3","how":"cut","ms":130,"say":0,"hold":[144,694.3]},{"name":"grow-4","how":"cut","ms":130,"say":0,"hold":[169.5,691.6]},{"name":"grow-5","how":"cut","ms":130,"say":0,"hold":[195,689]},{"name":"grow-6","how":"cut","ms":130,"say":0,"hold":[220.5,686.4]},{"name":"grow-7","how":"cut","ms":130,"say":1,"hold":[246,683.8]},{"name":"grow-8","how":"cut","ms":130,"say":1,"hold":[271.5,681.1]},{"name":"grow-9","how":"cut","ms":130,"say":1,"hold":[297,678.5]},{"name":"grow-10","how":"cut","ms":130,"say":1,"hold":[322.5,675.8]},{"name":"grow-11","how":"cut","ms":2400,"say":2}]},"back":{"en":[{"name":"back-1","how":"fade","ms":1300,"say":0,"tap":[162.8,587.2]},{"name":"back-2","how":"sheet","ms":1500,"say":1,"tap":[195,491.2]},{"name":"back-3","how":"fade","ms":900,"say":2},{"name":"back-4","how":"fade","ms":1700,"say":2},{"name":"back-5","how":"fade","ms":2200,"say":2}],"de":[{"name":"back-1","how":"fade","ms":1300,"say":0,"tap":[162.8,595.6]},{"name":"back-2","how":"sheet","ms":1500,"say":1,"tap":[195,491.2]},{"name":"back-3","how":"fade","ms":900,"say":2},{"name":"back-4","how":"fade","ms":1700,"say":2},{"name":"back-5","how":"fade","ms":2200,"say":2}]},"shop":{"en":[{"name":"shop-1","how":"fade","ms":600,"say":0,"tap":[195,512.9]},{"name":"shop-2","how":"cut","ms":200,"say":0,"tap":[195,572.9]},{"name":"shop-3","how":"cut","ms":200,"say":0,"tap":[83.7,572.9]},{"name":"shop-4","how":"cut","ms":600,"say":0,"tap":[195,638.9]},{"name":"shop-5","how":"sheet","ms":2200,"say":0,"tap":[362,48.5]},{"name":"shop-6","how":"next","ms":2000,"say":1,"tap":[195,485.4]},{"name":"shop-7","how":"fade","ms":900,"say":2},{"name":"shop-8","how":"fade","ms":1700,"say":2},{"name":"shop-9","how":"fade","ms":2400,"say":2}],"de":[{"name":"shop-1","how":"fade","ms":600,"say":0,"tap":[195,512.9]},{"name":"shop-2","how":"cut","ms":200,"say":0,"tap":[195,572.9]},{"name":"shop-3","how":"cut","ms":200,"say":0,"tap":[83.7,572.9]},{"name":"shop-4","how":"cut","ms":600,"say":0,"tap":[195,638.9]},{"name":"shop-5","how":"sheet","ms":2200,"say":0,"tap":[362,48.5]},{"name":"shop-6","how":"next","ms":2000,"say":1,"tap":[195,485.4]},{"name":"shop-7","how":"fade","ms":900,"say":2},{"name":"shop-8","how":"fade","ms":1700,"say":2},{"name":"shop-9","how":"fade","ms":2400,"say":2}]},"work":{"en":[{"name":"work-1","how":"fade","ms":2000,"say":0},{"name":"work-2","how":"next","ms":2200,"say":1},{"name":"work-3","how":"next","ms":2400,"say":2}],"de":[{"name":"work-1","how":"fade","ms":2000,"say":0},{"name":"work-2","how":"next","ms":2200,"say":1},{"name":"work-3","how":"next","ms":2400,"say":2}]},"lock":{"en":[{"name":"lock-1","how":"fade","ms":1700,"say":0},{"name":"lock-2","how":"up","ms":1100,"say":1,"tap":[131.2,689.9]},{"name":"lock-3","how":"next","ms":1000,"say":1,"tap":[195,742]},{"name":"lock-4","how":"next","ms":2600,"say":2}],"de":[{"name":"lock-1","how":"fade","ms":1700,"say":0},{"name":"lock-2","how":"up","ms":1100,"say":1,"tap":[127.3,668.8]},{"name":"lock-3","how":"next","ms":1000,"say":1,"tap":[195,742]},{"name":"lock-4","how":"next","ms":2600,"say":2}]}};
+const FRAMES = {"board-en-light":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-en-dark":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-de-light":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-de-dark":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"lend-en-light":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-en-dark":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-de-light":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-de-dark":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"grow-en-light":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-en-dark":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-de-light":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-de-dark":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"back-en-light":{"ms":10833,"says":[[0,0],[3000,1],[5567,2]]},"back-en-dark":{"ms":10833,"says":[[0,0],[3000,1],[5567,2]]},"back-de-light":{"ms":10850,"says":[[0,0],[3000,1],[5583,2]]},"back-de-dark":{"ms":10850,"says":[[0,0],[3000,1],[5583,2]]},"shop-en-light":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-en-dark":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-de-light":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-de-dark":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"work-en-light":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-en-dark":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-de-light":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-de-dark":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"lock-en-light":{"ms":8967,"says":[[0,0],[2367,1],[5633,2]]},"lock-en-dark":{"ms":8967,"says":[[0,0],[2367,1],[5633,2]]},"lock-de-light":{"ms":9000,"says":[[0,0],[2367,1],[5667,2]]},"lock-de-dark":{"ms":9000,"says":[[0,0],[2367,1],[5667,2]]}};
 return { FRAMES };
 })();
-/* ../website/js/phones.js */
+/* ../website/js/looks.js */
 const m11 = (() => {
-const { $, $$, el, onTongue, t, tongue } = m2;
-const { moving, tilt, whileSeen } = m3;
+const { $, onTongue, t } = m2;
 
-const picture = (name) => `img/${name}-${tongue()}.webp`;
+const KEY = "rondo.site.look",
+  html = document.documentElement,
+  button = $("#look"),
+  device = matchMedia("(prefers-color-scheme: dark)"),
+  runs = [];
+
+const look = () => (html.dataset.look === "dark" ? "dark" : "light");
+/** Runs whenever the look changes. */
+const onLook = (run) => runs.push(run);
+
+function name() {
+  const dark = look() === "dark";
+  button.setAttribute("aria-label", dark ? t("Helle Ansicht", "Light look") : t("Dunkle Ansicht", "Dark look"));
+  $("use", button).setAttribute("href", `icons.svg#i-${dark ? "sun" : "moon"}`);
+  $('meta[name="theme-color"]').content = dark ? "#000000" : "#FFFFFF";
+}
+function dress(to) {
+  if (to === look()) return;
+  html.dataset.look = to;
+  name();
+  runs.forEach((run) => run());
+}
+const chosen = () => {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null; // a private window
+  }
+};
+button.addEventListener("click", () => {
+  const to = look() === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem(KEY, to);
+  } catch {
+    /* a private window */
+  }
+  dress(to);
+});
+device.addEventListener("change", () => !chosen() && dress(device.matches ? "dark" : "light"));
+onTongue(name);
+return { look, onLook };
+})();
+/* ../website/js/phones.js */
+const m12 = (() => {
+const { $, $$, el, onTongue, t, tongue } = m2;
+const { look, onLook } = m11;
+const { moving, tilt, travel, whileSeen } = m3;
+
+const picture = (name) => `img/${name}-${tongue()}-${look()}.webp`;
+/** One step of the film, and the picture that says most of it. */
+const reel = (name) => `film/${name}.mp4`;
+const still = (name) => `film/${name}.webp`;
 
 /** One phone. show(names, alt) puts the pictures on its screen one after another. */
 function screen(phone) {
@@ -1623,6 +1694,7 @@ function shelf(root) {
   });
   phone.show(tabs[0].dataset.shots.split(","), "");
   onTongue(phone.again);
+  onLook(phone.again);
 }
 
 /** The real app in the phone of the film. It is a demo with made-up people and keeps nothing on a server. */
@@ -1643,7 +1715,7 @@ function liveApp(film) {
     if (frame) return;
     try {
       localStorage.setItem("rondo.lang", tongue());
-      localStorage.setItem("rondo.look", document.documentElement.dataset.look);
+      localStorage.setItem("rondo.look", look());
     } catch {
       /* a private window: the app picks its language itself */
     }
@@ -1684,32 +1756,225 @@ function liveApp(film) {
     open();
   };
   onTongue(again);
+  onLook(again);
   return {
     open() {
       if (film.now() === "try") return open();
       wanted = true;
-      $("#try").scrollIntoView({ behavior: moving() ? "smooth" : "instant" });
+      travel($("#try"));
     },
-    again,
   };
 }
-return { picture, shelf, liveApp };
+return { picture, reel, still, shelf, liveApp };
+})();
+/* ../website/js/reel.js */
+const m13 = (() => {
+const { FRAMES } = m10;
+const { reel, still } = m12;
+const { $$, el } = m2;
+const { moving } = m3;
+
+const REST = 1500, // the last picture stays a moment before it all begins again
+  LATE = 900, // a film that takes longer to arrive is replaced by its picture until it is there
+  nap = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** @param glass  the screen
+    @param line   the bar at the top of the page
+    @param say    say(n): line n of the text is meant now */
+function screen(glass, line, say) {
+  const kept = new Map(); // the films that are loaded, by name
+  let now = null, // what one sees
+    wanted = null, // the film of this step
+    turn = 0,
+    high = 1,
+    bar = null,
+    timers = [],
+    awake = false, // somebody is looking
+    rolling = false, // this step plays
+    soon = []; // the names that are needed next
+
+  /** The picture itself has changed, not only the position in the film. */
+  const drawn = (v) => (v.requestVideoFrameCallback ? Promise.race([new Promise((r) => v.requestVideoFrameCallback(r)), nap(400)]) : nap(60));
+  async function rewind(v) {
+    const there = drawn(v);
+    v.currentTime = 0;
+    await there;
+  }
+  function get(name) {
+    if (kept.has(name)) return kept.get(name);
+    const v = el("video");
+    v.muted = v.defaultMuted = v.playsInline = v.disablePictureInPicture = v.disableRemotePlayback = true;
+    v.preload = "auto";
+    v.tabIndex = -1;
+    v.setAttribute("aria-hidden", "true"); // the words beside the phone say the same
+    v.name = name;
+    v.there = new Promise((r) => {
+      v.addEventListener("loadeddata", () => r(true), { once: true });
+      v.addEventListener("error", () => r(false), { once: true });
+    });
+    v.addEventListener("playing", () => {
+      if (v !== wanted) return v.pause();
+      put(v);
+      follow(v);
+    });
+    for (const k of ["pause", "waiting"]) v.addEventListener(k, () => v === wanted && hush());
+    v.addEventListener("ended", () => v === wanted && again(v));
+    v.src = reel(name);
+    kept.set(name, v);
+    glass.append(v);
+    return v;
+  }
+  function photo(name) {
+    const i = el("img");
+    i.alt = "";
+    i.decoding = "async";
+    i.name = name;
+    i.src = still(name);
+    return i;
+  }
+  /** Shows a film or a picture. It comes in over the one before. */
+  function put(e) {
+    if (now === e) return;
+    const first = !now;
+    now = e;
+    if (!e.isConnected) glass.append(e);
+    e.style.zIndex = ++high;
+    e.classList.add("on");
+    if (first || !moving()) return tidy();
+    e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" }).finished.then(tidy, tidy);
+  }
+  /** Everything below the picture one sees goes, and films that are not needed soon give back their memory. */
+  function tidy() {
+    if (now.getAnimations().length && now.getAnimations().some((a) => a.playState === "running")) return;
+    for (const e of $$("img:not(.sharp), video", glass)) {
+      if (e === now) continue;
+      e.classList.remove("on");
+      if (e.tagName === "IMG") e.remove();
+      else {
+        e.pause();
+        if (e !== wanted && !soon.includes(e.name)) {
+          kept.delete(e.name);
+          e.removeAttribute("src");
+          e.load();
+          e.remove();
+        }
+      }
+    }
+  }
+
+  /* The line and the words */
+  function hush() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (bar) bar.pause();
+  }
+  function follow(v) {
+    hush();
+    const f = FRAMES[v.name],
+      t = v.currentTime * 1000;
+    if (bar) bar.cancel();
+    bar = line.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: f.ms, fill: "forwards" });
+    bar.currentTime = t;
+    say(f.says.findLast(([ms]) => ms <= t + 40)?.[1] ?? 0);
+    for (const [ms, n] of f.says) if (ms > t + 40) timers.push(setTimeout(() => say(n), ms - t));
+  }
+  function start(v) {
+    v.play().catch((e) => {
+      // a phone that saves its battery plays nothing by itself
+      if (e.name === "NotAllowedError" && v === wanted) put(photo(v.name));
+    });
+  }
+  /** Back to the beginning without a jump: a copy of the last picture fades away over the first one. */
+  async function again(v, stay = false) {
+    const mine = turn;
+    if (!stay) await nap(REST);
+    if (mine !== turn) return;
+    const c = el("canvas");
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    c.style.zIndex = ++high;
+    glass.append(c);
+    await rewind(v);
+    const gone = c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease-in-out", fill: "forwards" }).finished.then(
+      () => c.remove(),
+      () => c.remove(),
+    );
+    if (stay) return;
+    await gone;
+    await nap(260);
+    if (mine === turn && awake) start(v);
+  }
+
+  return {
+    /** Shows a film. rolls: it plays; otherwise its first picture stands there. next: the names that are needed soon. */
+    async show(name, { rolls, delay = 0, next = [] }) {
+      const mine = ++turn;
+      hush();
+      if (bar) bar.cancel();
+      bar = null;
+      $$("canvas", glass).forEach((c) => c.remove());
+      soon = next;
+      rolling = rolls;
+      if (!moving()) {
+        // standing still it shows the moment that says most
+        wanted = null;
+        if (now?.tagName !== "IMG" || now.name !== name) put(photo(name));
+        return;
+      }
+      const v = (wanted = get(name));
+      if (now === v) {
+        if (v.currentTime > 0.05) {
+          v.pause();
+          await again(v, true);
+        }
+      } else if (v.currentTime > 0.05) {
+        v.pause();
+        await rewind(v);
+      }
+      const there = await Promise.race([v.there, nap(LATE)]);
+      if (mine !== turn) return;
+      put(there ? v : photo(name));
+      // The next film is fetched once the move is over, so that nothing gets in its way.
+      v.there.then(() => setTimeout(() => mine === turn && next.forEach(get), 1300));
+      if (!rolls) return;
+      await nap(delay);
+      if (mine === turn && awake) start(v);
+    },
+    wake(on) {
+      awake = on;
+      if (!wanted) return;
+      if (!on) wanted.pause();
+      else if (rolling && !wanted.ended) start(wanted);
+    },
+    /** Nothing is shown any more: the real app is in the phone. */
+    clear() {
+      turn++;
+      hush();
+      if (bar) bar.cancel();
+      bar = null;
+      if (wanted) wanted.pause();
+    },
+  };
+}
+return { screen };
 })();
 /* ../website/js/film.js */
-const m12 = (() => {
+const m14 = (() => {
 const { FRAMES } = m10;
-const { picture } = m11;
-const { $, $$, el, onTongue, tongue } = m2;
-const { moving, whenStill, whileSeen } = m3;
+const { look, onLook } = m11;
+const { screen } = m13;
+const { still } = m12;
+const { $, $$, onTongue, tongue } = m2;
+const { moving, whenMoving, whenStill, whileSeen } = m3;
 
-const IN = { fade: 340, cut: 0, sheet: 620, next: 560, up: 560 }, // how long a picture takes to come in
-  REACH = 520, // the finger on its way
-  PRESS = 260,
-  CARRY = 1150, // a coin on its way to somebody
-  REST = 1500, // before it all begins again
-  GLIDE = "cubic-bezier(.32,.72,0,1)",
-  OUT = "cubic-bezier(.16,1,.3,1)";
-const low = matchMedia("(max-height: 560px)"),
+const PUSH = 30, // so many pixels are meant as a step
+  SWIPE = 36,
+  PAUSE = 160, // after so long without a turn of the wheel the next one is a new gesture
+  AGAIN = 950, // whoever keeps turning goes on in this rhythm
+  ARRIVE = 950, // the camera is nearly there, and the film begins
+  LEAVE = 460, // as in css/film.css
+  low = matchMedia("(max-height: 560px)"),
   narrow = matchMedia("(max-width: 940px)");
 
 function film() {
@@ -1717,237 +1982,206 @@ function film() {
     stage = $("#filmStage"),
     phone = $("#phone"),
     glass = $(".glass", phone),
-    touch = $(".touch", phone),
-    line = $("#line i"),
+    sharp = $(".sharp", glass),
     steps = $$(".step", root),
-    kept = new Map();
+    last = steps.length - 1,
+    show = () => document.body.classList.contains("show");
   let at = -1, // the step one is looking at
-    turn = 0, // which playing is the current one
-    seen = false,
-    held = false, // the real app is in the phone
-    finger = null,
-    going = null;
+    from = 0, // where the film begins on the page
+    high = 1, // how high a step is
+    held = false; // the real app is in the phone
 
-  /* Pictures */
-  function image(name) {
-    const src = picture("film/" + name);
-    if (!kept.has(src)) {
-      const i = el("img");
-      i.alt = ""; // the words beside the phone say the same
-      i.decoding = "async";
-      i.src = src;
-      kept.set(src, i);
-    }
-    return kept.get(src);
-  }
-  const frames = (i) => (steps[i] && FRAMES[steps[i].id]?.[tongue()]) || null,
-    load = (i) => Promise.all((frames(i) || []).map((f) => image(f.name).decode().catch(() => {})));
-  function put(img, how) {
-    const old = $$("img", glass).filter((x) => x !== img),
-      done = () => old.forEach((x) => x.remove());
-    img.getAnimations().forEach((a) => a.cancel());
-    glass.append(img);
-    if (!IN[how] || !moving()) return done();
-    const way = {
-      fade: [{ opacity: 0 }, { opacity: 1 }],
-      up: [
-        { opacity: 0, transform: "translateY(9%)" },
-        { opacity: 1, transform: "none" },
-      ],
-      // the strip of the page above a window stays where it is
-      sheet: [
-        { transform: "translateY(98%)", clipPath: "inset(2.1% 0 0 0 round 5% 5% 0 0)" },
-        { transform: "none", clipPath: "inset(2.1% 0 0 0 round 5% 5% 0 0)" },
-      ],
-      next: [
-        { transform: "translateX(100%)", clipPath: "inset(3.2% 0 0 0)" },
-        { transform: "none", clipPath: "inset(3.2% 0 0 0)" },
-      ],
-    }[how];
-    img.animate(way, { duration: IN[how], easing: how === "fade" ? "ease-out" : GLIDE }).finished.then(done, () => {});
+  /* The sign of each step: the coin goes a little further around the ring, and is home at the end */
+  steps.forEach((s, i) => s.style.setProperty("--part", i / last));
+
+  const says = (i) => $$(".says:not(.all) li", steps[i]),
+    view = screen(glass, $("#line i"), (n) => says(at).forEach((li, k) => li.classList.toggle("on", k === n))),
+    rolls = (i) => i > 0 && i < last,
+    name = (i) => `${rolls(i) ? steps[i].id : "board"}-${tongue()}-${look()}`;
+  function play(delay = 0) {
+    steps.forEach((s, k) => s.classList.toggle("playing", k === at && rolls(k) && moving() && !held));
+    if (held) return view.clear();
+    if (says(at).length) says(at).forEach((li, k) => li.classList.toggle("on", !k));
+    view.show(name(at), { rolls: rolls(at), delay, next: [at + 1, at || 2].filter((i) => i > at && i < last).map(name) });
   }
 
-  /* The finger. Places are in points of the app's screen. */
-  const spot = ([x, y], scale = 1) => {
-      const u = glass.clientWidth / 390;
-      return `translate(${x * u}px, ${y * u}px) translate(-50%, -50%) scale(${scale})`;
-    },
-    nap = (ms) => new Promise((r) => setTimeout(r, ms));
-  function move(to, ms, press = false, easing = GLIDE) {
-    const from = finger || [to[0] + 70, to[1] + 130];
-    const a = touch.animate(
-      [
-        { transform: spot(from, press ? 0.8 : 1), opacity: finger ? 1 : 0 },
-        { transform: spot(to, press ? 0.8 : 1), opacity: 1 },
-      ],
-      { duration: ms, easing, fill: "forwards" },
-    );
-    finger = to;
-    return a;
-  }
-  const press = () =>
-    touch.animate([{ transform: spot(finger) }, { transform: spot(finger, 0.72), offset: 0.5 }, { transform: spot(finger) }], { duration: PRESS, easing: "ease-in-out" });
-  function lift() {
-    if (finger) touch.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" });
-    finger = null;
-  }
-  function clear() {
-    touch.getAnimations().forEach((a) => a.cancel());
-    $$(".flying", phone).forEach((x) => x.remove());
-    finger = null;
-    if (going) going.cancel();
-    going = null;
-  }
-
-  /** A coin goes from one person to the other, as a finger would carry it. */
-  async function carry(d, away, over, live) {
-    move(d.from, REACH);
-    await nap(REACH);
-    if (!live()) return;
-    const coin = el("div", "flying", d.text, el("b", "", away.word || ""));
-    coin.style.setProperty("--face", d.color);
-    phone.append(coin);
-    put(image(away.name), "cut");
-    const mid = [(d.from[0] + d.to[0]) / 2 + 46, Math.min(d.from[1], d.to[1]) + Math.abs(d.to[1] - d.from[1]) * 0.42],
-      way = (s) => [{ transform: spot(d.from, s) }, { transform: spot(mid, s), offset: 0.5 }, { transform: spot(d.to, s) }],
-      o = { duration: CARRY, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" };
-    coin.animate(way(1.14), o);
-    touch.animate(way(0.8), o);
-    finger = d.to;
-    await nap(CARRY * 0.72);
-    if (!live()) return;
-    coin.classList.add("over");
-    put(image(over.name), "cut");
-    await nap(CARRY * 0.28 + over.ms + 420);
-    if (!live()) return;
-    lift();
-    coin.animate([{ transform: spot(d.to, 1.14) }, { transform: spot(d.to, 0.4), opacity: 0 }], { duration: 190, easing: "ease-in", fill: "forwards" }).finished.then(
-      () => coin.remove(),
-      () => {},
-    );
-    await nap(150);
-  }
-  const long = (f, i, list) =>
-    list[i - 1]?.drag || list[i - 2]?.drag
-      ? 0
-      : (IN[f.how] || 0) + f.ms + (f.tap ? REACH + PRESS : 0) + (f.hold && !list[i - 1]?.hold ? REACH : 0) + (f.drag ? REACH + CARRY + list[i + 2].ms + 570 : 0);
-
-  /** One step from its first picture to its last, and again, until somebody goes on. */
-  async function play() {
-    const mine = ++turn,
-      i = at,
-      step = steps[i],
-      list = frames(i),
-      says = $$(".says:not(.all) li", step),
-      live = () => mine === turn;
-    clear();
-    steps.forEach((s) => s.classList.remove("playing"));
-    if (held) return;
-    if (!list) {
-      // the first step shows the sign, the last one the app's own start
-      if (!i) $$("img", glass).forEach((x) => (moving() ? x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }).finished.then(() => live() && x.remove(), () => {}) : x.remove()));
-      else image("board-1").decode().then(() => live() && !held && put(image("board-1"), "fade"), () => {});
-      load(i + 1);
-      return;
-    }
-    const pictures = list.map((f) => image(f.name));
-    if (!moving() || !seen) {
-      // standing still it shows the moment that says most
-      const key = list.findLast((f) => f.how !== "cut" || !f.hold) || list[0];
-      image(key.name).decode().then(() => live() && put(image(key.name), "cut"), () => {});
-      return;
-    }
-    const say = (n) => says.forEach((li, k) => li.classList.toggle("on", k === n));
-    if (says.length) step.classList.add("playing");
-    say(0);
-    await load(i);
-    if (!live()) return;
-    load(i + 1);
-    const all = list.reduce((a, f, k) => a + long(f, k, list), 0);
-    for (;;) {
-      going = line.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: all, fill: "forwards" });
-      for (let k = 0; k < list.length; k++) {
-        const f = list[k];
-        put(pictures[k], f.how);
-        say(f.say);
-        if (f.hold && finger) move(f.hold, f.ms, true, "linear");
-        await nap((IN[f.how] || 0) + f.ms);
-        if (!live()) return;
-        if (f.hold && !finger) {
-          move(f.hold, REACH, true);
-          await nap(REACH);
-        } else if (f.tap) {
-          move(f.tap, REACH);
-          await nap(REACH);
-          if (!live()) return;
-          press();
-          await nap(PRESS * 0.6);
-          if (!list[k + 1]?.tap || list[k + 1].how !== "cut") setTimeout(() => live() && lift(), 120);
-          await nap(PRESS * 0.4);
-        } else if (f.drag) {
-          await carry(f.drag, list[k + 1], list[k + 2], live);
-          k += 2;
-        } else if (!f.hold && finger) lift();
-        if (!live()) return;
-      }
-      await nap(REST);
-      if (!live()) return;
-    }
-  }
-
-  /* Where the phone stands. Between two steps it follows the scrolling, like a camera that moves on. */
-  const smooth = (x) => x * x * (3 - 2 * x);
-  let first = { y: 0, s: 1 };
+  /* Where things stand */
+  const place = (i) => from + i * high,
+    end = () => place(last);
   function measure() {
-    if (low.matches) first = { y: 0, s: 1 };
+    root.classList.add("sizing"); // a change of size is no move of the camera
+    high = steps[0].offsetHeight;
+    from = root.getBoundingClientRect().top + scrollY;
+    if (low.matches) phone.style.setProperty("--y", "0px");
     else {
-      const last = $(".top .go"),
-        under = last.offsetTop + last.offsetHeight + (narrow.matches ? 34 : 46);
-      first = { y: Math.min(under, stage.clientHeight * 0.82) - phone.offsetTop, s: narrow.matches ? 1.08 : 1.34 };
+      const go = $(".top .go"),
+        under = go.offsetTop + go.offsetHeight + (narrow.matches ? 30 : 46);
+      phone.style.setProperty("--y", Math.round(Math.min(under, stage.clientHeight * 0.84) - phone.offsetTop) + "px");
     }
-    pose();
+    if (!show() && at >= 0 && scrollY < end() - 1 && Math.abs(scrollY - place(at)) > 1) jump(place(at));
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("sizing")));
   }
-  function pose() {
-    const shown = steps.findIndex((s) => s.classList.contains("on")),
-      show = document.body.classList.contains("show");
-    if (show && shown < 0) return;
-    const p = show ? shown : Math.max(0, Math.min(steps.length - 1, -root.getBoundingClientRect().top / stage.clientHeight)),
-      e = p < 1 ? 1 - smooth(moving() ? p : Math.round(p)) : 0,
-      now = Math.round(p);
-    phone.style.setProperty("--y", (e * first.y).toFixed(1) + "px");
-    phone.style.setProperty("--s", (1 + e * (first.s - 1)).toFixed(4));
-    steps.forEach((s, k) => s.style.setProperty("--near", Math.max(0, Math.min(1, 1.3 - Math.abs(p - k) * 2.6)).toFixed(3)));
-    if (now === at) return;
-    at = now;
-    root.dispatchEvent(new CustomEvent("step", { detail: steps[at].id }));
-    play();
+  const jump = (y) => scrollTo({ top: y, behavior: "instant" });
+
+  /** Another step is the one that counts. */
+  function turn(i) {
+    if (i === at) return;
+    const old = steps[at],
+      now = steps[i],
+      first = at < 0,
+      wide = !first && (at === 0 || i === 0); // the camera has a long way
+    if (!first && moving()) {
+      old.classList.add("gone");
+      setTimeout(() => old.classList.remove("gone"), LEAVE);
+    }
+    root.style.setProperty("--dir", i > at ? 1 : -1);
+    root.style.setProperty("--wait", wide ? "0.5s" : "0.14s");
+    now.classList.remove("gone");
+    void now.offsetWidth; // the words begin from the side one comes from
+    if (old) old.classList.remove("now");
+    now.classList.add("now");
+    root.classList.toggle("large", i === 0);
+    document.body.classList.toggle("begun", i > 0);
+    at = i;
+    root.dispatchEvent(new CustomEvent("step", { detail: steps[i].id }));
+    play(wide && i ? ARRIVE : 380);
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(last, i));
+    jump(place(i));
+    turn(i);
   }
 
-  addEventListener("scroll", pose, { passive: true });
-  new ResizeObserver(measure).observe(stage);
-  new ResizeObserver(measure).observe($(".top > .in"));
-  steps.forEach((s) =>
+  /* One gesture, one step */
+  let rolled = 0, // the last turn of the wheel
+    sum = 0,
+    since = 0, // the last step
+    locked = false,
+    settle = 0,
+    before = scrollY,
+    pushed = 0; // the last time somebody scrolled by wheel or finger
+  const inside = () => scrollY <= end() + 1,
+    takes = () => moving() && !show();
+  addEventListener("wheel", () => (pushed = performance.now()), { passive: true });
+  addEventListener("touchmove", () => (pushed = performance.now()), { passive: true });
+  root.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || !takes() || !inside() || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+      const by = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1),
+        now = performance.now();
+      if (now - rolled > PAUSE) {
+        sum = 0;
+        locked = false;
+      } else if (locked && now - since > AGAIN && Math.abs(by) >= 60) locked = false; // not the last breath of a trackpad
+      rolled = now;
+      if (at === last && by > 0 && !locked) return; // the film is over, the page goes on
+      e.preventDefault();
+      if (locked) return;
+      sum += by;
+      if (Math.abs(sum) < PUSH) return;
+      const to = at + Math.sign(sum);
+      sum = 0;
+      if (to < 0) return;
+      locked = true;
+      since = now;
+      go(to);
+    },
+    { passive: false },
+  );
+  let finger = null;
+  root.addEventListener(
+    "touchstart",
+    (e) => {
+      const t = e.touches[0];
+      finger = e.touches.length === 1 && takes() ? { x: t.clientX, y: t.clientY, own: null, done: false } : null;
+    },
+    { passive: true },
+  );
+  root.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!finger || e.touches.length > 1) return;
+      const t = e.touches[0],
+        up = finger.y - t.clientY;
+      if (finger.own === null) finger.own = inside() && Math.abs(up) >= Math.abs(finger.x - t.clientX) && !(at === last && up > 0) && !(at === 0 && up < 0);
+      if (!finger.own) return;
+      if (e.cancelable) e.preventDefault();
+      if (finger.done || Math.abs(up) < SWIPE) return;
+      finger.done = true;
+      go(at + Math.sign(up));
+    },
+    { passive: false },
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || !takes() || !inside()) return;
+    if (e.target.closest?.("input, textarea, [role=slider], [role=tab], .chat")) return;
+    if (e.key === " " && e.target.closest?.("button, a, summary")) return;
+    const by = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
+    if (!by || at + by > last || at + by < 0) return;
+    e.preventDefault();
+    if (!e.repeat || performance.now() - since > AGAIN) {
+      since = performance.now();
+      go(at + by);
+    }
+  });
+  /* Everything else that scrolls: the bar at the side, links, the search of the browser, coming back from below */
+  addEventListener(
+    "scroll",
+    () => {
+      if (show()) return;
+      const y = scrollY,
+        was = before;
+      before = y;
+      if (takes() && was > end() + 1 && y < end() - 1 && was - y < high && performance.now() - pushed < 500) {
+        // from below one arrives at the last step, not somewhere between two
+        locked = true;
+        rolled = since = performance.now();
+        before = end();
+        jump(end());
+        return turn(last);
+      }
+      const near = Math.max(0, Math.min(last, Math.round((y - from) / high)));
+      if (near !== at) turn(near);
+      clearTimeout(settle);
+      if (y < end() - 1 && Math.abs(y - place(near)) > 1) settle = setTimeout(() => !show() && scrollTo({ top: place(at), behavior: moving() ? "smooth" : "instant" }), 220);
+    },
+    { passive: true },
+  );
+  steps.forEach((s, i) => {
     s.addEventListener("enter", () => {
       measure();
-      if (moving()) play();
-    }),
-  );
-  whenStill(() => {
-    pose();
-    play();
+      if (i === at) play();
+      else turn(i);
+    });
+    // a link or a button leads here (js/motion.js, travel)
+    s.addEventListener("visit", (e) => {
+      e.preventDefault();
+      go(i);
+    });
+    s.addEventListener("focusin", () => !show() && i !== at && go(i));
   });
-  whileSeen(
-    stage,
-    (on) => {
-      seen = on;
-      play();
-    },
-    0.3,
-  );
-  onTongue(() => at >= 0 && play());
-  new IntersectionObserver((l) => document.body.classList.toggle("filming", l.at(-1).isIntersecting), { threshold: 0.12 }).observe(stage);
+
+  /** The large phone of the beginning gets a sharper picture. */
+  const crisp = () => {
+    const src = still(`top-${tongue()}-${look()}`);
+    if (sharp.getAttribute("src") !== src) sharp.src = src;
+  };
+  sharp.addEventListener("load", () => sharp.classList.add("there"));
+  sharp.addEventListener("error", () => sharp.classList.remove("there"));
+
   document.documentElement.classList.add("film-on");
+  onTongue(crisp);
+  onLook(crisp);
+  new ResizeObserver(measure).observe(stage);
+  new ResizeObserver(measure).observe($(".top .go"));
   measure();
+  turn(Math.max(0, Math.min(last, Math.round((scrollY - from) / high))));
+  for (const when of [whenStill, whenMoving]) when(() => at >= 0 && play());
+  whileSeen(stage, (on) => view.wake(on), 0.3);
+  onTongue(() => at >= 0 && play());
+  onLook(() => play());
+  new IntersectionObserver((l) => document.body.classList.toggle("filming", l.at(-1).isIntersecting), { threshold: 0.12 }).observe(stage);
   return {
     /** The real app takes over the phone, or gives it back. */
     hold(on) {
@@ -1960,7 +2194,7 @@ function film() {
 return { film };
 })();
 /* ../website/js/sign.js */
-const m13 = (() => {
+const m15 = (() => {
 const { $, el, eur, onTongue, t } = m2;
 
 const HOW = { name: "ECDSA", hash: "SHA-256" };
@@ -2026,7 +2260,7 @@ function sign() {
 return { sign };
 })();
 /* ../website/js/stage.js */
-const m14 = (() => {
+const m16 = (() => {
 const { $, $$, onTongue, t, tongue } = m2;
 const { moving } = m3;
 
@@ -2034,7 +2268,9 @@ function stage() {
   const scenes = $$(".scene"),
     bar = $("#stage"),
     body = document.body;
-  let at = -1;
+  let at = -1,
+    full = false, // this presentation has the whole screen
+    turning = null; // the next scene is opening
   const on = () => at >= 0;
 
   /** The largest size at which the whole scene fits. */
@@ -2071,7 +2307,7 @@ function stage() {
     };
     // The next scene opens as a circle out of the bar at the bottom.
     if (before < 0 || !moving() || !document.startViewTransition) return change();
-    const v = document.startViewTransition(change);
+    const v = (turning = document.startViewTransition(change));
     for (const k of ["ready", "finished"]) v[k].catch(() => {}); // the next key came before it was over
   }
   const say = () => {
@@ -2096,6 +2332,9 @@ function stage() {
     if (!on()) return;
     const s = scenes[at];
     at = -1;
+    full = false;
+    turning?.skipTransition(); // while it runs, the page takes no clicks
+    turning = null;
     body.classList.remove("show");
     bar.hidden = true;
     scenes.forEach((x) => {
@@ -2112,7 +2351,10 @@ function stage() {
   addEventListener("resize", fit);
   const grows = new ResizeObserver(() => on() && scenes[at].scrollHeight > scenes[at].clientHeight + 1 && fit()); // an answer or a number got longer
   scenes.forEach((s) => grows.observe($(".in", s)));
-  document.addEventListener("fullscreenchange", () => !document.fullscreenElement && end());
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement) full = on();
+    else if (full) end(); // not when the news comes late, from a presentation before this one
+  });
   document.addEventListener("keydown", (e) => {
     if (!on() || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "Escape") return end();
@@ -2134,7 +2376,7 @@ function stage() {
 return { stage };
 })();
 /* ../website/js/answers.js */
-const m15 = (() => {
+const m17 = (() => {
 const a = (id, go, words, de, en, faq = false) => ({ id, go, words, de, en, faq });
 
 const ANSWERS = [
@@ -2180,10 +2422,10 @@ const TOUR = [
 return { ANSWERS, TOUR };
 })();
 /* ../website/js/ask.js */
-const m16 = (() => {
+const m18 = (() => {
 const { $, $$, el, icon, onTongue, t, tongue } = m2;
-const { moving } = m3;
-const { ANSWERS, TOUR } = m15;
+const { moving, travel } = m3;
+const { ANSWERS, TOUR } = m17;
 
 const plain = (s) =>
   s
@@ -2260,7 +2502,7 @@ function ask() {
   function show(id) {
     if (innerWidth < 700) close();
     const s = document.getElementById(id);
-    s.scrollIntoView({ behavior: moving() ? "smooth" : "instant" });
+    travel(s);
   }
   const link = (id) => {
     const a = el("a", "", t("Auf der Seite zeigen", "Show it on the page"));
@@ -2282,7 +2524,7 @@ function ask() {
     const [id, de, en] = TOUR[i];
     say(t(de, en));
     const s = document.getElementById(id);
-    s.scrollIntoView({ behavior: moving() ? "smooth" : "instant" });
+    travel(s);
     if (i < TOUR.length - 1) offer([t("Weiter", "Next"), () => walk(i + 1)], [t("Rundgang beenden", "End the tour"), hello]);
     else offer(...suggest("different", "earn", "legal"));
   }
@@ -2347,21 +2589,21 @@ function ask() {
 return { ask };
 })();
 /* ../website/js/main.js */
-const m17 = (() => {
+const m19 = (() => {
 const { LANGUAGES } = m0;
 const { path } = m1;
 const { $, $$, el, eur, onTongue, t, tongue } = m2;
-const { moving } = m3;
+const { moving, travel } = m3;
 const { bloom, goRound } = m5;
 const { act, begin, pies, scenes: play } = m6;
 const { intro } = m7;
 const { judge } = m8;
 const { bill, earn, gap, race } = m9;
-const { film } = m12;
-const { liveApp, shelf } = m11;
-const { sign } = m13;
-const { stage } = m14;
-const { ask } = m16;
+const { film } = m14;
+const { liveApp, shelf } = m12;
+const { sign } = m15;
+const { stage } = m16;
+const { ask } = m18;
 
 pies($(".facts"));
 gap();
@@ -2396,27 +2638,6 @@ onTongue(() => {
   $("#tongues").replaceChildren(...names(), ...names());
 });
 
-/* Dark or light. js/look.js has already set what was chosen before. */
-const look = $("#look"),
-  html = document.documentElement;
-function dress() {
-  const light = html.dataset.look === "light";
-  look.setAttribute("aria-label", light ? t("Dunkle Ansicht", "Dark look") : t("Helle Ansicht", "Light look"));
-  $("use", look).setAttribute("href", `icons.svg#i-${light ? "moon" : "sun"}`);
-  $('meta[name="theme-color"]').content = light ? "#DCDDE0" : "#1A1B1E";
-}
-look.addEventListener("click", () => {
-  html.dataset.look = html.dataset.look === "light" ? "dark" : "light";
-  try {
-    localStorage.setItem("rondo.site.look", html.dataset.look);
-  } catch {
-    /* a private window */
-  }
-  dress();
-  app.again();
-});
-onTongue(dress);
-
 /* On the left one line for every scene */
 const marks = $$(".scene").map((s) => {
   const a = el("a", "", el("span"));
@@ -2426,31 +2647,23 @@ const marks = $$(".scene").map((s) => {
 $("#marks").append(...marks.map(([, a]) => a));
 onTongue(() => marks.forEach(([s, a]) => (a.firstChild.textContent = tongue() === "de" ? s.dataset.nameDe || s.dataset.name : s.dataset.name)));
 
-/* The bar: clear while the film runs, the coin goes around once from top to bottom, and the section is marked */
+/* The bar: the coin goes around once from top to bottom, and the section is marked. Where the scenes stand is measured once, not while scrolling. */
 const bar = $("#bar"),
-  first = $("#film"),
-  coin = $(".way-coin"),
-  done = $(".way-done"),
   links = $$("#nav a"),
   scenes = $$(".scene");
-let waiting = false;
+let waiting = false,
+  places = [], // where each scene begins
+  over = 0, // where the film is over
+  far = 1; // how far the page can scroll
 function follow() {
   waiting = false;
   if (document.body.classList.contains("show")) return;
-  const far = document.documentElement.scrollHeight - innerHeight,
-    part = far > 0 ? Math.min(1, Math.max(0, scrollY / far)) : 0,
-    a = part * 2 * Math.PI - Math.PI / 2;
-  coin.setAttribute("cx", (22 + Math.cos(a) * 19).toFixed(2));
-  coin.setAttribute("cy", (22 + Math.sin(a) * 19).toFixed(2));
-  done.style.strokeDasharray = `${part * 100} 100`;
-  bar.classList.toggle("off", first.getBoundingClientRect().bottom < innerHeight - 8);
-  let at = null,
-    named = null; // the last scene so far that the bar names
-  for (const s of scenes)
-    if (s.getBoundingClientRect().top < innerHeight * 0.4) {
-      at = s.id;
-      if (links.some((l) => l.hash === "#" + at)) named = at;
-    }
+  const y = scrollY;
+  bar.style.setProperty("--part", Math.min(1, Math.max(0, y / far)).toFixed(4));
+  bar.classList.toggle("off", y > over);
+  const line = y + innerHeight * 0.4,
+    at = scenes[places.findLastIndex((p) => p < line)]?.id,
+    named = scenes.findLast((s, i) => places[i] < line && links.some((l) => l.hash === "#" + s.id))?.id; // the last scene so far that the bar names
   const mark = (a, on) => (on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   links.forEach((l) => mark(l, l.hash === "#" + named));
   marks.forEach(([s, a]) => mark(a, s.id === at));
@@ -2458,9 +2671,33 @@ function follow() {
 const soon = () => {
   if (!waiting) waiting = !!requestAnimationFrame(follow);
 };
+function survey() {
+  far = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  places = scenes.map((s) => s.getBoundingClientRect().top + scrollY);
+  over = $("#film").getBoundingClientRect().bottom + scrollY - innerHeight + 8;
+  soon();
+}
 addEventListener("scroll", soon, { passive: true });
-addEventListener("resize", soon);
-follow();
+new ResizeObserver(survey).observe(document.body);
+addEventListener("resize", survey);
+survey();
+
+/* Links inside the page */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]'),
+    to = a && a.hash.length > 1 && $(a.hash);
+  if (!to || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  try {
+    history.pushState(null, "", a.hash);
+  } catch {
+    /* a page without an address of its own */
+  }
+  travel(to);
+  if (e.detail) return;
+  to.tabIndex = -1; // who came by key goes on from there by key
+  to.focus({ preventScroll: true });
+});
 
 /* The menu on small screens */
 const menu = $("#menu"),

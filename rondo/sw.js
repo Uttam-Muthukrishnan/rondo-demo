@@ -6,7 +6,7 @@
 // Its caches have their own names, so they never clear those of another app on the same address.
 const SCOPE = self.registration.scope;
 const FAMILY = "rondo-v";
-const VERSION = "e904fedfe6"; // made from the contents of the files below by scripts/release.mjs
+const VERSION = "ac0d35e68f"; // made from the contents of the files below by scripts/release.mjs
 const CACHE = FAMILY + VERSION;
 const SHELL = [
   "./",
@@ -14,11 +14,11 @@ const SHELL = [
   "api/v1/de/2027.json",
   "api/v1/index.json",
   "api/v1/rules/de.json",
-  "assets/app.ed53d00c29.css",
-  "assets/app.f0fecab002.js",
+  "assets/app.56f6161516.js",
+  "assets/app.ddcafae92a.css",
   "assets/config.da94d0d33a.js",
   "assets/supabase.8596965fe9.js",
-  "assets/theme.7a7de63b6e.js",
+  "assets/theme.e8038da6a1.js",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",

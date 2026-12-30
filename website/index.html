@@ -6,7 +6,7 @@
   <!-- Rondo website — © 2026 Uttam Muthukrishnan. All rights reserved.
        Everything comes from this site itself. No trackers, no cookies, no fonts or scripts from anywhere else.
        English stands in the page, German in data-de. The figures are worked out with the app's own formulas (rondo/src/domain/loans.js). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Rondo: lend to people you know</title>
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="The words: Lend to people you know. Your money goes out, helps and comes home with interest. Below them a phone with the Rondo logo.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Rondo is an app for private loans and shop bills. What it does, how it differs, how it stays safe and how it earns.">
-  <meta name="theme-color" content="#1A1B1E">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/svg+xml" href="../rondo/icons/icon.svg">
   <script src="js/look.js"></script>
   <link rel="stylesheet" href="css/base.css">
@@ -34,18 +34,18 @@
 <body>
 <a class="skip" href="#days" data-de="Zum Inhalt">Skip to the content</a>
 
-<!-- The opening: the coin goes around once, the sign and the name appear. Then the blue closes into the screen of the phone. -->
+<!-- The opening: the coin goes around once, the sign and the name appear. Then the blue closes into the sign at the top of the page. -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-mark">
     <svg class="intro-ring" viewBox="0 0 44 44"><circle class="in-all" cx="22" cy="22" r="19"/><circle class="in-line" cx="22" cy="22" r="19" pathLength="100"/><g class="in-turn"><circle class="in-coin" cx="22" cy="3" r="3.6"/></g></svg>
-    <svg class="intro-r" viewBox="0 0 44 44"><path class="r-a" d="M14.4 34.8V20.9a11.7 11.7 0 1 1 19.8 8.5l-5.1-3.7a5.7 5.7 0 1 0-8.6-4.8v13.9a3 3 0 0 1-6.1 0Z"/><path class="r-b" d="m28.5 27.3 7.3 5.2a3 3 0 0 1-3.5 4.9L25 32.2a3 3 0 0 1 3.5-4.9Z"/></svg>
+    <svg class="intro-r" viewBox="0 0 44 44"><path class="r-a" d="M12.24 30.77V18.82a10.06 10.06 0 1 1 17.03 7.31l-4.39 -3.18a4.9 4.9 0 1 0 -7.4 -4.13v11.95a2.58 2.58 0 0 1 -5.25 0Z"/><path class="r-b" d="M24.37 24.32l6.28 4.47a2.58 2.58 0 0 1 -3.01 4.21L21.36 28.54a2.58 2.58 0 0 1 3.01 -4.21Z"/></svg>
   </div>
   <svg class="intro-word" viewBox="0 7 258 80"><path pathLength="100" d="M7 80V40M7 60a18 19 0 0 1 17-19.5"/><path pathLength="100" d="M35 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z"/><path pathLength="100" d="M95 80V40M95 60a18 20 0 0 1 36 0V80"/><path pathLength="100" d="M151 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM191 14V80"/><path pathLength="100" class="amber" d="M211 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z"/></svg>
 </div>
 
 <header class="bar" id="bar">
   <a class="brand" href="#top" aria-label="Rondo">
-    <svg class="way" viewBox="0 0 44 44" aria-hidden="true"><circle class="way-all" cx="22" cy="22" r="19"/><circle class="way-done" cx="22" cy="22" r="19" pathLength="100"/><path class="r-a" d="M14.4 34.8V20.9a11.7 11.7 0 1 1 19.8 8.5l-5.1-3.7a5.7 5.7 0 1 0-8.6-4.8v13.9a3 3 0 0 1-6.1 0Z"/><path class="r-b" d="m28.5 27.3 7.3 5.2a3 3 0 0 1-3.5 4.9L25 32.2a3 3 0 0 1 3.5-4.9Z"/><circle class="way-coin" r="3.6"/></svg>
+    <svg class="way" viewBox="0 0 44 44" aria-hidden="true"><circle class="way-all" cx="22" cy="22" r="19"/><circle class="way-done" cx="22" cy="22" r="19" pathLength="100"/><path class="r-a" d="M12.24 30.77V18.82a10.06 10.06 0 1 1 17.03 7.31l-4.39 -3.18a4.9 4.9 0 1 0 -7.4 -4.13v11.95a2.58 2.58 0 0 1 -5.25 0Z"/><path class="r-b" d="M24.37 24.32l6.28 4.47a2.58 2.58 0 0 1 -3.01 4.21L21.36 28.54a2.58 2.58 0 0 1 3.01 -4.21Z"/><g class="way-turn"><circle class="way-coin" cx="22" cy="3" r="3.6"/></g></svg>
     <svg class="word" viewBox="0 7 258 80" aria-hidden="true"><use href="icons.svg#i-word"/></svg>
   </a>
   <nav id="nav" data-de-label="Bereiche" aria-label="Sections">
@@ -70,14 +70,14 @@
 
 <main id="main">
 
-<!-- The film: one phone stays where it is while its story goes on. Its pictures are recorded in the real app (tools/film.mjs). -->
+<!-- The film: one phone stays where it is while its story goes on. What it shows is recorded in the real app (tools/film.mjs). -->
 <div class="film" id="film">
 <div class="film-stage" id="filmStage">
   <div class="phone" id="phone">
     <div class="glass">
-      <div class="cover" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="c-all" cx="22" cy="22" r="19"/><g class="c-turn"><circle class="c-coin" cx="22" cy="3" r="2.2"/></g><path class="r-a" d="M14.4 34.8V20.9a11.7 11.7 0 1 1 19.8 8.5l-5.1-3.7a5.7 5.7 0 1 0-8.6-4.8v13.9a3 3 0 0 1-6.1 0Z"/><path class="r-b" d="m28.5 27.3 7.3 5.2a3 3 0 0 1-3.5 4.9L25 32.2a3 3 0 0 1 3.5-4.9Z"/></svg></div>
+      <div class="cover" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="c-all" cx="22" cy="22" r="19"/><circle class="c-coin" cx="22" cy="3" r="2.2"/><path class="r-a" d="M12.24 30.77V18.82a10.06 10.06 0 1 1 17.03 7.31l-4.39 -3.18a4.9 4.9 0 1 0 -7.4 -4.13v11.95a2.58 2.58 0 0 1 -5.25 0Z"/><path class="r-b" d="M24.37 24.32l6.28 4.47a2.58 2.58 0 0 1 -3.01 4.21L21.36 28.54a2.58 2.58 0 0 1 3.01 -4.21Z"/></svg></div>
+      <img class="sharp" alt="" width="390" height="260">
     </div>
-    <i class="touch" aria-hidden="true"></i>
   </div>
 </div>
 
@@ -92,6 +92,7 @@
 <section class="scene step" id="board" data-name="At a glance" data-name-de="Auf einen Blick">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-people" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Auf einen Blick: wer wem etwas schuldet.">See at a glance who owes whom.</h2>
       <p class="lead" data-de="Jede Person ist eine Münze. Der Ring darum zeigt, wie viel schon zurück ist.">Every person is a coin. The ring around it shows how much is home already.</p>
     </div>
@@ -106,6 +107,7 @@
 <section class="scene step" id="lend" data-name="Lending" data-name-de="Verleihen">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-send" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Legen Sie Ihre Münze auf eine Person.">Lay your coin on a friend.</h2>
       <p class="lead" data-de="So beginnt ein Kredit. Nur wer verbunden ist, kann leihen oder fragen. Eine Suche nach Namen gibt es nicht.">That is how a loan begins. Only people who are connected can lend to each other or ask. Nobody can be searched for by name.</p>
     </div>
@@ -121,6 +123,7 @@
 <section class="scene step" id="grow" data-name="Interest" data-name-de="Zinsen">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-chart" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Es wächst Tag für Tag.">It grows by the day.</h2>
       <p class="lead" data-de="200 Euro zu 6 % im Jahr bringen in 90 Tagen 2,96 Euro. Mit einer Kreditkarte kostet derselbe Kredit weit mehr.">200 euros at 6% a year bring 2.96 euros in 90 days. On a credit card the same loan would cost far more.</p>
     </div>
@@ -135,6 +138,7 @@
 <section class="scene step" id="back" data-name="Coming home" data-name-de="Zurück">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-home" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Und dann kommt es zurück.">And then it comes home.</h2>
       <p class="lead" data-de="Die andere Person sendet das Geld. Sie sehen nach, bestätigen, und beide sehen sofort den neuen Stand.">The other person sends the money. You look, say yes, and both see the new sum at once.</p>
     </div>
@@ -149,6 +153,7 @@
 <section class="scene step" id="shop" data-name="In a shop" data-name-de="Im Laden">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-cart" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Auch ein Laden kann warten.">A shop can wait as well.</h2>
       <p class="lead" data-de="Das Geschäft braucht kein Kartengerät und die Kundin keine Kreditkarte.">The shop needs no card reader, and the customer needs no credit card.</p>
     </div>
@@ -163,6 +168,7 @@
 <section class="scene step" id="work" data-name="Work and pay" data-name-de="Arbeit und Lohn">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-work" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Wissen, was übrig ist.">Know what you can spare.</h2>
       <p class="lead" data-de="Teilzeit, Zweitjob oder Minijob: Rondo zählt die Stunden und zeigt, was auf dem Konto ankommt.">Part-time, second job or minijob: Rondo counts the hours and shows what reaches your account.</p>
     </div>
@@ -178,6 +184,7 @@
 <section class="scene step" id="lock" data-name="The lock" data-name-de="Die Sperre">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-lock" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Ein Tipp sperrt alles.">One tap locks everything.</h2>
       <p class="lead" data-de="Das Handy ist weg, oder etwas kommt Ihnen komisch vor. Danach geht nichts mehr hinaus, auf keinem Gerät.">The phone is gone, or something feels wrong. After that nothing goes out, on any device.</p>
     </div>
@@ -192,6 +199,7 @@
 <section class="scene step" id="try" data-name="Your turn" data-name-de="Jetzt Sie">
   <div class="in">
     <div class="say">
+      <svg class="badge" viewBox="0 0 44 44" aria-hidden="true"><circle class="b-all" cx="22" cy="22" r="19.5"/><circle class="b-way" cx="22" cy="22" r="19.5" pathLength="100"/><g class="b-turn"><circle class="b-coin" cx="22" cy="2.5" r="3"/></g><use href="icons.svg#i-hand" x="11" y="11" width="22" height="22"/></svg>
       <h2 data-de="Jetzt sind Sie dran.">Your turn.</h2>
       <p class="lead" data-de="Das ist die echte App, mit erfundenen Personen. Es fließt kein Geld, und nichts davon verlässt diese Seite.">This is the real app, with made-up people. No money moves, and nothing you do leaves this page.</p>
       <p class="go"><button type="button" class="btn" id="live"><span data-de="Die echte App hier bedienen">Use the real app right here</span></button></p>
@@ -492,7 +500,7 @@
       <p class="maker"><b>Uttam Muthukrishnan</b><span data-de="Idee und Entwicklung">Idea and development</span></p>
     </div>
     <div class="home" id="home">
-    <svg class="closed" id="closed" viewBox="-3 -3 50 50" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="100"/><path d="M14.4 34.8V20.9a11.7 11.7 0 1 1 19.8 8.5l-5.1-3.7a5.7 5.7 0 1 0-8.6-4.8v13.9a3 3 0 0 1-6.1 0Z"/><path class="r-b" d="m28.5 27.3 7.3 5.2a3 3 0 0 1-3.5 4.9L25 32.2a3 3 0 0 1 3.5-4.9Z"/><g><circle class="back" cx="22" cy="2" r="2.6"/></g></svg>
+    <svg class="closed" id="closed" viewBox="-3 -3 50 50" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="100"/><path d="M12.24 30.77V18.82a10.06 10.06 0 1 1 17.03 7.31l-4.39 -3.18a4.9 4.9 0 1 0 -7.4 -4.13v11.95a2.58 2.58 0 0 1 -5.25 0Z"/><path class="r-b" d="M24.37 24.32l6.28 4.47a2.58 2.58 0 0 1 -3.01 4.21L21.36 28.54a2.58 2.58 0 0 1 3.01 -4.21Z"/><g><circle class="back" cx="22" cy="2" r="2.6"/></g></svg>
     <figure class="qr" id="qr" hidden><svg aria-hidden="true"><path/></svg><figcaption data-de="Diese Seite auf dem Handy öffnen">Open this page on your phone</figcaption></figure>
     </div>
   </div>

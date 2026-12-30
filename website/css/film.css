@@ -1,11 +1,15 @@
 /* Rondo website — © 2026 Uttam Muthukrishnan. All rights reserved.
-   The film at the beginning: one phone stands still in the middle, the steps pass by on both sides of it. js/film.js moves it. */
+   The film at the beginning: a phone in the exact middle, words in two equal columns beside it. js/film.js turns the steps.
+   Everything that moves here moves by itself, for a set time, and only by transform and opacity. */
 
 .film {
   --bar: 64px;
-  --h: min(calc(100svh - var(--bar) - 72px), 860px, calc(30vw / 0.4621)); /* the height of the phone; the words need their room beside it */
+  --h: min(calc(100svh - 142px), 880px, calc(27vw / 0.4621)); /* the height of the phone; the words need their room beside it */
   --w: calc(var(--h) * 0.4621);
-  --gap: clamp(28px, 5vw, 96px);
+  --gap: clamp(26px, 2.4vw, 52px);
+  --big: 2.2; /* the phone at the beginning */
+  --dir: 1;
+  --wait: 0.14s;
   position: relative;
   margin-top: calc(var(--bar) * -1); /* it begins behind the bar */
 }
@@ -16,16 +20,24 @@
   display: grid;
   align-items: center;
   height: 100svh;
-  padding: var(--bar) 0 12px;
   overflow: clip;
   pointer-events: none;
 }
 .film .phone {
   --w: inherit;
-  transform: translate3d(0, var(--y, 0px), 0) scale(var(--s, 1));
   transform-origin: 50% 0;
-  transition: none;
   pointer-events: auto;
+}
+.film-on .phone {
+  transition: transform 1.4s cubic-bezier(0.3, 0, 0.1, 1);
+}
+.film-on .film.large .phone {
+  transform: translate3d(0, var(--y, 60svh), 0) scale(var(--big));
+}
+.film-on .film.sizing .phone,
+.film-on .still .film .phone,
+.show .film .phone {
+  transition: none;
 }
 .film-stage + .step {
   margin-top: -100svh; /* the first step lies under the phone, and the phone leaves together with the last one */
@@ -34,68 +46,154 @@
   position: relative;
   height: 100svh;
   min-height: 0;
-  padding: var(--bar) var(--side) 0;
-  scroll-snap-align: start;
   scroll-margin-top: -72px; /* it begins at the very top, behind the bar */
 }
-.film-on {
-  scroll-snap-type: y proximity;
-}
 .step > .in {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--w) minmax(0, 1fr);
-  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) calc(var(--w) * 1.052) minmax(0, 1fr);
+  column-gap: var(--gap);
   align-items: center;
-  max-width: 1560px;
-  height: calc(100% - 12px);
-  opacity: var(--near, 1);
+  max-width: none;
+  padding-inline: var(--edge);
 }
 .step .say {
   text-align: center;
 }
 .step h2 {
   max-width: none;
-  font-size: clamp(34px, 4.3vw, 78px);
-  line-height: 1.04;
+  font-size: clamp(33px, 4.1vw, 66px);
+  line-height: 1.05;
 }
 .step .lead {
-  margin: 22px auto 0;
+  margin: 20px auto 0;
   max-width: 32ch;
-  font-size: clamp(17px, 1.42vw, 24px);
+  font-size: clamp(17px, 1.3vw, 21px);
 }
 .step .go {
   justify-content: center;
+}
+
+/* The words of one step leave before those of the next one arrive */
+.film-on .step > .in :is(h1, h2, .lead, .sub, .go, .badge, .says li, .tags) {
+  opacity: 0;
+  transform: translate3d(0, calc(var(--dir) * 34px), 0);
+}
+.film-on .step.now > .in :is(h1, h2, .lead, .sub, .go, .badge, .says li, .tags) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s calc(var(--wait) + var(--i, 0) * 0.07s) ease-out,
+    transform 0.95s calc(var(--wait) + var(--i, 0) * 0.07s) var(--ease);
+}
+.film-on .step.gone > .in {
+  position: fixed;
+  height: 100svh;
+  pointer-events: none;
+}
+.film-on .step.gone > .in :is(h1, h2, .lead, .sub, .go, .badge, .says li, .tags) {
+  transform: none;
+  transition: opacity 0.4s ease-out;
+}
+.film-on .step:not(.now) > .in {
+  pointer-events: none;
+}
+.film-on .still .step > .in :is(h1, h2, .lead, .sub, .go, .badge, .says li, .tags) {
+  transform: none;
+  transition: none;
+}
+.badge {
+  --i: 0;
+}
+.step h2 {
+  --i: 1;
+}
+.step .lead,
+.step .sub {
+  --i: 2;
+}
+.step .go,
+.says li:nth-child(1) {
+  --i: 3;
+}
+.says li:nth-child(2) {
+  --i: 4;
+}
+.says li:nth-child(3) {
+  --i: 5;
+}
+.says li:nth-child(4) {
+  --i: 6;
+}
+.tags {
+  --i: 7;
+}
+
+/* The sign of a step: from step to step the coin goes a little further around, and at the last one it is home */
+.badge {
+  display: block;
+  width: clamp(54px, 4.6vw, 72px);
+  margin: 0 auto clamp(14px, 2.6svh, 26px);
+  overflow: visible;
+}
+.badge circle {
+  fill: none;
+  stroke-width: 2.2;
+}
+.badge .b-all {
+  stroke: var(--line);
+}
+.badge .b-way {
+  stroke: var(--coin);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--part, 1) * 100);
+  transform: rotate(-90deg);
+  transform-origin: 22px 22px;
+}
+.badge .b-turn {
+  transform: rotate(calc(var(--part, 1) * 360deg));
+  transform-origin: 22px 22px;
+}
+.badge .b-coin {
+  fill: var(--coin);
+  stroke: none;
+}
+.badge use {
+  fill: none;
+  stroke: var(--blue-word);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* What the phone is doing right now */
 .says {
   grid-column: 3;
   display: grid;
-  gap: clamp(18px, 3.2vh, 36px);
-  max-width: 420px;
-}
-.says li {
-  transition: opacity 0.5s;
+  gap: clamp(16px, 3vh, 34px);
 }
 .says h3 {
-  font-size: clamp(21px, 1.9vw, 32px);
+  font-size: clamp(20px, 1.7vw, 27px);
 }
 .says p {
   margin-top: 4px;
-  font-size: clamp(16px, 1.2vw, 20px);
+  font-size: clamp(16px, 1.15vw, 18.5px);
   line-height: 1.45;
   color: var(--muted);
 }
-.playing .says:not(.all) li:not(.on) {
+.says :is(h3, p) {
+  transition: opacity 0.45s;
+}
+.playing .says:not(.all) li:not(.on) :is(h3, p) {
   opacity: 0.6;
 }
 .tags {
   grid-column: 3;
-  align-self: end;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: 420px;
 }
 .tags li {
   padding: 6px 14px;
@@ -107,7 +205,7 @@
 }
 #work > .in {
   grid-template-rows: 1fr auto auto 1fr;
-  row-gap: 30px;
+  row-gap: 26px;
 }
 #work .say {
   grid-row: 1 / -1;
@@ -119,22 +217,22 @@
   grid-row: 3;
 }
 
-/* The first step: a promise as large as the page, and the phone rising from below */
+/* The first step: a promise as large as the page, and the app rising from below */
 .top > .in {
   display: block;
-  padding-top: clamp(16px, 5svh, 64px);
+  padding-top: calc(var(--bar) + clamp(12px, 5svh, 56px));
   text-align: center;
 }
 h1 {
-  font-size: clamp(46px, min(9.4vw, 17svh), 150px);
+  font-size: clamp(46px, min(8.4vw, 15.4svh), 140px);
   line-height: 0.99;
   letter-spacing: -0.035em;
   max-width: 13ch;
   margin-inline: auto;
 }
 .sub {
-  margin-top: clamp(14px, 3svh, 30px);
-  font: 400 clamp(19px, 1.9vw, 30px) / 1.4 var(--serif);
+  margin-top: clamp(14px, 3svh, 28px);
+  font: 400 clamp(19px, 1.8vw, 28px) / 1.4 var(--serif);
 }
 .drawn {
   position: relative;
@@ -151,7 +249,7 @@ h1 {
 }
 .drawn path {
   fill: none;
-  stroke: var(--own);
+  stroke: var(--coin);
   stroke-width: 3.4;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -159,10 +257,10 @@ h1 {
 }
 .top .go {
   justify-content: center;
-  margin-top: clamp(20px, 4.4svh, 38px);
+  margin-top: clamp(18px, 4svh, 36px);
 }
 
-/* The screen of the phone */
+/* The screen of the phone. The sign on blue lies at the very back, until the first film has arrived. */
 .cover {
   position: absolute;
   inset: 0;
@@ -183,67 +281,31 @@ h1 {
   stroke: rgb(255 255 255 / 0.26);
   stroke-width: 1.4;
 }
-.cover .c-coin {
+.cover .c-coin,
+.cover .r-b {
   fill: var(--coin);
-}
-.cover .c-turn {
-  transform-origin: 22px 22px;
-  animation: c-turn 7s linear infinite;
 }
 .cover .r-a {
   fill: #fff;
 }
-.cover .r-b {
-  fill: var(--coin);
+.glass:has(.on) .cover {
+  visibility: hidden; /* not even its edge */
 }
-@keyframes c-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.touch,
-.flying {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  left: 0;
-  width: calc(var(--w) * 0.115);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.touch {
-  background: rgb(214 216 224 / 0.62);
-  box-shadow: 0 0 0 1.5px rgb(20 21 24 / 0.35);
+.film .glass :is(img, video) {
   opacity: 0;
 }
-.flying {
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: calc(var(--w) * 0.17);
-  background: var(--face);
-  color: #fff;
-  font: 700 calc(var(--w) * 0.046) / 1 var(--sans);
-  box-shadow: 0 calc(var(--w) * 0.03) calc(var(--w) * 0.07) rgb(0 0 0 / 0.55);
-}
-.flying b {
-  position: absolute;
-  bottom: 128%;
-  padding: 0.5em 0.9em;
-  border-radius: 99px;
-  background: #e9e9ed;
-  color: #141518;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(40%) scale(0.7);
-  transition:
-    opacity 0.2s,
-    transform 0.4s var(--ease);
-}
-.flying.over b {
+.film .glass :is(img, video).on {
   opacity: 1;
-  transform: none;
+}
+/* The upper part of the first picture, four times as sharp, as long as the phone is so large */
+.film .glass .sharp {
+  z-index: 9998;
+  height: auto;
+  transition: opacity 0.4s 0.7s;
+}
+.film.large .glass .sharp.there {
+  opacity: 1;
+  transition-delay: 0s;
 }
 
 /* How far the step has played, and where on the page one is */
@@ -258,7 +320,7 @@ h1 {
 .film-line i {
   display: block;
   height: 100%;
-  background: var(--own);
+  background: var(--coin);
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
@@ -286,21 +348,23 @@ h1 {
   position: absolute;
   top: 8px;
   left: 0;
-  width: 14px;
+  width: 32px;
   height: 2px;
   background: var(--else);
+  transform: scaleX(0.44);
+  transform-origin: 0 50%;
   transition:
-    width 0.4s var(--ease),
+    transform 0.4s var(--ease),
     background-color 0.2s;
 }
 .marks a:hover::before,
 .marks a:focus-visible::before {
-  width: 22px;
   background: var(--ink);
+  transform: scaleX(0.7);
 }
 .marks [aria-current]::before {
-  width: 32px;
   background: var(--own);
+  transform: none;
 }
 .marks span {
   position: absolute;
@@ -308,8 +372,8 @@ h1 {
   left: 40px;
   padding: 4px 12px;
   border-radius: 99px;
-  background: var(--pill);
-  color: var(--on-pill);
+  background: var(--ink);
+  color: var(--page);
   font-size: 14px;
   line-height: 1.4;
   white-space: nowrap;
@@ -326,6 +390,12 @@ h1 {
   transform: translate(0, -50%);
 }
 
+@media (max-height: 760px) {
+  .badge {
+    width: 48px;
+    margin-bottom: 12px;
+  }
+}
 @media (max-width: 1200px) {
   .step h2 {
     font-size: 3.6vw;
@@ -334,18 +404,18 @@ h1 {
 /* A narrow screen: the words above, the phone below them */
 @media (max-width: 940px) {
   .film {
-    --words: 214px;
+    --words: 230px; /* two lines of heading and five of text, also in the wider letters of an Android phone */
     --h: min(calc(100svh - var(--bar) - var(--words) - 26px), calc(82vw / 0.4621));
+    --big: 1.08;
   }
   .film-stage {
     align-items: start;
-    padding: calc(var(--bar) + var(--words)) 0 0;
+    padding-top: calc(var(--bar) + var(--words));
   }
   .step > .in,
   #work > .in {
     display: block;
-    height: auto;
-    padding-top: 6px;
+    padding-top: calc(var(--bar) + 6px);
   }
   .step h2 {
     font-size: clamp(29px, 8.4vw, 52px);
@@ -356,10 +426,9 @@ h1 {
     font-size: 16.5px;
     line-height: 1.42;
   }
-  .says {
-    display: none;
-  }
-  .tags {
+  .says,
+  .tags,
+  .badge {
     display: none;
   }
   /* While the film plays, the line that belongs to the moment stands where the text was */
@@ -370,21 +439,25 @@ h1 {
     text-align: center;
   }
   .playing .says:not(.all) li {
+    --i: 2;
     grid-area: 1 / 1;
   }
-  .playing .says:not(.all) li:not(.on) {
+  .playing .says:not(.all) li:not(.on) :is(h3, p) {
     opacity: 0;
   }
   .playing:has(.says:not(.all)) .lead {
     display: none;
+  }
+  .sub {
+    font-size: clamp(16px, 5vw, 19px);
   }
   .says h3 {
     font-size: 19px;
   }
   .says p {
     margin-top: 2px;
-    font-size: 16px;
-    line-height: 1.38;
+    font-size: 15.5px;
+    line-height: 1.36;
   }
   .step .go {
     margin-top: 14px;
@@ -393,7 +466,7 @@ h1 {
     min-height: 46px;
   }
   .top > .in {
-    padding-top: clamp(10px, 4svh, 40px);
+    padding-top: calc(var(--bar) + clamp(10px, 4svh, 40px));
   }
   h1 {
     font-size: clamp(44px, min(14.4vw, 13svh), 104px);
@@ -439,6 +512,7 @@ h1 {
 @media (max-height: 560px) {
   .film {
     --h: calc(100svh - var(--bar) - 28px);
+    --big: 1;
   }
   .film-stage {
     align-items: start;
@@ -450,8 +524,7 @@ h1 {
   .step > .in,
   #work > .in {
     display: block;
-    height: auto;
-    padding: 8px calc(var(--w) + 72px) 0 0;
+    padding: calc(var(--bar) + 8px) calc(var(--w) + 72px + var(--side)) 0 var(--side);
   }
   .step .say,
   .top > .in {
@@ -468,7 +541,8 @@ h1 {
     justify-content: flex-start;
   }
   .says,
-  .tags {
+  .tags,
+  .badge {
     display: none;
   }
   .playing .says:not(.all) {
@@ -478,9 +552,10 @@ h1 {
     text-align: start;
   }
   .playing .says:not(.all) li {
+    --i: 2;
     grid-area: 1 / 1;
   }
-  .playing .says:not(.all) li:not(.on) {
+  .playing .says:not(.all) li:not(.on) :is(h3, p) {
     opacity: 0;
   }
   .playing:has(.says:not(.all)) .lead {
@@ -489,5 +564,11 @@ h1 {
   h1 {
     margin-inline: 0;
     font-size: clamp(36px, 14svh, 72px);
+  }
+}
+@media print {
+  .film-on .step > .in :is(h1, h2, .lead, .sub, .go, .badge, .says li, .tags) {
+    opacity: 1;
+    transform: none;
   }
 }

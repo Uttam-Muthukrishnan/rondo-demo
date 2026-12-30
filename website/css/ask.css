@@ -137,18 +137,26 @@
     height: min(560px, calc(100dvh - 160px));
   }
 }
+/* It names itself at the beginning. Afterwards it is a round button in the margin, so that it covers nothing. */
+.chat-fab span {
+  max-width: 8em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.begun .chat-fab:not(:hover, :focus-visible) {
+  gap: 0;
+  padding-inline: 16px;
+}
+.begun .chat-fab:not(:hover, :focus-visible) span {
+  max-width: 0;
+}
 @media (max-width: 640px) {
   .chat-fab {
-    justify-content: center;
-    width: 56px;
-    padding: 0;
+    gap: 0;
+    padding-inline: 16px;
   }
   .chat-fab span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    max-width: 0;
   }
 }
 /* On a small screen the phone of the film stands where the button would be */

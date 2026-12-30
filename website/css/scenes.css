@@ -5,11 +5,11 @@
   position: relative;
 }
 .scene:not(.step) {
-  padding: clamp(80px, 10vw, 150px) var(--side);
+  padding: clamp(80px, 10vw, 150px) var(--edge);
 }
 .in {
   width: 100%;
-  max-width: 1160px;
+  max-width: var(--wide);
   margin-inline: auto;
 }
 .two {
@@ -116,6 +116,8 @@
 }
 .coin {
   position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 54px;
@@ -1206,10 +1208,15 @@
 .show .scene.step.on {
   display: block;
   margin: 0;
+  padding: 0;
   height: auto;
+  overflow: clip;
 }
 .show .step.on > .in {
-  height: 100%;
+  bottom: 88px; /* the middle of the phone */
+}
+.show .step.gone {
+  display: none;
 }
 /* Some scenes hold a lot: heading and text side by side, tighter rows, larger letters */
 @media (min-width: 1000px) {

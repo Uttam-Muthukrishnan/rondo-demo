@@ -293,6 +293,7 @@ h2.wait {
 
 /* Shares as a ring with a coin at the end */
 .facts li {
+  display: grid;
   grid-template-columns: 76px 1fr;
   align-items: center;
   gap: 18px;
@@ -632,7 +633,7 @@ h2.wait {
 }
 
 /* The button that stops all movement */
-.still :is(.scan i, .scan-sum, .sign-hex i, .cover g),
+.still :is(.scan i, .scan-sum, .sign-hex i),
 .still #tongues,
 .still .road .next::after {
   animation: none !important;
@@ -648,6 +649,23 @@ h2.wait {
 ::view-transition-new(root) {
   animation: open 0.7s cubic-bezier(0.6, 0, 0.2, 1);
   mix-blend-mode: normal;
+}
+/* A link that leads far away: the new place comes in softly */
+.fading::view-transition-old(root) {
+  animation: out 0.2s ease-out both;
+}
+.fading::view-transition-new(root) {
+  animation: in 0.45s 0.08s ease-out both;
+}
+@keyframes out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes in {
+  from {
+    opacity: 0;
+  }
 }
 @keyframes open {
   from {
