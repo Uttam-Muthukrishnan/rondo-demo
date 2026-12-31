@@ -1214,11 +1214,1228 @@ function scenes() {
 }
 return { act, begin, rise, roll, drive, pies, scenes };
 })();
-/* ../website/js/intro.js */
+/* ../website/js/letters.js */
 const m7 = (() => {
+const { $, $$, el, onTongue, t } = m2;
+const { moving, whenStill, whileSeen } = m3;
+
+/** Every letter of a heading becomes a part of its own. For everybody who listens instead of looking it stays one sentence. */
+function alive(h) {
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  let list = [],
+    spots = null, // where the letters are, measured once
+    asked = 0;
+  onTongue(() => {
+    const full = h.textContent;
+    h.setAttribute("aria-label", full);
+    h.replaceChildren(
+      ...full.split(" ").flatMap((w, i) => {
+        const word = el("span", "wd", ...[...w].map((c) => el("span", "lt", c)));
+        return i ? [" ", word] : [word];
+      }),
+    );
+    list = $$(".lt", h);
+    spots = null;
+  });
+  const calm = () => list.forEach((l) => l.style.removeProperty("--up"));
+  addEventListener("resize", () => (spots = null));
+  h.parentElement.addEventListener(
+    "pointermove",
+    (e) => {
+      if (asked || !moving() || !mouse.matches) return;
+      asked = requestAnimationFrame(() => {
+        asked = 0;
+        const box = h.getBoundingClientRect();
+        spots ||= list.map((l) => {
+          const r = l.getBoundingClientRect();
+          return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
+        });
+        const far = box.height / 1.5;
+        list.forEach((l, i) => {
+          const near = Math.max(0, 1 - Math.hypot(e.clientX - box.left - spots[i][0], (e.clientY - box.top - spots[i][1]) * 1.3) / far);
+          l.style.setProperty("--up", (near * near).toFixed(3));
+        });
+      });
+    },
+    { passive: true },
+  );
+  h.parentElement.addEventListener("pointerleave", calm);
+  whenStill(calm);
+}
+
+/** The letters come up one after another. */
+function wave(h, delay = 0) {
+  $$(".lt", h).forEach((l, i) =>
+    l.animate(
+      [
+        { opacity: 0, transform: "translateY(.7em) rotateX(-90deg)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 820, delay: delay + i * 26, easing: "cubic-bezier(.2,1.3,.4,1)", fill: "backwards" },
+    ),
+  );
+}
+
+/** Two lines as large as the page, one to the left and one to the right. */
+function band() {
+  const box = $("#band"),
+    lines = [
+      () => [t("Es geht hinaus", "It goes out"), t("Es hilft", "It helps"), t("Es kommt zurück", "It comes home")],
+      () => [
+        t("Keine Werbung", "No ads"),
+        t("Kein Verkauf von Daten", "No selling of data"),
+        t("Keine Zinsen auf Zinsen", "No interest on interest"),
+        t("Keine Mahngebühren", "No reminder fees"),
+        t("Keine Suche nach Fremden", "No search for strangers"),
+      ],
+    ],
+    rows = lines.map(() => el("p", "band-row", el("span", "band-run")));
+  box.append(...rows);
+  onTongue(() =>
+    rows.forEach((r, i) => {
+      const once = () => el("span", "", ...lines[i]().flatMap((w) => [el("b", "", w), el("i")]));
+      r.firstChild.replaceChildren(once(), once());
+    }),
+  );
+  let on = false,
+    before = 0,
+    then = 0,
+    speed = 0,
+    frame = 0;
+  const step = (now) => {
+    const s = Math.max(1, now - then),
+      y = scrollY,
+      fast = Math.max(-3, Math.min(3, (y - before) / s)); // pixels in a thousandth of a second
+    then = now;
+    before = y;
+    speed += (fast - speed) * 0.12;
+    const still = Math.abs(speed) < 0.01 && !fast;
+    if (still) speed = 0;
+    for (const r of rows) for (const a of r.firstChild.getAnimations()) a.playbackRate = 1 + Math.abs(speed) * 3.2;
+    box.style.setProperty("--slant", (speed * -5).toFixed(2) + "deg");
+    frame = on && !still ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      if (!on || frame) return;
+      before = scrollY;
+      then = performance.now();
+      frame = requestAnimationFrame(step);
+    },
+    { passive: true },
+  );
+  whileSeen(
+    box,
+    (now) => {
+      on = now;
+      box.classList.toggle("runs", on);
+    },
+    0,
+  );
+}
+return { alive, wave, band };
+})();
+/* ../rondo/src/core/coin.js */
+const m8 = (() => {
+const SIGN = [
+  "M12.24 30.77V18.82a10.06 10.06 0 1 1 17.03 7.31l-4.39 -3.18a4.9 4.9 0 1 0 -7.4 -4.13v11.95a2.58 2.58 0 0 1 -5.25 0Z",
+  "M24.37 24.32l6.28 4.47a2.58 2.58 0 0 1 -3.01 4.21L21.36 28.54a2.58 2.58 0 0 1 3.01 -4.21Z",
+];
+const FAR = 1400; // how far away the eye is, in pixels
+const THICK = 0.13; // half of it, for a coin with radius 1
+
+/* From the middle to the edge: how far out, how high, and which way the surface looks there */
+const SHAPE = [
+  [0, THICK - 0.035, 0, 1],
+  [0.8, THICK - 0.035, 0, 1],
+  [0.8, THICK - 0.035, -0.8, 0.6],
+  [0.845, THICK, -0.5, 0.86],
+  [0.845, THICK, 0, 1],
+  [0.94, THICK, 0, 1],
+  [0.94, THICK, 0.3, 0.95],
+  [0.985, THICK - 0.02, 0.8, 0.6],
+  [1, THICK - 0.055, 1, 0],
+  [1, 0, 1, 0],
+];
+const ROUND = 96;
+
+const VERTEX = `
+attribute vec3 p; attribute vec3 n;
+uniform mat3 turn; uniform vec4 at; uniform vec3 view;
+varying vec3 P; varying vec3 N; varying vec3 W;
+void main() {
+  P = p; N = n;
+  W = turn * p * at.w + at.xyz;
+  float w = 1.0 - W.z / view.z;
+  gl_Position = vec4(W.x / view.x, W.y / view.y, -W.z / 4000.0 * w, w);
+}`;
+const PIXEL = `
+precision highp float;
+varying vec3 P; varying vec3 N; varying vec3 W;
+uniform mat3 turn; uniform vec3 view; uniform sampler2D face; uniform vec3 deep; uniform vec3 mid; uniform vec3 high; uniform vec4 ink; uniform float alpha;
+float relief(vec2 u) { return texture2D(face, u).g; }
+float room(vec3 r) {
+  float l = mix(0.24, 0.92, smoothstep(-0.8, 0.8, r.y));
+  float key = max(dot(r, normalize(vec3(-0.55, 0.62, 0.72))), 0.0);
+  l += 0.55 * pow(key, 7.0) + 1.1 * pow(key, 60.0);
+  l += 0.5 * smoothstep(0.16, 0.0, abs(r.x - 0.62)) * smoothstep(-0.5, 0.4, r.y);
+  l -= 0.34 * smoothstep(0.24, 0.0, abs(r.y + 0.12)) * smoothstep(0.9, 0.3, r.z);
+  return l;
+}
+void main() {
+  vec3 n = normalize(N);
+  float drawn = 0.0;
+  if (abs(N.z) > 0.99 && dot(P.xy, P.xy) < 0.66) {
+    vec2 u = vec2(P.x * sign(N.z), -P.y) / 1.64 + 0.5;
+    float e = 1.0 / 200.0;
+    float dx = relief(u + vec2(e, 0.0)) - relief(u - vec2(e, 0.0)), dy = relief(u + vec2(0.0, e)) - relief(u - vec2(0.0, e));
+    n = normalize(vec3(-dx * 5.5 * sign(N.z), dy * 5.5, N.z));
+    drawn = texture2D(face, u).r;
+  } else if (abs(N.z) < 0.02) {
+    float a = atan(P.y, P.x);
+    n = normalize(n + vec3(-sin(a), cos(a), 0.0) * sin(a * 84.0) * 0.55);
+  }
+  vec3 w = normalize(turn * n), eye = normalize(vec3(0.0, 0.0, view.z) - W);
+  float l = room(reflect(-eye, w)) * 0.74 + max(dot(w, normalize(vec3(-0.35, 0.5, 0.8))), 0.0) * 0.34;
+  l += 0.3 * pow(1.0 - max(dot(w, eye), 0.0), 4.0);
+  vec3 c = l < 0.55 ? mix(deep, mid, l / 0.55) : mix(mid, high, min((l - 0.55) / 0.75, 1.0));
+  c = mix(c, ink.rgb * (0.78 + 0.22 * min(l, 1.0)), drawn * ink.a);
+  gl_FragColor = vec4(c * alpha, alpha);
+}`;
+/* Shadows, and the line a coin leaves behind */
+const VERTEX_FLAT = `
+attribute vec4 q; uniform vec3 view; varying float A;
+void main() { float w = 1.0 - q.z / view.z; A = q.w; gl_Position = vec4(q.x / view.x, q.y / view.y, -q.z / 4000.0 * w, w); }`;
+const PIXEL_FLAT = `
+precision mediump float; varying float A; uniform vec4 tone;
+void main() { float a = A * tone.a; gl_FragColor = vec4(tone.rgb * a, a); }`;
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const mix = (a, b, part) => a.map((x, i) => x + (b[i] - x) * part);
+const GOLD = { deep: rgb("#a35a00"), mid: rgb("#ffae22"), high: rgb("#fff0c2"), ink: [0, 0, 0, 0] };
+/** The colours of a person's coin: enamel with white letters. */
+const enamel = (hex) => {
+  const c = rgb(hex);
+  return { deep: mix(c, [0, 0, 0.05], 0.55), mid: c, high: mix(c, [1, 1, 1], 0.72), ink: [1, 1, 1, 1] };
+};
+
+/** Which way it looks: turned about its upright line, then leaned towards you or away, then to the side. */
+function turned(yaw, pitch, roll) {
+  const [a, b, c, d, e, f] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch), Math.cos(roll), Math.sin(roll)];
+  return new Float32Array([
+    a * e + b * d * f,
+    c * f,
+    -b * e + a * d * f,
+    -a * f + b * d * e,
+    c * e,
+    b * f + a * d * e,
+    b * c,
+    -d,
+    a * c,
+  ]);
+}
+
+function shape() {
+  const points = [],
+    corners = [],
+    rows = [...SHAPE, ...SHAPE.toReversed().map(([r, z, out, up]) => [r, -z, out, -up])];
+  rows.forEach(([r, z, out, up]) => {
+    for (let i = 0; i <= ROUND; i++) {
+      const a = (i / ROUND) * Math.PI * 2,
+        [x, y] = [Math.cos(a), Math.sin(a)];
+      points.push(x * r, y * r, z, x * out, y * out, up);
+    }
+  });
+  for (let k = 0; k < rows.length - 1; k++)
+    for (let i = 0; i < ROUND; i++) {
+      const a = k * (ROUND + 1) + i,
+        b = a + ROUND + 1;
+      corners.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  return [new Float32Array(points), new Uint16Array(corners)];
+}
+
+/** What is drawn in white gets a second, soft copy in the green part of the picture: that one is the height of the relief. */
+function soften(g, size) {
+  const picture = g.getImageData(0, 0, size, size),
+    wide = 7;
+  let from = new Float32Array(size * size),
+    to = new Float32Array(size * size);
+  for (let i = 0; i < from.length; i++) from[i] = picture.data[i * 4];
+  for (let round = 0; round < 6; round++) {
+    // once along and once down, three times over, is as good as a real lens; every pass also swaps along and down
+    for (let y = 0; y < size; y++) {
+      let sum = 0;
+      for (let x = -wide; x < size; x++) {
+        if (x + wide < size) sum += from[y * size + x + wide];
+        if (x - wide > 0) sum -= from[y * size + x - wide - 1];
+        if (x >= 0) to[x * size + y] = sum / (2 * wide + 1);
+      }
+    }
+    [from, to] = [to, from];
+  }
+  for (let i = 0; i < from.length; i++) picture.data[i * 4 + 1] = from[i];
+  g.putImageData(picture, 0, 0);
+}
+
+/** Draws coins on a canvas. */
+function coins(canvas, { sharp = 2 } = {}) {
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
+  if (!gl) return null;
+  const build = (vertex, pixel) => {
+    const p = gl.createProgram();
+    for (const [kind, text] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, pixel],
+    ]) {
+      const s = gl.createShader(kind);
+      gl.shaderSource(s, text);
+      gl.compileShader(s);
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+  };
+  const solid = build(VERTEX, PIXEL),
+    flat = build(VERTEX_FLAT, PIXEL_FLAT);
+  if (!solid || !flat) return null;
+  const at = (p) => {
+    const found = {};
+    return (name) => (found[name] ??= gl.getUniformLocation(p, name));
+  };
+  const u = at(solid),
+    f = at(flat),
+    places = { p: gl.getAttribLocation(solid, "p"), n: gl.getAttribLocation(solid, "n"), q: gl.getAttribLocation(flat, "q") },
+    [points, corners] = shape(),
+    body = gl.createBuffer(),
+    order = gl.createBuffer(),
+    loose = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, body);
+  gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  /* What stands on a coin: the sign, or somebody's letters */
+  const faces = new Map();
+  function face(text) {
+    if (faces.has(text)) return faces.get(text);
+    const c = document.createElement("canvas"),
+      size = 512;
+    c.width = c.height = size;
+    const g = c.getContext("2d");
+    g.fillStyle = "#000";
+    g.fillRect(0, 0, size, size);
+    g.fillStyle = "#fff";
+    if (text) {
+      g.font = `700 ${size * 0.42}px system-ui, "Segoe UI", Roboto, sans-serif`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(text, size / 2, size * 0.525);
+    } else {
+      g.scale(size / 30, size / 30);
+      g.translate(-6.4, -6);
+      for (const d of SIGN) g.fill(new Path2D(d));
+    }
+    soften(g, size);
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    faces.set(text, t);
+    return t;
+  }
+
+  let view = [1, 1, FAR];
+  function size() {
+    const k = Math.min(sharp, window.devicePixelRatio || 1),
+      [w, h] = [canvas.clientWidth, canvas.clientHeight];
+    if (!w || !h || w > 4000 || h > 4000) return false; // nothing to see, or a page without its styles
+    const [x, y] = [Math.round(w * k), Math.round(h * k)];
+    if (canvas.width !== x || canvas.height !== y) [canvas.width, canvas.height] = [x, y];
+    view = [w / 2, h / 2, FAR];
+    gl.viewport(0, 0, x, y);
+    return true;
+  }
+  /** A strip or a disc without any light on it. Four numbers for each point: where it is, and how strong. */
+  function plain(points, tone, kind) {
+    gl.useProgram(flat);
+    gl.bindBuffer(gl.ARRAY_BUFFER, loose);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.STREAM_DRAW);
+    gl.enableVertexAttribArray(places.q);
+    gl.vertexAttribPointer(places.q, 4, gl.FLOAT, false, 0, 0);
+    gl.uniform3fv(f("view"), view);
+    gl.uniform4fv(f("tone"), tone);
+    gl.disable(gl.DEPTH_TEST);
+    gl.drawArrays(kind, 0, points.length / 4);
+  }
+  function shadow({ x = 0, y = 0, z = 0, r, shade }) {
+    const p = [x + r * 0.1, y - r * 0.34, z, 1];
+    for (let i = 0; i <= 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      p.push(x + r * 0.1 + Math.cos(a) * r * 1.45, y - r * 0.34 + Math.sin(a) * r * 1.45, z, 0);
+    }
+    plain(p, [0.02, 0.03, 0.1, shade], gl.TRIANGLE_FAN);
+  }
+  function one({ x = 0, y = 0, z = 0, r, yaw = 0, pitch = 0, roll = 0, tone = GOLD, text = "", alpha = 1 }) {
+    gl.useProgram(solid);
+    gl.enable(gl.DEPTH_TEST);
+    gl.bindBuffer(gl.ARRAY_BUFFER, body);
+    gl.enableVertexAttribArray(places.p);
+    gl.enableVertexAttribArray(places.n);
+    gl.vertexAttribPointer(places.p, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(places.n, 3, gl.FLOAT, false, 24, 12);
+    gl.uniformMatrix3fv(u("turn"), false, turned(yaw, pitch, roll));
+    gl.uniform4f(u("at"), x, y, z, r);
+    gl.uniform3fv(u("view"), view);
+    for (const k of ["deep", "mid", "high"]) gl.uniform3fv(u(k), tone[k]);
+    gl.uniform4fv(u("ink"), tone.ink);
+    gl.uniform1f(u("alpha"), alpha);
+    gl.bindTexture(gl.TEXTURE_2D, face(text));
+    gl.drawElements(gl.TRIANGLES, corners.length, gl.UNSIGNED_SHORT, 0);
+  }
+  return {
+    /** Everything at once, the farthest first. `strips` lie below the coins. */
+    draw(list, strips = []) {
+      if (gl.isContextLost() || !size()) return;
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      for (const s of strips) plain(s.points, s.tone, gl.TRIANGLE_STRIP);
+      for (const c of [...list].sort((a, b) => (a.z || 0) - (b.z || 0))) {
+        if (c.shade) shadow(c);
+        one(c);
+      }
+    },
+    end: () => gl.getExtension("WEBGL_lose_context")?.loseContext(),
+  };
+}
+return { enamel, GOLD, rgb, coins };
+})();
+/* ../website/js/bento.js */
+const m9 = (() => {
+const { coins } = m8;
+const { LANGUAGES } = m0;
+const { path } = m1;
+const { cost, LIMITS } = m4;
+const { $, $$, el, eur, icon, onTongue, t, tongue } = m2;
+const { moving, whenStill, whileSeen } = m3;
+const { act } = m6;
+
+const TURN = Math.PI * 2,
+  SUM = 20000,
+  MOST = 360,
+  WAGE = 1400; // cents an hour, an example
+
+/** The coin that counts days: one turn is thirty of them. */
+function spinner() {
+  const canvas = $("#spin"),
+    hand = $("#spinHand"),
+    calm = -0.32;
+  let pen,
+    days = 90,
+    fast = 0, // days in a second
+    held = null,
+    frame = 0,
+    last = 0,
+    mine = false; // somebody has taken it
+  function say() {
+    const n = Math.round(days),
+      sum = eur(SUM + cost(SUM, LIMITS.usual, n));
+    $("#spinDay").textContent = n === 1 ? t("nach 1 Tag", "after 1 day") : t(`nach ${n} Tagen`, `after ${n} days`);
+    $("#spinSum").textContent = sum;
+    hand.setAttribute("aria-valuenow", n);
+    hand.setAttribute("aria-valuetext", t(`${n} Tage, ${sum}`, `${n} days, ${sum}`));
+  }
+  function paint() {
+    if (pen === undefined) {
+      pen = coins(canvas);
+      canvas.parentElement.classList.toggle("flat", !pen);
+    }
+    if (!pen || !canvas.clientWidth) return;
+    const r = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.36;
+    pen.draw([{ r, yaw: (days / 30) * TURN + calm, pitch: 0.16, roll: -0.1, shade: 0.36 }]);
+  }
+  const set = (d) => {
+    days = Math.max(0, Math.min(MOST, d));
+    if (days === 0 || days === MOST) fast = 0;
+    say();
+    paint();
+  };
+  function step(now) {
+    const s = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!held) fast *= Math.exp(-1.9 * s);
+    set(days + (held ? 0 : fast * s));
+    frame = Math.abs(fast) > 1.2 && !held && moving() ? requestAnimationFrame(step) : 0;
+    if (!frame && !held) set(Math.round(days));
+  }
+  const run = () => {
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  };
+  hand.addEventListener("pointerdown", (e) => {
+    mine = true;
+    held = { x: e.clientX, at: performance.now(), days };
+    fast = 0;
+    hand.setPointerCapture(e.pointerId);
+  });
+  hand.addEventListener("pointermove", (e) => {
+    if (!held) return;
+    const now = performance.now(),
+      by = ((e.clientX - held.x) / hand.clientWidth) * 70,
+      s = Math.max(8, now - held.at) / 1000;
+    fast = fast * 0.6 + (by / s) * 0.4;
+    held = { x: e.clientX, at: now };
+    set(days + by);
+  });
+  const let_go = () => {
+    if (!held) return;
+    if (performance.now() - held.at > 90) fast = 0; // it was held still at the end
+    fast = Math.max(-420, Math.min(420, fast));
+    held = null;
+    if (moving()) run();
+    else set(Math.round(days));
+  };
+  hand.addEventListener("pointerup", let_go);
+  hand.addEventListener("pointercancel", let_go);
+  hand.addEventListener("keydown", (e) => {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 30, PageDown: -30, Home: -MOST, End: MOST }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    e.stopPropagation();
+    mine = true;
+    fast = 0;
+    set(Math.round(days) + by);
+  });
+  new ResizeObserver(paint).observe(canvas);
+  onTongue(say);
+  // It spins up to ninety days by itself, until somebody takes it.
+  act(canvas.parentElement, () => {
+    if (mine) return;
+    const from = performance.now(),
+      show = (now) => {
+        if (mine) return;
+        const p = moving() ? Math.min(1, Math.max(0, now - from) / 2600) : 1;
+        set(90 * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(show);
+      };
+    requestAnimationFrame(show);
+  });
+}
+
+/** What the device is set to, and the same page of the app in both looks. */
+function looks() {
+  const device = matchMedia("(prefers-color-scheme: dark)"),
+    [light, dark] = $$("#lookPics img"),
+    say = () => {
+      const dim = device.matches;
+      $("#lookNow").textContent = dim
+        ? t("Ihr Gerät ist gerade dunkel eingestellt, also öffnet sich Rondo dunkel.", "Your device is set to dark right now, so Rondo opens dark.")
+        : t("Ihr Gerät ist gerade hell eingestellt, also öffnet sich Rondo hell.", "Your device is set to light right now, so Rondo opens light.");
+      light.src = `img/home-${tongue()}-light.webp`;
+      dark.src = `img/home-${tongue()}-dark.webp`;
+    };
+  device.addEventListener("change", say);
+  onTongue(say);
+}
+
+/** All languages, one after another, like the drum of a machine. */
+function drum() {
+  const box = $("#drum"),
+    names = LANGUAGES.map((l) => {
+      const s = el("span", "", l.name);
+      s.lang = l.code;
+      return s;
+    });
+  let at = Math.max(0, LANGUAGES.findIndex((l) => l.code === tongue())),
+    timer = 0;
+  const put = (slide) => {
+    const old = box.firstChild,
+      now = names[at];
+    if (old === now) return;
+    if (!old || !slide) return box.replaceChildren(now);
+    box.append(now);
+    const o = { duration: 420, easing: "cubic-bezier(.3,1.25,.5,1)", fill: "both" };
+    old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-90%) rotateX(70deg)", opacity: 0 }], o).finished.then(() => {
+      old.getAnimations().forEach((a) => a.cancel());
+      old.remove();
+    }, () => {});
+    now.animate([{ transform: "translateY(90%) rotateX(-70deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { ...o, fill: "backwards" });
+  };
+  put();
+  whileSeen(box, (on) => {
+    clearInterval(timer);
+    if (on)
+      timer = setInterval(() => {
+        at = (at + 1) % names.length;
+        put(true);
+      }, 1100);
+  });
+}
+
+/** A look at the phone, and it is approved. */
+function face() {
+  const b = $("#faceTry"),
+    word = $("#faceSay");
+  let timer = 0;
+  const say = () => {
+    word.textContent = b.dataset.at === "done" ? t("Freigegeben", "Approved") : t("Auf das Gesicht tippen", "Tap the face");
+  };
+  function go() {
+    if (b.dataset.at === "look") return;
+    clearTimeout(timer);
+    b.dataset.at = "look";
+    timer = setTimeout(
+      () => {
+        b.dataset.at = "done";
+        say();
+        timer = setTimeout(() => {
+          b.dataset.at = "";
+          say();
+        }, 2600);
+      },
+      moving() ? 900 : 0,
+    );
+  }
+  b.parentElement.addEventListener("click", go); // anywhere on the tile, also while it still glides in
+  onTongue(say);
+  act(b.parentElement, go);
+}
+
+/** A shift that is running: time and pay go on as long as one looks. */
+function shift() {
+  const from = Date.now() - (2 * 3600 + 14 * 60 + 7) * 1000,
+    time = $("#shiftTime"),
+    sum = $("#shiftSum"),
+    two = (n) => String(n).padStart(2, "0");
+  let timer = 0;
+  const say = () => {
+    const s = Math.floor((Date.now() - from) / 1000);
+    time.textContent = `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+    sum.textContent = eur(Math.floor((s * WAGE) / 3600));
+  };
+  onTongue(say);
+  whileSeen(time, (on) => {
+    clearInterval(timer);
+    if (on) timer = setInterval(say, 1000);
+  });
+}
+
+/** One switch, and nothing else can be used. It opens again by itself after a while. */
+function lock(tiles) {
+  const b = $("#lockAll"),
+    others = $$(".tile:not(.t-lock)", tiles),
+    word = $("#lockSay");
+  let timer = 0;
+  for (const x of others) {
+    const key = el("span", "frost", icon("lock"));
+    key.setAttribute("aria-hidden", "true");
+    x.append(key);
+  }
+  const say = () => {
+    word.textContent =
+      b.getAttribute("aria-checked") === "true" ? t("Gesperrt. Nichts geht hinaus.", "Locked. Nothing goes out.") : t("Einmal tippen, und nichts geht mehr hinaus.", "One tap, and nothing goes out.");
+  };
+  function set(on) {
+    clearTimeout(timer);
+    b.setAttribute("aria-checked", String(on));
+    tiles.classList.toggle("frozen", on);
+    others.forEach((x) => (x.inert = on));
+    say();
+    if (on) timer = setTimeout(() => set(false), 6000);
+  }
+  b.parentElement.addEventListener("click", () => set(b.getAttribute("aria-checked") !== "true")); // anywhere on the tile
+  onTongue(say);
+}
+
+/** Tiles lean towards the mouse, and a light goes along with it. */
+function leans(tiles) {
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  let asked = 0,
+    over = null;
+  const rest = (x) => {
+    for (const k of ["--rx", "--ry"]) x.style.removeProperty(k);
+    x.classList.remove("over");
+  };
+  const leave = () => {
+    if (over) rest(over);
+    over = null;
+  };
+  tiles.addEventListener(
+    "pointermove",
+    (e) => {
+      if (asked || !mouse.matches || !moving()) return;
+      asked = requestAnimationFrame(() => {
+        asked = 0;
+        const x = document.elementFromPoint(e.clientX, e.clientY)?.closest(".tile");
+        if (x !== over) leave();
+        if (!x) return;
+        over = x;
+        const r = x.getBoundingClientRect(),
+          [a, b] = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+        x.classList.add("over");
+        x.style.setProperty("--ry", ((a - 0.5) * 9).toFixed(2) + "deg");
+        x.style.setProperty("--rx", ((0.5 - b) * 9).toFixed(2) + "deg");
+        x.style.setProperty("--lx", (a * 100).toFixed(1) + "%");
+        x.style.setProperty("--ly", (b * 100).toFixed(1) + "%");
+      });
+    },
+    { passive: true },
+  );
+  tiles.addEventListener("pointerleave", leave);
+  whenStill(leave);
+}
+
+function bento() {
+  const tiles = $("#tiles");
+  spinner();
+  looks();
+  drum();
+  face();
+  shift();
+  lock(tiles);
+  leans(tiles);
+  const q = path("Rondo"),
+    code = $("#knit");
+  code.setAttribute("viewBox", `0 0 ${q.size} ${q.size}`);
+  $("path", code).setAttribute("d", q.d);
+}
+return { bento };
+})();
+/* ../website/js/looks.js */
+const m10 = (() => {
+const { moving } = m3;
+const { $, onTongue, t } = m2;
+
+const KEY = "rondo.site.theme",
+  html = document.documentElement,
+  button = $("#look"),
+  device = matchMedia("(prefers-color-scheme: dark)"),
+  runs = [];
+
+const look = () => (html.dataset.look === "dark" ? "dark" : "light");
+/** Runs whenever the look changes. */
+const onLook = (run) => runs.push(run);
+
+function name() {
+  const dark = look() === "dark";
+  button.setAttribute("aria-label", dark ? t("Helle Ansicht", "Light look") : t("Dunkle Ansicht", "Dark look"));
+  $("use", button).setAttribute("href", `icons.svg#i-${dark ? "sun" : "moon"}`);
+  $('meta[name="theme-color"]').content = dark ? "#000000" : "#FFFFFF";
+}
+function dress(to) {
+  if (to === look()) return;
+  html.dataset.look = to;
+  name();
+  runs.forEach((run) => run());
+}
+const own = () => (device.matches ? "dark" : "light");
+/** The new colours open as a circle from the button. */
+function turn(to) {
+  if (!moving() || !document.startViewTransition || document.hidden) return dress(to);
+  const r = button.getBoundingClientRect(),
+    [x, y] = [r.left + r.width / 2, r.top + r.height / 2],
+    far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  html.classList.add("turning");
+  const change = document.startViewTransition(() => dress(to)),
+    // While it opens, the browser gives every click to the page as a whole. Whoever is quick still gets what lies there.
+    early = (e) => {
+      if (e.target !== html) return;
+      change.skipTransition();
+      change.finished.then(() => document.elementFromPoint(e.clientX, e.clientY)?.closest("a, button")?.click());
+    },
+    end = () => {
+      html.classList.remove("turning");
+      removeEventListener("click", early);
+    };
+  addEventListener("click", early);
+  change.ready
+    .then(() =>
+      html.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+        { duration: 620, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" },
+      ),
+    )
+    .catch(() => {}); // somebody was faster
+  change.finished.then(end, end);
+}
+button.addEventListener("click", () => {
+  const to = look() === "dark" ? "light" : "dark";
+  try {
+    if (to === own()) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, to);
+  } catch {
+    /* a private window */
+  }
+  turn(to);
+});
+// It is evening, and the device turns dark: the page goes along, whatever was pressed before.
+device.addEventListener("change", () => {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* a private window */
+  }
+  dress(own());
+});
+onTongue(name);
+return { look, onLook };
+})();
+/* ../website/js/hero.js */
+const m11 = (() => {
+const { coins, enamel, GOLD } = m8;
+const { onLook, look } = m10;
+const { $, onTongue } = m2;
+const { moving, whenMoving, whenStill } = m3;
+
+const TURN = Math.PI * 2,
+  // the times of one round in seconds: over there, back, home, and again
+  THERE = 2.6,
+  LEAVES = 4.4,
+  BACK = 7.6,
+  ROUND = 9.8,
+  LEAN = 0.44; // how much one looks down on the way
+const soft = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2),
+  part = (t, from, to) => Math.max(0, Math.min(1, (t - from) / (to - from)));
+
+function hero() {
+  const root = $("#film"),
+    stage = $("#filmStage"),
+    phone = $("#phone"),
+    far = $("#far"),
+    near = $("#near"),
+    chips = { home: $("#chipHome"), away: $("#chipAway") },
+    low = matchMedia("(max-height: 560px)"),
+    mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  let pens = null, // [behind, in front]
+    open = false, // the opening is over
+    on = true, // the first step is the one on the screen
+    size = 0, // 0: the coins are in the phone, 1: they are out
+    clock = BACK + 0.4,
+    last = 0,
+    frame = 0,
+    box = null,
+    gold = { x: 0, y: 0, r: 0 },
+    kick = 0, // somebody has given it a push
+    spun = 0;
+  const goal = [0, 0],
+    lean = [0, 0],
+    flips = { home: 0, away: 0 }, // how much of a turn is left
+    people = { home: enamel("#d01d5d"), away: enamel("#c14802") };
+
+  function measure() {
+    if (low.matches || !stage.clientWidth) return (box = null);
+    const big = parseFloat(getComputedStyle(phone).getPropertyValue("--big")) || 1,
+      W = stage.clientWidth,
+      H = stage.clientHeight,
+      half = (phone.offsetWidth * big) / 2,
+      top = phone.offsetTop + (parseFloat(phone.style.getPropertyValue("--y")) || 0),
+      r = Math.max(25, Math.min(62, W * 0.04)),
+      side = Math.min(half + r * 1.9, W / 2 - r - 8), // how far from the middle Alex and Mia stand
+      way = side + r * 1.9, // and how wide the coin goes around them
+      deep = way * 0.5,
+      home = W < 700 ? 0.86 : 0.75, // where on its way the coin rests beside Alex, and in the same way beside Mia
+      y = top + half * 0.12 + r * 0.4,
+      up = Math.min(y, deep * LEAN + r * 3),
+      down = Math.min(H - y, deep * LEAN * 1.4 + r * 3.4),
+      wide = Math.min(W, 2 * (way + r * 3));
+    box = { r, side, way, deep, home, away: Math.PI - home, wide, high: up + down, middle: (up - down) / 2, x: W / 2, y };
+    for (const c of [far, near]) {
+      c.style.left = (W - wide) / 2 + "px";
+      c.style.top = y - up + "px";
+      c.style.width = wide + "px";
+      c.style.height = up + down + "px";
+    }
+    for (const [k, x] of [
+      ["home", W / 2 - side],
+      ["away", W / 2 + side],
+    ]) {
+      const c = chips[k],
+        w = c.offsetWidth;
+      // On a wide screen above Alex and Mia. On a narrow one both have the same place at the right, and only one shows at a time.
+      c.style.left = (W < 700 ? W - w - 12 : Math.max(12, Math.min(W - w - 12, x - w / 2))) + "px";
+      c.style.top = (W < 700 ? y + deep * Math.sin(home) * LEAN * 1.25 + r * 1.9 : y - r - c.offsetHeight - 18) + "px";
+    }
+  }
+
+  /** Where something on the way is. At 0 beside Alex, at half a turn beside Mia, in between in front, and after that behind the phone. */
+  const spot = (at, k = size) => {
+    const z = box.deep * Math.sin(at) * k;
+    return { x: -box.way * Math.cos(at) * k + z * lean[0] * 0.18, y: -box.middle - z * (LEAN + lean[1] * 0.16), z };
+  };
+  function ribbon(from, to, n, half, strong) {
+    const list = [];
+    for (let i = 0; i <= n; i++) {
+      const p = spot(from + ((to - from) * i) / n),
+        h = half(i / n),
+        s = strong(i / n);
+      list.push(p.x, p.y + h, p.z, s, p.x, p.y - h, p.z, s);
+    }
+    return list;
+  }
+
+  function paint(t) {
+    if (!pens || !box) return;
+    stage.dataset.coin = t >= THERE && t < BACK ? "away" : "home";
+    const { r, side, home, away } = box,
+      dark = look() === "dark",
+      line = dark ? [0.62, 0.71, 1, 0.34] : [0.1, 0.28, 0.79, 0.2],
+      behind = [],
+      front = [],
+      strips = [[], []];
+    if (size > 0.01) {
+      const at =
+          t < THERE
+            ? home + (away - home) * soft(t / THERE)
+            : t < LEAVES
+              ? away
+              : away + (TURN + home - away) * soft(part(t, LEAVES, BACK)),
+        turns = 2 * soft(part(t, 0, THERE)) + 3 * soft(part(t, LEAVES, BACK)),
+        big = r * (side + r + 9 > box.x ? 0.94 : 1.12) * size, // smaller where there is little room
+        p = spot(at),
+        put = (list) => (list.z < 0 ? behind : front).push(list);
+      for (const [k, s] of [
+        ["home", -1],
+        ["away", 1],
+      ])
+        put({
+          x: s * side * size,
+          y: -box.middle + Math.sin(t * 0.64 * 2 + s) * 3,
+          z: 0.01,
+          r: r * size,
+          yaw: s * -0.3 + Math.sin(t * 0.64 + s) * 0.16 + lean[0] * 0.5 + flips[k] * TURN,
+          pitch: 0.08 - lean[1] * 0.3,
+          tone: people[k],
+          text: k === "home" ? "AB" : "MS",
+          shade: dark ? 0 : 0.26,
+        });
+      put({ ...p, r: big, yaw: turns * TURN - 0.34 + lean[0] * 0.6 + spun, pitch: 0.2 - lean[1] * 0.4, roll: -0.14, shade: dark ? 0 : 0.3 });
+      gold = { x: box.x + p.x, y: box.y - box.middle - p.y, r: big };
+      // the interest: a small one that comes out behind Mia and follows it home
+      const small = part(t, LEAVES + 1, LEAVES + 1.5) * (1 - part(t, ROUND - 0.5, ROUND));
+      if (small > 0.01) {
+        const q = spot(away + (TURN + home - away) * soft(part(t, LEAVES + 0.3, BACK + 0.25)) + 0.3 * part(t, BACK - 0.7, BACK + 0.25));
+        put({ ...q, y: q.y - r * 0.1, r: big * 0.52 * small, yaw: turns * TURN * 1.4 + 0.3, pitch: 0.2, roll: 0.1, shade: dark ? 0 : 0.24 });
+      }
+      const thin = () => 0.9,
+        even = (q) => Math.min(1, q * 8, (1 - q) * 8) * 0.7 + 0.3;
+      strips[1].push({ points: ribbon(0, Math.PI, 56, thin, even), tone: line });
+      strips[0].push({ points: ribbon(Math.PI, TURN, 56, thin, even), tone: line });
+      // what it leaves behind while it is on its way
+      const fast = Math.min(1, 4 * part(t, 0.1, THERE) * (1 - part(t, 0.1, THERE)) + 4 * part(t, LEAVES, BACK) * (1 - part(t, LEAVES, BACK)));
+      if (fast > 0.03) {
+        const from = at - 0.95 * fast,
+          tone = [GOLD.high[0], GOLD.high[1], GOLD.high[2], dark ? 0.55 : 0.5],
+          tail = (a, b) => b - a > 0.02 && { points: ribbon(a, b, 22, (q) => big * 0.46 * ((a + (b - a) * q - from) / (at - from)), (q) => (a + (b - a) * q - from) / (at - from)), tone };
+        const split = at > Math.PI && from < Math.PI ? Math.PI : at > TURN && from < TURN ? TURN : null,
+          side = (x) => (Math.sin(x) >= 0 ? 1 : 0);
+        for (const [a, b] of split === null ? [[from, at]] : [
+          [from, split],
+          [split, at],
+        ]) {
+          const s = tail(a, b);
+          if (s) strips[side((a + b) / 2)].push(s);
+        }
+      }
+    }
+    pens[0].draw(behind, strips[0]);
+    pens[1].draw(front, strips[1]);
+  }
+
+  const pop = (e) =>
+    e.animate([{ scale: 1 }, { scale: 1.13, offset: 0.35 }, { scale: 1 }], { duration: 620, easing: "cubic-bezier(.3,1.5,.5,1)" });
+  function step(now) {
+    const s = Math.min(0.05, (now - last) / 1000),
+      before = clock;
+    last = now;
+    size = on ? Math.min(1, size + s / 1.05) : Math.max(0, size - s / 0.42);
+    clock = (clock + s) % ROUND;
+    const passes = (t) => before < t && clock >= t;
+    for (const [k, t] of [
+      ["away", THERE],
+      ["home", BACK],
+    ]) {
+      if (passes(t)) {
+        flips[k] = 1;
+        pop(chips[k]);
+      }
+      flips[k] = Math.max(0, flips[k] - s * (0.35 + flips[k] * 2.4));
+    }
+    kick *= Math.exp(-1.6 * s);
+    spun += kick * s;
+    if (Math.abs(kick) < 0.6) spun += (Math.round(spun / TURN) * TURN - spun) * Math.min(1, s * 4);
+    const full = size;
+    size = on ? 1 + 2.4 * Math.pow(full - 1, 3) + 1.4 * Math.pow(full - 1, 2) : full * full; // out of the phone with a swing
+    for (const i of [0, 1]) lean[i] += (goal[i] - lean[i]) * Math.min(1, s * 5);
+    paint(clock);
+    size = full;
+    tip();
+    frame = !document.hidden && moving() && (on || size > 0) ? requestAnimationFrame(step) : 0;
+    if (!frame) rest();
+  }
+  /** The phone leans a little towards the mouse as well. */
+  function tip() {
+    const [x, y] = [-lean[1] * 5 * size, lean[0] * 8 * size],
+      far = Math.hypot(x, y);
+    if (far > 0.05) phone.style.rotate = `${(x / far).toFixed(3)} ${(y / far).toFixed(3)} 0 ${far.toFixed(2)}deg`;
+    else phone.style.removeProperty("rotate");
+  }
+  /** Without movement: one picture, the coin beside Alex and home again. */
+  function rest() {
+    if (frame) return;
+    if (!moving()) {
+      size = on ? 1 : 0;
+      clock = BACK + 0.5;
+      lean[0] = lean[1] = goal[0] = goal[1] = kick = spun = flips.home = flips.away = 0;
+    }
+    if (!on || !moving()) phone.style.removeProperty("rotate");
+    paint(clock);
+  }
+  function run() {
+    if (frame || !open) return;
+    if (!pens) {
+      pens = [coins(far, { sharp: 1.5 }), coins(near, { sharp: 1.5 })];
+      if (!pens[0] || !pens[1]) pens = null; // a browser without three dimensions keeps the phone and the words
+      measure();
+    }
+    if (!pens || !box) return;
+    if (!moving() || document.hidden) return rest();
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+
+  root.addEventListener("sized", () => {
+    measure();
+    if (!frame) run();
+  });
+  root.addEventListener("step", (e) => {
+    on = e.detail === "top";
+    if (on) goal[0] = goal[1] = 0;
+    run();
+  });
+  addEventListener(
+    "pointermove",
+    (e) => {
+      if (!on || !mouse.matches || e.pointerType !== "mouse") return;
+      goal[0] = (e.clientX / innerWidth) * 2 - 1;
+      goal[1] = (e.clientY / innerHeight) * 2 - 1;
+    },
+    { passive: true },
+  );
+  // Who hits the coin makes it spin.
+  root.addEventListener("pointerdown", (e) => {
+    if (!on || !box || !moving()) return;
+    const r = stage.getBoundingClientRect();
+    if (Math.hypot(e.clientX - r.left - gold.x, e.clientY - r.top - gold.y) < Math.max(34, gold.r * 1.25)) kick = 26;
+  });
+  for (const when of [whenStill, whenMoving, onLook]) when(run);
+  onTongue(() => requestAnimationFrame(measure));
+  document.addEventListener("visibilitychange", run);
+  addEventListener("pagehide", () => cancelAnimationFrame(frame));
+  return {
+    /** The opening is over: the coins come out. */
+    begin() {
+      open = true;
+      clock = BACK - 0.9;
+      run();
+    },
+  };
+}
+return { hero };
+})();
+/* ../website/js/story.js */
+const m12 = (() => {
+const { coins } = m8;
+const { $, $$, el, onTongue } = m2;
+const { moving, whenMoving, whenStill } = m3;
+
+function story() {
+  const scene = $("#story"),
+    tale = $("#tale"),
+    coin = el("i", "hop", el("canvas"));
+  coin.setAttribute("aria-hidden", "true");
+  tale.after(coin);
+  let words = [],
+    spots = [],
+    at = -2,
+    pen,
+    seen = false,
+    frame = 0,
+    told = 0; // the presentation: when it began
+  const show = () => document.body.classList.contains("show");
+
+  function measure() {
+    const box = coin.offsetParent?.getBoundingClientRect();
+    if (!box) return;
+    const zoom = box.width / coin.offsetParent.offsetWidth || 1; // the presentation makes everything larger
+    spots = words.map((w) => {
+      const r = w.getBoundingClientRect();
+      return [(r.left + r.width / 2 - box.left) / zoom, (r.top - box.top) / zoom];
+    });
+    if (at >= 0) sit();
+  }
+  const sit = () => spots[at] && (coin.style.transform = `translate(${spots[at][0].toFixed(1)}px, ${spots[at][1].toFixed(1)}px)`);
+  /** `far` goes from 0 to 1. */
+  function tell(far) {
+    const to = Math.min(words.length - 1, Math.floor(far * (words.length + 0.999)) - 1);
+    if (to !== at) {
+      words.forEach((w, i) => w.classList.toggle("lit", i <= to));
+      const jump = at >= 0 && to >= 0 && moving();
+      at = to;
+      coin.classList.toggle("there", at >= 0);
+      if (at >= 0) sit();
+      if (jump)
+        coin.firstChild.animate([{ transform: "none" }, { transform: "translateY(-62%)", offset: 0.45, easing: "ease-in" }, { transform: "none" }], {
+          duration: 320,
+          easing: "ease-out",
+        });
+    }
+    if (pen === undefined) {
+      pen = coins(coin.firstChild);
+      coin.classList.toggle("flat", !pen);
+    }
+    if (pen && at >= 0) pen.draw([{ r: coin.firstChild.clientWidth * 0.4, yaw: far * 34, pitch: 0.16, roll: -0.12 }]);
+  }
+  function follow() {
+    frame = 0;
+    if (show() || !moving()) return;
+    const r = scene.getBoundingClientRect();
+    tell(Math.max(0, Math.min(1, (-r.top + innerHeight * 0.12) / Math.max(1, r.height - innerHeight * 0.95))));
+  }
+  const soon = () => {
+    if (seen && !frame) frame = requestAnimationFrame(follow);
+  };
+  function all() {
+    at = -2;
+    coin.classList.remove("there");
+    words.forEach((w) => w.classList.add("lit"));
+  }
+  onTongue(() => {
+    const full = tale.textContent;
+    tale.replaceChildren(...full.split(" ").flatMap((w, i) => (i ? [" ", el("span", "", w)] : [el("span", "", w)])));
+    words = $$("span", tale);
+    at = -2;
+    if (!moving()) return all();
+    measure();
+    follow();
+  });
+  scene.addEventListener("enter", () => {
+    if (!moving()) return all();
+    at = -2;
+    tell(0);
+    const mine = (told = performance.now()),
+      long = 7600;
+    requestAnimationFrame(measure);
+    const step = (now) => {
+      if (told !== mine || !show()) return;
+      if (!moving()) return all();
+      const far = Math.max(0, Math.min(1, (now - mine - 500) / long));
+      tell(far);
+      if (far < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  new IntersectionObserver((l) => {
+    seen = l.at(-1).isIntersecting;
+    soon();
+  }).observe(scene);
+  new ResizeObserver(() => {
+    measure();
+    soon();
+  }).observe(tale);
+  addEventListener("scroll", soon, { passive: true });
+  addEventListener("beforeprint", all);
+  whenStill(all);
+  whenMoving(() => {
+    at = -2;
+    measure();
+    follow();
+  });
+}
+return { story };
+})();
+/* ../website/js/touch.js */
+const m13 = (() => {
+const { $, $$, el } = m2;
+const { moving, whenStill } = m3;
+
+/** The mark in the bar. Call it whenever another link is the current one. */
+function glider(nav) {
+  const mark = el("i", "nav-at");
+  mark.setAttribute("aria-hidden", "true");
+  nav.prepend(mark);
+  const go = () => {
+    const a = $("[aria-current]", nav);
+    mark.classList.toggle("there", !!a);
+    if (!a) return;
+    mark.style.transform = `translateX(${a.offsetLeft}px)`;
+    mark.style.width = a.offsetWidth + "px";
+  };
+  new ResizeObserver(go).observe(nav);
+  return go;
+}
+
+function touch() {
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  let near = null,
+    asked = 0;
+  const rest = () => {
+    if (near) near.style.removeProperty("translate");
+    near = null;
+  };
+  addEventListener(
+    "pointermove",
+    (e) => {
+      if (asked || !moving() || !mouse.matches || e.buttons) return;
+      asked = requestAnimationFrame(() => {
+        asked = 0;
+        const b = e.target.closest?.(".btn:not(:disabled), .bar .round, .chat-fab");
+        if (b !== near) rest();
+        if (!b) return;
+        near = b;
+        // where it would be without leaning
+        const r = b.getBoundingClientRect(),
+          [x, y] = (b.style.translate || "0px 0px").split(" ").map(parseFloat),
+          part = (at, mid, most) => Math.max(-most, Math.min(most, (at - mid) * 0.22));
+        b.style.translate = `${part(e.clientX, r.left + r.width / 2 - x, 10).toFixed(1)}px ${part(e.clientY, r.top + r.height / 2 - (y || 0), 6).toFixed(1)}px`;
+      });
+    },
+    { passive: true },
+  );
+  document.addEventListener("pointerleave", rest);
+  whenStill(rest);
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest?.(".btn:not(:disabled), .pick button, .judge button");
+    if (!b || !moving()) return;
+    const r = b.getBoundingClientRect(),
+      zoom = r.width / b.offsetWidth || 1,
+      wave = el("i", "wave"),
+      far = Math.hypot(r.width, r.height) / zoom;
+    wave.setAttribute("aria-hidden", "true");
+    wave.style.left = (e.clientX - r.left) / zoom + "px";
+    wave.style.top = (e.clientY - r.top) / zoom + "px";
+    b.append(wave);
+    wave
+      .animate([{ transform: "translate(-50%, -50%) scale(0)", opacity: 0.36 }, { transform: `translate(-50%, -50%) scale(${far / 5})`, opacity: 0 }], {
+        duration: 620,
+        easing: "cubic-bezier(.2,.7,.3,1)",
+      })
+      .finished.finally(() => wave.remove())
+      .catch(() => {});
+  });
+}
+return { glider, touch };
+})();
+/* ../website/js/intro.js */
+const m14 = (() => {
 const { $, $$ } = m2;
 const { moving } = m3;
-const { rise } = m6;
+const { wave } = m7;
 
 const EASE = "cubic-bezier(.6,0,.2,1)",
   FLY = 760;
@@ -1284,7 +2501,7 @@ function away(box) {
       ],
       { duration: ms, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
     );
-  rise($(".top h1"), 260);
+  wave($(".top h1"), 240);
   come($(".sub"), 560);
   come($(".top .go"), 680);
   $("#phone").animate([{ translate: "0 46vh" }, { translate: "0 0" }], {
@@ -1309,7 +2526,7 @@ function away(box) {
 return { intro };
 })();
 /* ../website/js/judge.js */
-const m8 = (() => {
+const m15 = (() => {
 const { check, LIMITS } = m4;
 const { $, $$, onTongue, pct, t } = m2;
 const { moving } = m3;
@@ -1380,7 +2597,7 @@ function judge() {
 return { judge };
 })();
 /* ../website/js/figures.js */
-const m9 = (() => {
+const m16 = (() => {
 const { cardCost, cost, FACTS, FEES, late, LIMITS, minimumOnly, payoff } = m4;
 const { $, $$, count, eur, euros, onTongue, pct, t } = m2;
 const { moving } = m3;
@@ -1547,60 +2764,14 @@ function earn() {
 return { gap, bill, race, earn };
 })();
 /* ../website/js/frames.js */
-const m10 = (() => {
-const FRAMES = {"board-en-light":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-en-dark":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-de-light":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-de-dark":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"lend-en-light":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-en-dark":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-de-light":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-de-dark":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"grow-en-light":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-en-dark":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-de-light":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-de-dark":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"back-en-light":{"ms":10833,"says":[[0,0],[3000,1],[5567,2]]},"back-en-dark":{"ms":10833,"says":[[0,0],[3000,1],[5567,2]]},"back-de-light":{"ms":10850,"says":[[0,0],[3000,1],[5583,2]]},"back-de-dark":{"ms":10850,"says":[[0,0],[3000,1],[5583,2]]},"shop-en-light":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-en-dark":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-de-light":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-de-dark":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"work-en-light":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-en-dark":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-de-light":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-de-dark":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"lock-en-light":{"ms":8967,"says":[[0,0],[2367,1],[5633,2]]},"lock-en-dark":{"ms":8967,"says":[[0,0],[2367,1],[5633,2]]},"lock-de-light":{"ms":9000,"says":[[0,0],[2367,1],[5667,2]]},"lock-de-dark":{"ms":9000,"says":[[0,0],[2367,1],[5667,2]]}};
+const m17 = (() => {
+const FRAMES = {"board-en-light":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-en-dark":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-de-light":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"board-de-dark":{"ms":7933,"says":[[0,0],[2433,1],[5600,2]]},"lend-en-light":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-en-dark":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-de-light":{"ms":15733,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"lend-de-dark":{"ms":15717,"says":[[0,0],[3433,1],[6700,2],[10533,3]]},"grow-en-light":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-en-dark":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-de-light":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"grow-de-dark":{"ms":9767,"says":[[0,0],[3617,1],[6017,2]]},"back-en-light":{"ms":10950,"says":[[0,0],[3000,1],[5683,2]]},"back-en-dark":{"ms":10950,"says":[[0,0],[3000,1],[5683,2]]},"back-de-light":{"ms":10950,"says":[[0,0],[2983,1],[5683,2]]},"back-de-dark":{"ms":10950,"says":[[0,0],[2983,1],[5683,2]]},"shop-en-light":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-en-dark":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-de-light":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"shop-de-dark":{"ms":16267,"says":[[0,0],[7350,1],[10983,2]]},"work-en-light":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-en-dark":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-de-light":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"work-de-dark":{"ms":8500,"says":[[0,0],[2633,1],[5567,2]]},"lock-en-light":{"ms":8967,"says":[[0,0],[2367,1],[5633,2]]},"lock-en-dark":{"ms":8967,"says":[[0,0],[2367,1],[5633,2]]},"lock-de-light":{"ms":9000,"says":[[0,0],[2367,1],[5667,2]]},"lock-de-dark":{"ms":9000,"says":[[0,0],[2367,1],[5667,2]]}};
 return { FRAMES };
 })();
-/* ../website/js/looks.js */
-const m11 = (() => {
-const { $, onTongue, t } = m2;
-
-const KEY = "rondo.site.look",
-  html = document.documentElement,
-  button = $("#look"),
-  device = matchMedia("(prefers-color-scheme: dark)"),
-  runs = [];
-
-const look = () => (html.dataset.look === "dark" ? "dark" : "light");
-/** Runs whenever the look changes. */
-const onLook = (run) => runs.push(run);
-
-function name() {
-  const dark = look() === "dark";
-  button.setAttribute("aria-label", dark ? t("Helle Ansicht", "Light look") : t("Dunkle Ansicht", "Dark look"));
-  $("use", button).setAttribute("href", `icons.svg#i-${dark ? "sun" : "moon"}`);
-  $('meta[name="theme-color"]').content = dark ? "#000000" : "#FFFFFF";
-}
-function dress(to) {
-  if (to === look()) return;
-  html.dataset.look = to;
-  name();
-  runs.forEach((run) => run());
-}
-const chosen = () => {
-  try {
-    return localStorage.getItem(KEY);
-  } catch {
-    return null; // a private window
-  }
-};
-button.addEventListener("click", () => {
-  const to = look() === "dark" ? "light" : "dark";
-  try {
-    localStorage.setItem(KEY, to);
-  } catch {
-    /* a private window */
-  }
-  dress(to);
-});
-device.addEventListener("change", () => !chosen() && dress(device.matches ? "dark" : "light"));
-onTongue(name);
-return { look, onLook };
-})();
 /* ../website/js/phones.js */
-const m12 = (() => {
+const m18 = (() => {
 const { $, $$, el, onTongue, t, tongue } = m2;
-const { look, onLook } = m11;
+const { look, onLook } = m10;
 const { moving, tilt, travel, whileSeen } = m3;
 
 const picture = (name) => `img/${name}-${tongue()}-${look()}.webp`;
@@ -1715,14 +2886,13 @@ function liveApp(film) {
     if (frame) return;
     try {
       localStorage.setItem("rondo.lang", tongue());
-      localStorage.setItem("rondo.look", look());
     } catch {
       /* a private window: the app picks its language itself */
     }
     size();
     frame = el("iframe");
     frame.title = t("Rondo, die App als Demo", "Rondo, the app as a demo");
-    frame.src = "../rondo/index.html?demo&phone=ios";
+    frame.src = `../rondo/index.html?demo&phone=ios&look=${look()}`; // only here: opened by itself, the app follows the device
     frame.addEventListener("load", () => {
       try {
         const s = new frame.contentWindow.CSSStyleSheet(); // a phone shows no bars for scrolling
@@ -1768,9 +2938,9 @@ function liveApp(film) {
 return { picture, reel, still, shelf, liveApp };
 })();
 /* ../website/js/reel.js */
-const m13 = (() => {
-const { FRAMES } = m10;
-const { reel, still } = m12;
+const m19 = (() => {
+const { FRAMES } = m17;
+const { reel, still } = m18;
 const { $$, el } = m2;
 const { moving } = m3;
 
@@ -1960,11 +3130,11 @@ function screen(glass, line, say) {
 return { screen };
 })();
 /* ../website/js/film.js */
-const m14 = (() => {
-const { FRAMES } = m10;
-const { look, onLook } = m11;
-const { screen } = m13;
-const { still } = m12;
+const m20 = (() => {
+const { FRAMES } = m17;
+const { look, onLook } = m10;
+const { screen } = m19;
+const { still } = m18;
 const { $, $$, onTongue, tongue } = m2;
 const { moving, whenMoving, whenStill, whileSeen } = m3;
 
@@ -2019,6 +3189,7 @@ function film() {
       phone.style.setProperty("--y", Math.round(Math.min(under, stage.clientHeight * 0.84) - phone.offsetTop) + "px");
     }
     if (!show() && at >= 0 && scrollY < end() - 1 && Math.abs(scrollY - place(at)) > 1) jump(place(at));
+    root.dispatchEvent(new Event("sized")); // the coins around the phone go along (js/hero.js)
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("sizing")));
   }
   const jump = (y) => scrollTo({ top: y, behavior: "instant" });
@@ -2194,7 +3365,7 @@ function film() {
 return { film };
 })();
 /* ../website/js/sign.js */
-const m15 = (() => {
+const m21 = (() => {
 const { $, el, eur, onTongue, t } = m2;
 
 const HOW = { name: "ECDSA", hash: "SHA-256" };
@@ -2260,7 +3431,7 @@ function sign() {
 return { sign };
 })();
 /* ../website/js/stage.js */
-const m16 = (() => {
+const m22 = (() => {
 const { $, $$, onTongue, t, tongue } = m2;
 const { moving } = m3;
 
@@ -2376,7 +3547,7 @@ function stage() {
 return { stage };
 })();
 /* ../website/js/answers.js */
-const m17 = (() => {
+const m23 = (() => {
 const a = (id, go, words, de, en, faq = false) => ({ id, go, words, de, en, faq });
 
 const ANSWERS = [
@@ -2422,10 +3593,10 @@ const TOUR = [
 return { ANSWERS, TOUR };
 })();
 /* ../website/js/ask.js */
-const m18 = (() => {
+const m24 = (() => {
 const { $, $$, el, icon, onTongue, t, tongue } = m2;
 const { moving, travel } = m3;
-const { ANSWERS, TOUR } = m17;
+const { ANSWERS, TOUR } = m23;
 
 const plain = (s) =>
   s
@@ -2589,21 +3760,26 @@ function ask() {
 return { ask };
 })();
 /* ../website/js/main.js */
-const m19 = (() => {
+const m25 = (() => {
 const { LANGUAGES } = m0;
 const { path } = m1;
 const { $, $$, el, eur, onTongue, t, tongue } = m2;
 const { moving, travel } = m3;
 const { bloom, goRound } = m5;
 const { act, begin, pies, scenes: play } = m6;
-const { intro } = m7;
-const { judge } = m8;
-const { bill, earn, gap, race } = m9;
-const { film } = m14;
-const { liveApp, shelf } = m12;
-const { sign } = m15;
-const { stage } = m16;
-const { ask } = m18;
+const { alive, band } = m7;
+const { bento } = m9;
+const { hero } = m11;
+const { story } = m12;
+const { glider, touch } = m13;
+const { intro } = m14;
+const { judge } = m15;
+const { bill, earn, gap, race } = m16;
+const { film } = m20;
+const { liveApp, shelf } = m18;
+const { sign } = m21;
+const { stage } = m22;
+const { ask } = m24;
 
 pies($(".facts"));
 gap();
@@ -2612,7 +3788,13 @@ race();
 earn();
 sign();
 judge();
+alive($(".top h1"));
+const around = hero(); // before the film, which tells it where the phone stands
 const app = liveApp(film());
+band();
+story();
+bento();
+touch();
 shelf($("#shelf"));
 $$(".never li").forEach((li, i) => li.style.setProperty("--i", i));
 $$("[data-try]").forEach((b) => b.addEventListener("click", () => app.open()));
@@ -2650,8 +3832,10 @@ onTongue(() => marks.forEach(([s, a]) => (a.firstChild.textContent = tongue() ==
 /* The bar: the coin goes around once from top to bottom, and the section is marked. Where the scenes stand is measured once, not while scrolling. */
 const bar = $("#bar"),
   links = $$("#nav a"),
+  glide = glider($("#nav")),
   scenes = $$(".scene");
 let waiting = false,
+  before = "", // the section that is marked
   places = [], // where each scene begins
   over = 0, // where the film is over
   far = 1; // how far the page can scroll
@@ -2665,7 +3849,11 @@ function follow() {
     at = scenes[places.findLastIndex((p) => p < line)]?.id,
     named = scenes.findLast((s, i) => places[i] < line && links.some((l) => l.hash === "#" + s.id))?.id; // the last scene so far that the bar names
   const mark = (a, on) => (on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-  links.forEach((l) => mark(l, l.hash === "#" + named));
+  if (named !== before) {
+    links.forEach((l) => mark(l, l.hash === "#" + named));
+    glide();
+    before = named;
+  }
   marks.forEach(([s, a]) => mark(a, s.id === at));
 }
 const soon = () => {
@@ -2721,10 +3909,14 @@ copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText("uttamkrishnan.de@gmail.com");
     copy.textContent = t("Kopiert", "Copied");
+    copy.classList.add("done");
   } catch {
     copy.textContent = t("Bitte von Hand kopieren", "Please copy it by hand");
   }
-  setTimeout(() => (copy.textContent = t("Adresse kopieren", "Copy the address")), 2400);
+  setTimeout(() => {
+    copy.textContent = t("Adresse kopieren", "Copy the address");
+    copy.classList.remove("done");
+  }, 2400);
 });
 /* Two codes to scan. Both lead somewhere once the page has an address others can open: the shop's to the app, the last one to this page. */
 const online = location.protocol === "https:" && !/^(localhost|127\.|\[::1\])/.test(location.hostname),
@@ -2755,6 +3947,7 @@ ask();
 play();
 intro().then(() => {
   begin();
+  around.begin();
   goRound();
 });
 document.documentElement.dataset.ready = moving() ? "moving" : "still";

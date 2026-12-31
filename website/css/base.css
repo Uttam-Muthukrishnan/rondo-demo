@@ -24,6 +24,9 @@
   --case: #08080a;
   --edge-line: #3a3d47;
   --shade: rgb(11 13 19 / 0.28);
+  --pane: rgb(255 255 255 / 0.66); /* glass: what lies behind it shows through, out of focus */
+  --rim: rgb(255 255 255 / 0.95);
+  --frost: blur(20px) saturate(1.8);
   --serif: Georgia, "Noto Serif", "DejaVu Serif", serif;
   --sans: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --side: clamp(20px, 5vw, 64px);
@@ -49,6 +52,8 @@
   --bad: #ff998c;
   --edge-line: #4a4d59;
   --shade: rgb(0 0 0 / 0.6);
+  --pane: rgb(26 30 44 / 0.6);
+  --rim: rgb(255 255 255 / 0.16);
   color-scheme: dark;
 }
 *,
@@ -285,7 +290,14 @@ input[type="range"]::-moz-range-thumb {
   transition: background-color 0.35s;
 }
 .bar.off {
-  background: var(--page);
+  background: color-mix(in srgb, var(--page) 68%, transparent);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar.off {
+    background: var(--page);
+  }
 }
 .brand {
   display: flex;

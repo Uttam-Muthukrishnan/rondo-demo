@@ -28,11 +28,11 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="stylesheet" href="assets/app.ddcafae92a.css" integrity="sha256-3cr66Sr9OxkHOYw4Pi1vFCQmJ9ES/ketDTnuX2fCcJA=">
-  <script src="assets/theme.e8038da6a1.js" integrity="sha256-6AONpqExpuKAdHUsdvjTNJm+5Qt8hmHriiVWmy4x6yc="></script>
+  <link rel="stylesheet" href="assets/app.89dc9e8780.css" integrity="sha256-idyeh4ADG8J71ZbkB92DXj3cn6RrjhX5XBUK6FURA4I=">
+  <script src="assets/theme.0c9c933b92.js" integrity="sha256-DJyTO5IZmG+B16guYvutYA1dHDdtfvIPSC3gfH4i0II="></script>
   <link rel="preload" as="script" href="assets/supabase.8596965fe9.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=">
   <link rel="preload" as="script" href="assets/config.da94d0d33a.js" integrity="sha256-2pTQ0zooZipjqMQRQDcB1AEGEJl51npiMlIbPmsinAo=">
-  <link rel="modulepreload" href="assets/app.56f6161516.js" integrity="sha256-VvYWFRYg/CHfHcOqTIyOrwsfi6BvOcISafBR7v4s9mI=">
+  <link rel="modulepreload" href="assets/app.5f4fcaa2ae.js" integrity="sha256-X0/Koq4iaUfGUV3Ze+1+OApCaydUIapyhCKySbvzsfs=">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -360,27 +360,29 @@
           <section class="sub" id="s-settings" role="tabpanel" aria-labelledby="t-settings" data-sub="settings"><div class="sub-in">
         <section class="panel rows" aria-labelledby="setApp">
           <h3 id="setApp" data-t="App|App"></h3>
-          <button type="button" class="set-row" data-languages><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><b data-t="Sprache|Language"></b><small data-lang-now></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" id="noticesBtn"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span><b data-t="Mitteilungen|Notifications"></b><small data-t="Was Rondo Ihnen meldet|What Rondo tells you"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" data-theme-switch aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span><b data-t="Dunkles Design|Dark design"></b><small data-t="Angenehmer bei wenig Licht|Easier on the eyes in low light"></small></span><i class="toggle" aria-hidden="true"></i></button>
-          <button type="button" class="set-row" id="soundBtn" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span><b data-t="Ton nach einer Zahlung|Sound after a payment"></b><small data-t="Leise, und stumm wie Ihr Handy|Soft, and silent when your phone is"></small></span><i class="toggle" aria-hidden="true"></i></button>
+          <button type="button" class="set-row" data-languages><svg class="ic t0" aria-hidden="true"><use href="#i-globe"/></svg><span><b data-t="Sprache|Language"></b><small data-lang-now></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="noticesBtn"><svg class="ic t2" aria-hidden="true"><use href="#i-bell"/></svg><span><b data-t="Mitteilungen|Notifications"></b><small data-t="Was Rondo Ihnen meldet|What Rondo tells you"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <div class="set-row look-row"><svg class="ic t3" aria-hidden="true"><use href="#i-moon"/></svg><span><b id="setLook" data-t="Aussehen|Appearance"></b></span>
+            <div class="switch2 looks" role="group" aria-labelledby="setLook"><button type="button" data-look="" aria-pressed="true" data-t="Wie Ihr Gerät|Like your device"></button><button type="button" data-look="light" aria-pressed="false" data-t="Hell|Light"></button><button type="button" data-look="dark" aria-pressed="false" data-t="Dunkel|Dark"></button></div>
+          </div>
+          <button type="button" class="set-row" id="soundBtn" aria-pressed="true"><svg class="ic t5" aria-hidden="true"><use href="#i-sound"/></svg><span><b data-t="Ton nach einer Zahlung|Sound after a payment"></b><small data-t="Leise, und stumm wie Ihr Handy|Soft, and silent when your phone is"></small></span><i class="toggle" aria-hidden="true"></i></button>
         </section>
         <section class="panel rows" aria-labelledby="setSafe">
           <h3 id="setSafe" data-t="Sicherheit und Datenschutz|Security and privacy"></h3>
-          <button type="button" class="set-row" id="securityBtn"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b data-t="Sicherheit|Security"></b><small id="securityNow"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" data-settings="access"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b data-t="Anmeldung und Passwort|Sign-in and password"></b><small data-t="Zweistufige Anmeldung, Geräte, Konto löschen|Two-step sign-in, devices, delete the account"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <a class="set-row" href="legal.html#sicherheit"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span><b data-t="So sind Ihre Daten geschützt|How your data is protected"></b></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <button type="button" class="set-row" id="securityBtn"><svg class="ic t1" aria-hidden="true"><use href="#i-lock"/></svg><span><b data-t="Sicherheit|Security"></b><small id="securityNow"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" data-settings="access"><svg class="ic t0" aria-hidden="true"><use href="#i-shield"/></svg><span><b data-t="Anmeldung und Passwort|Sign-in and password"></b><small data-t="Zweistufige Anmeldung, Geräte, Konto löschen|Two-step sign-in, devices, delete the account"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <a class="set-row" href="legal.html#sicherheit"><svg class="ic t5" aria-hidden="true"><use href="#i-eye"/></svg><span><b data-t="So sind Ihre Daten geschützt|How your data is protected"></b></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a>
         </section>
         <section class="panel rows" aria-labelledby="setWork">
           <h3 id="setWork" data-t="Arbeit und Daten|Work and data"></h3>
-          <button type="button" class="set-row" data-settings="jobs"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg><span><b data-t="Name und Jobs|Name and jobs"></b><small data-t="Stundenlohn und Währung|Hourly pay and currency"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" data-settings="data"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><b data-t="Daten und Export|Data and export"></b><small data-t="Stundenzettel, CSV, Kalender|Timesheet, CSV, calendar"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" data-settings="jobs"><svg class="ic t1" aria-hidden="true"><use href="#i-work"/></svg><span><b data-t="Name und Jobs|Name and jobs"></b><small data-t="Stundenlohn und Währung|Hourly pay and currency"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" data-settings="data"><svg class="ic t3" aria-hidden="true"><use href="#i-chart"/></svg><span><b data-t="Daten und Export|Data and export"></b><small data-t="Stundenzettel, CSV, Kalender|Timesheet, CSV, calendar"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
         </section>
         <section class="panel rows" aria-labelledby="helpTitle">
           <h3 id="helpTitle" data-t="Hilfe und Rechtliches|Help and legal"></h3>
-          <button type="button" class="set-row" data-ask=""><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b data-t="Rondo fragen|Ask Rondo"></b><small data-t="Geprüfte Antworten mit Quelle|Checked answers with their source"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <a class="set-row" href="legal.html#datenschutz"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span><b data-t="Datenschutz und Impressum|Privacy and legal notice"></b></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a>
-          <button type="button" class="set-row" id="topSignOutBtn"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span><b data-t="Abmelden|Sign out"></b></span></button>
+          <button type="button" class="set-row" data-ask=""><svg class="ic t0" aria-hidden="true"><use href="#i-chat"/></svg><span><b data-t="Rondo fragen|Ask Rondo"></b><small data-t="Geprüfte Antworten mit Quelle|Checked answers with their source"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <a class="set-row" href="legal.html#datenschutz"><svg class="ic t5" aria-hidden="true"><use href="#i-info"/></svg><span><b data-t="Datenschutz und Impressum|Privacy and legal notice"></b></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <button type="button" class="set-row" id="topSignOutBtn"><svg class="ic t4" aria-hidden="true"><use href="#i-out"/></svg><span><b data-t="Abmelden|Sign out"></b></span></button>
         </section>
         <footer class="app-foot"><span dir="ltr">© 2026 Uttam Muthukrishnan. Rondo</span></footer>
           </div></section>
@@ -594,10 +596,10 @@
       <section class="stack" data-set="data">
         <p class="small-print">Your shifts are saved to your account and show up on every device you sign in on.</p>
         <div class="rows" translate="no">
-          <button type="button" class="set-row" id="exportCsvBtn"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><b data-t="Schichten dieses Monats|This month's shifts"></b><small data-t="CSV für Excel oder Numbers|CSV for Excel or Numbers"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" id="exportLoansBtn"><svg class="ic" aria-hidden="true"><use href="#i-loans"/></svg><span><b data-t="Kredite und Zahlungen|Loans and payments"></b><small data-t="CSV mit Ihren Zinsen für die Steuererklärung|CSV with your interest for the tax return"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" id="printSheetBtn"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span><b data-t="Stundenzettel|Timesheet"></b><small data-t="Drucken oder als PDF sichern|Print or save as PDF"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <button type="button" class="set-row" id="exportIcsBtn"><svg class="ic" aria-hidden="true"><use href="#i-day"/></svg><span><b data-t="Zahltage für den Kalender|Paydays for the calendar"></b><small data-t="ICS-Datei für Apple, Google und Outlook|ICS file for Apple, Google and Outlook"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="exportCsvBtn"><svg class="ic t1" aria-hidden="true"><use href="#i-chart"/></svg><span><b data-t="Schichten dieses Monats|This month's shifts"></b><small data-t="CSV für Excel oder Numbers|CSV for Excel or Numbers"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="exportLoansBtn"><svg class="ic t0" aria-hidden="true"><use href="#i-loans"/></svg><span><b data-t="Kredite und Zahlungen|Loans and payments"></b><small data-t="CSV mit Ihren Zinsen für die Steuererklärung|CSV with your interest for the tax return"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="printSheetBtn"><svg class="ic t2" aria-hidden="true"><use href="#i-print"/></svg><span><b data-t="Stundenzettel|Timesheet"></b><small data-t="Drucken oder als PDF sichern|Print or save as PDF"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" class="set-row" id="exportIcsBtn"><svg class="ic t3" aria-hidden="true"><use href="#i-day"/></svg><span><b data-t="Zahltage für den Kalender|Paydays for the calendar"></b><small data-t="ICS-Datei für Apple, Google und Outlook|ICS file for Apple, Google and Outlook"></small></span><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></button>
         </div>
       </section>
       <div class="foot" id="settingsFoot"><button class="btn primary" type="submit">Save settings</button></div>
@@ -661,6 +663,6 @@
   <div id="print"></div>
   <script src="assets/supabase.8596965fe9.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec="></script>
   <script src="assets/config.da94d0d33a.js" integrity="sha256-2pTQ0zooZipjqMQRQDcB1AEGEJl51npiMlIbPmsinAo="></script>
-  <script type="module" src="assets/app.56f6161516.js" integrity="sha256-VvYWFRYg/CHfHcOqTIyOrwsfi6BvOcISafBR7v4s9mI="></script>
+  <script type="module" src="assets/app.5f4fcaa2ae.js" integrity="sha256-X0/Koq4iaUfGUV3Ze+1+OApCaydUIapyhCKySbvzsfs="></script>
 </body>
 </html>

@@ -1135,7 +1135,7 @@ function formats(locale) {
 }
 return { writing, formats };
 })();
-const LANG = {"ar":["lang-ar.3e1a2ec445.json","sha256-PhouxEViXuE2VUJVYoAkTS/CnXt3GMVB/0UeZy2oR9A="],"bn":["lang-bn.88029a68a7.json","sha256-iAKaaKdFz3J07pC2/A0ThKcc1elYn+aFzm8UFMlhybo="],"es":["lang-es.6b2b68ca0f.json","sha256-aytoyg8rdXR0+2MDAzUQEeiFdXp12/BbKV/iGcTcEj4="],"fa":["lang-fa.b38ec40685.json","sha256-s47EBoXDNzs9g0YxSpIuJ/Sz7gyR1IEJNiW1+tPtLYc="],"fr":["lang-fr.968a256051.json","sha256-loolYFENyWnnqDNhZ/3VUhmHrBMmaQsnpbxHC30FNas="],"hi":["lang-hi.301f549331.json","sha256-MB9UkzEqYUYqFohqYZDjeKtdkat2OVVa6H1zoZ1qtE0="],"id":["lang-id.afff8eabd6.json","sha256-r/+Oq9aR9ACZCFcaiwCaCVn1cDHdtAIbWw0dLlePUBw="],"it":["lang-it.763b1229bc.json","sha256-djsSKbyt8DgZPPgXyu2OPup9VUuZMarX5iLe4/tr8PE="],"ja":["lang-ja.6da9a1d114.json","sha256-bamh0RR2W+yIhGQ9N6yOBFmkS5PUAfJv1JNhzfRSSus="],"ko":["lang-ko.a691f0bbec.json","sha256-ppHwu+zDqMi0UpNKmBugSAfwxkFMwJo6Ef4BZMlDPMU="],"nl":["lang-nl.bd38350ef5.json","sha256-vTg1DvXdwQcFLSjwOCQ2b/LVX52qLkHrgRAZyx9Oge8="],"pl":["lang-pl.5799589e00.json","sha256-V5lYngB0oqgZaIH73CKN1sV5iwVdEaXQ4PaWyywZUzw="],"pt":["lang-pt.302788f323.json","sha256-MCeI8yOiLek598yhmeXjlUELz/GutUR9SBD1WrI/HS8="],"ru":["lang-ru.b2f10d7ba4.json","sha256-svENe6TNUyKQ7j5ONKJGshdbgA9evUpqz68PfX3qzcA="],"sw":["lang-sw.18f84a83f0.json","sha256-GPhKg/DigH4R/UBRVpa5WHsIRBMzoOhjbmeVdftZRuM="],"ta":["lang-ta.f4a8f63984.json","sha256-9Kj2OYRoe8qTjBBDZNOAzHc++VHx7ACK/pZ0JY//HM4="],"te":["lang-te.342615d0bb.json","sha256-NCYV0LsqW0A1kxUmuU+5ojFgGFM6jeyLAWTMcdCR4Fg="],"th":["lang-th.1345469047.json","sha256-E0VGkEfEk4M4yLUUigAyAoXAjfV2qlsICVQwTjTPLik="],"tr":["lang-tr.8c2f221adf.json","sha256-jC8iGt9u+uMngLVBIc8m7ihY3MLplbBFoOZCG36dm1M="],"uk":["lang-uk.86d85e1273.json","sha256-htheEnPRLulcyOddbo+wM3/QWY7dOOYZUj2JrYJhWdY="],"ur":["lang-ur.fc3cff2441.json","sha256-/Dz/JEF0d4FavB3RODF5uFPWXub3jWp8oobbS127wk0="],"vi":["lang-vi.640514dce2.json","sha256-ZAUU3OKJelaC9XNCwYnpTmfUhlnXEyXR4SyX2XtX2Og="],"zh":["lang-zh.bbfe94d3b6.json","sha256-u/6U07ZLrdsnzg919+eBT2pH/Wc3mUjr5C+BIJo0GV8="]};
+const LANG = {"ar":["lang-ar.5fafb113da.json","sha256-X6+xE9rCNhvAI/pOw4kD/ldxaVrV8xj8sSVjvJ8xwQ4="],"bn":["lang-bn.d42143dd07.json","sha256-1CFD3QceiUJ87Hq42SfLvOkgCVC7oo5GRmofq08eDlo="],"es":["lang-es.93db90106e.json","sha256-k9uQEG7KaWF78UvxHRMhvU/94NcpYcdcM+X+GheNpdA="],"fa":["lang-fa.9a5acc34fb.json","sha256-mlrMNPtF7lkaNO2VAnXKeq5o9Smx3SFpP2EZeDvaCMg="],"fr":["lang-fr.0ae33067d4.json","sha256-CuMwZ9Qpq0bV2Y1/SAvkwWsAtL2QNp4fBvo2ItAVZ3s="],"hi":["lang-hi.9e100b99da.json","sha256-nhALmdrz1wUfFlH8fsSvEd5qYJFtuexupMEGVkhuB4A="],"id":["lang-id.b1a766c266.json","sha256-sadmwmbWeGRB8VWXbhfpjrV1mUD3aJdpO8XmRZit3N8="],"it":["lang-it.62a1f58595.json","sha256-YqH1hZV7rG7erqCmol0XuJ07Qa8YMA4ZU+2xBdZWdME="],"ja":["lang-ja.24ab94ce68.json","sha256-JKuUzmihjxMvTRKfpFrtsdID/pcvg8bUKcbrQ10Dwd8="],"ko":["lang-ko.941f40f372.json","sha256-lB9A83L1I4YlaRAOUBPvrZ5Sov9C+mTwwEbK3ATVs8s="],"nl":["lang-nl.2f4313a59e.json","sha256-L0MTpZ7NidtYMNpg711rTuc19Rlc6TM/wNFj8HODedo="],"pl":["lang-pl.9a3c89f7e1.json","sha256-mjyJ9+FtdyvrzXpUFWdSciQHelOMOqM5cVIoJQKoxh8="],"pt":["lang-pt.c1f206c743.json","sha256-wfIGx0M5zjN7zYFSB4f0ktGz7ofybYiOSCNm1HjEwQ4="],"ru":["lang-ru.66115944db.json","sha256-ZhFZRNtGJ/uYtLA02iXcj5X+nyCzcGf8rO8ZwVz2FxA="],"sw":["lang-sw.52eb71b39b.json","sha256-Uutxs5uLCpOKtG+Pt5lGtl1T9chusVKSssTAQrd0mCQ="],"ta":["lang-ta.edcd67219c.json","sha256-7c1nIZzYxsPea21OSfTZDdh+qQGPJjjfBwW2HWA5CtU="],"te":["lang-te.936cc39958.json","sha256-k2zDmVjvXmGc+HvdjisOhFCmlXoBj4f02lELLe/QAc4="],"th":["lang-th.07b8485c31.json","sha256-B7hIXDHv+hqbfSI5e4dT0eVcZnVVHu6EbsKh0/UIpf0="],"tr":["lang-tr.db4d0c0164.json","sha256-200MAWQhpNuOTeVzp/w4MxFVxswDIgoX+HuB9jkb28Q="],"uk":["lang-uk.9f5b135c27.json","sha256-n1sTXCcHXe4aJPqeHCzqNi9vkE3Ev63y+9rOu7kekxA="],"ur":["lang-ur.bebd74c310.json","sha256-vr10wxBNys9MMM8t5nG0NfWxkFu82CnafEv55miiJ7s="],"vi":["lang-vi.8d608d21d6.json","sha256-jWCNIdb9oL6cmlICNa6lyYODYJN8Mc9juOJ8eDjJujY="],"zh":["lang-zh.f92486d54f.json","sha256-+SSG1U+vyHXosIJKRTEmy5SIDgqT50BYuKZnjGK/y8A="]};
 /* src/core/lang.js */
 const m6 = await (async () => {
 const { best, LANGUAGES } = m4;
@@ -3064,7 +3064,17 @@ const { plugin } = m3;
 const calmQuery = matchMedia("(prefers-reduced-motion: reduce)");
 const calm = () => calmQuery.matches;
 const OUT = "cubic-bezier(.22, 1, .36, 1)";
-const SPRING = "cubic-bezier(.34, 1.56, .64, 1)";
+/** The way a window glides on a phone: quick to answer, long to come to rest. */
+const GLIDE = "cubic-bezier(.32, .72, 0, 1)";
+/** A real spring, a little past its goal (5 in 100) and back, instead of a curve that only looks like one. */
+const SPRING = (() => {
+  const damp = 0.69,
+    fast = 9.5,
+    turn = fast * Math.sqrt(1 - damp * damp),
+    at = (x) => 1 - Math.exp(-damp * fast * x) * (Math.cos(turn * x) + ((damp * fast) / turn) * Math.sin(turn * x)),
+    curve = `linear(${Array.from({ length: 33 }, (_, i) => (i === 32 ? 1 : at(i / 32).toFixed(4))).join(", ")})`;
+  return window.CSS && CSS.supports("transition-timing-function", curve) ? curve : "cubic-bezier(.3, 1.3, .5, 1)";
+})();
 
 function play(el, frames, opts = {}) {
   if (!el || !el.animate || calm() || document.hidden) return null;
@@ -3072,7 +3082,7 @@ function play(el, frames, opts = {}) {
 }
 
 // Let items come in one after another. Long lists stop at 14, so the last one never keeps you waiting.
-function stagger(items, { x = 0, y = 14, step = 35, delay = 0, duration = 460 } = {}) {
+function stagger(items, { x = 0, y = 14, step = 28, delay = 0, duration = 460 } = {}) {
   [...items].slice(0, 14).forEach((el, i) =>
     play(
       el,
@@ -3207,6 +3217,33 @@ function rollText(el, text) {
   el._roll = text;
   el.setAttribute("aria-label", text);
 }
+/** Words that arrive letter by letter, as one wave. Scripts whose letters hang together, such as Arabic or Hindi, come word by word.
+    Afterwards it is plain text again. */
+function letters(e, delay = 0) {
+  const text = e && e.textContent;
+  if (!text || calm() || document.hidden || !e.animate || e.querySelector("*")) return;
+  const joined = /[\u0590-\u0dff\u0e00-\u0fff]/.test(text),
+    all = (joined ? text.split(/(\s+)/) : [...text]).map((c) => {
+      const s = document.createElement(/^\s+$/.test(c) ? "i" : "span");
+      s.className = "lt";
+      s.textContent = c;
+      return s;
+    });
+  e.replaceChildren(...all);
+  const step = Math.min(26, 420 / all.length),
+    waves = all.map((s, i) =>
+      s.animate(
+        [
+          { opacity: 0, transform: "translateY(0.7em) rotateX(-80deg)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 460, delay: delay + i * step, easing: SPRING, fill: "backwards" },
+      ),
+    );
+  Promise.allSettled(waves.map((w) => w.finished)).then(() => {
+    if (e.firstChild === all[0]) e.textContent = e.textContent; // it may say something else by now
+  });
+}
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const intLabel = (n) => String(Math.round(n));
 
@@ -3275,12 +3312,261 @@ function scramble(el, text) {
   el._s = text;
   el.textContent = text;
 }
-return { calm, OUT, SPRING, play, stagger, shake, burst, buzz, hideSplash, rollText, intLabel, countTo, setText, scramble };
+return { calm, OUT, GLIDE, SPRING, play, stagger, shake, burst, buzz, hideSplash, rollText, letters, intLabel, countTo, setText, scramble };
+})();
+/* src/core/later.js */
+const m14 = (() => {
+const LAST = 9;
+const waiting = new Map();
+let booked = 0;
+
+const pause = window.requestIdleCallback
+  ? (run) => requestIdleCallback(run, { timeout: 1500 })
+  : (run) => setTimeout(() => run({ timeRemaining: () => 0 }), 80);
+
+function next() {
+  let key = null,
+    least = Infinity;
+  for (const [k, x] of waiting)
+    if (x.rank < least) {
+      least = x.rank;
+      key = k;
+    }
+  const { run } = waiting.get(key);
+  waiting.delete(key);
+  run();
+}
+
+let until = 0;
+/** Something is about to move. The work that can wait does so until it has come to rest. */
+const quiet = (ms) => {
+  until = performance.now() + ms;
+};
+
+function work(pauseNow) {
+  const rest = until - performance.now();
+  if (rest > 0) {
+    booked = setTimeout(() => {
+      booked = 0;
+      book();
+    }, rest);
+    return;
+  }
+  booked = 0;
+  do if (waiting.size) next();
+  while (waiting.size && pauseNow.timeRemaining() > 12);
+  if (waiting.size) book();
+}
+const book = () => {
+  if (!booked) booked = pause(work) || 1;
+};
+
+/** Does it in the next pause. Asked twice under one name, it is done once. A higher rank waits longer. */
+function later(name, run, rank = 0) {
+  waiting.set(name, { run, rank });
+  book();
+}
+/** Not needed any more. */
+const never = (name) => waiting.delete(name);
+/** Everything that is still waiting to be drawn, now. What has the last rank is only for a moment of rest. */
+function flush() {
+  while ([...waiting.values()].some((x) => x.rank < LAST)) next();
+}
+return { LAST, quiet, later, never, flush };
+})();
+/* src/core/enter.js */
+const m15 = (() => {
+const { rtl } = m6;
+const { quiet } = m14;
+const { calm, GLIDE, play, SPRING } = m13;
+
+// Tools that run from left to right may lie inside a page that runs from right to left
+const mirrored = (e) => rtl && !e.closest('[dir="ltr"]');
+const from = (transform, more) => [
+  { opacity: 0, transform, ...more },
+  { opacity: 1, transform: "none", ...more },
+];
+const grow = (side, e) => {
+  const transformOrigin = mirrored(e) ? "100% 50%" : "0 50%"; // where the bar begins
+  return [
+    { transform: "scaleX(0)", transformOrigin },
+    { transform: "none", transformOrigin },
+  ];
+};
+const wide = matchMedia("(min-width: 901px)"); // there the groups of coins lie on cards of their own (styles/board.css)
+/* `side` is not zero when a page or a step comes from the right or the left. Then the large parts come from there as well. */
+const KINDS = [
+  // the card with the coin turns up from below, like a page that is opened
+  [".purse", () => from("perspective(900px) translateY(24px) rotateX(-24deg) scale(.96)"), 640, GLIDE],
+  [".purse-in > *", () => from("translateY(16px)"), 520, GLIDE],
+  // coins pop up with their name and sum, with a little spring
+  [".who, .svc", () => from("translateY(12px) scale(.7)"), 520, SPRING],
+  [".svc-week i", () => [{ transform: "scaleY(0)" }, { transform: "scaleY(var(--at))" }], 620, SPRING],
+  [".face.big, .okay", () => from("scale(.6)"), 520, SPRING],
+  [".set-row > .ic:first-child, .line .li, .line .face, .steps2 .ic", () => from("scale(.5) rotate(-24deg)"), 520, SPRING],
+  [".day.worked, .day.today", () => from("scale(.7)"), 460, SPRING],
+  [".count, .tag1", () => from("scale(.4)"), 460, SPRING],
+  // bars fill up, drawings are drawn
+  [
+    ".flow-bar i, .cap-bar, .left-bar, .goal-bar, .meter, .bar-line, .cover, .rw-days, .prog, .spend-budget .meter, .sal-bar",
+    grow,
+    760,
+    GLIDE,
+  ],
+  [
+    ".days-plot svg, .fore-chart svg, .plan-plot svg",
+    (side, e) => [
+      { clipPath: mirrored(e) ? "inset(-20% 0 -20% 100%)" : "inset(-20% 100% -20% 0)" },
+      { clipPath: "inset(-20% -5% -20% -5%)" },
+    ],
+    900,
+    GLIDE,
+  ],
+  [".promo .art, .empty-box .art", () => from("scale(.7) rotate(-12deg)"), 700, SPRING],
+  // buttons and small choices
+  [
+    ".btn, .pill, .chip, .glass-pill, .eye1, .keys button, .quick-sums button, .switch2, .find",
+    () => from("scale(.92)"),
+    420,
+    SPRING,
+  ],
+  [
+    ".part-head, .sec-head, .log-head, .month-head, .whose, .hello",
+    (side) => from(`translateX(${(side || -1) * 14}px)`),
+    440,
+    GLIDE,
+  ],
+  // rows
+  [
+    ".line, .set-row, .payday, .shift, .limit-list > li, .inv-list > li, .cat-list > li, .spend-list > li, .cal-week, .cal-days, .rows1 > div, .left-rows > *, .facts > *, .me-nums > div, .log1 > li, .steps2 > li, .bub, .track li, .bubble, .stat, .bar",
+    () => from("translateY(14px)"),
+    460,
+    GLIDE,
+  ],
+  // cards, and whatever else lies in a window
+  [
+    ".panel, .part, .next-pay, .promo, .drag-tip, .calc1, .next1, .app-foot",
+    (side) => from(side ? `translateX(${side * 34}px)` : "translateY(26px) scale(.98)"),
+    520,
+    GLIDE,
+  ],
+  [
+    ".win-body > :not(.foot, form), .step > :not(.foot), form.win-body > :not(.foot)",
+    (side) => from(side ? `translateX(${side * 26}px)` : "translateY(16px)"),
+    460,
+    GLIDE,
+  ],
+];
+const REST = ".panel > *, .panel > form > *, .sal-net > *, .code-form > *"; // in a card: whatever has nothing in it that moves already
+const MOST = 48, // more would come in unseen
+  SPAN = 220, // from the first to the last, in milliseconds
+  AHEAD = 60; // the first ones are on their way already in the first picture, so the page is never empty
+
+/** What lies further down waits here until it comes into sight, once. */
+const waits = new WeakMap(),
+  shown = new WeakSet();
+let until = 0;
+/** Ends when everything has come in. */
+const settled = () => new Promise((done) => setTimeout(done, Math.max(0, until - performance.now())));
+
+function wait(box, below) {
+  const before = waits.get(box);
+  if (before) before.disconnect();
+  if (!below.size || !window.IntersectionObserver) return;
+  const eye = new IntersectionObserver(
+    (l) => {
+      let n = 0;
+      for (const x of l) {
+        if (!x.isIntersecting) continue;
+        const e = x.target,
+          [, frames, duration, easing] = below.get(e);
+        eye.unobserve(e);
+        if (shown.has(e)) continue;
+        shown.add(e);
+        // somebody who scrolls fast is already past it: then it is simply there
+        if (x.rootBounds && x.boundingClientRect.top < x.rootBounds.bottom - 160) continue;
+        play(e, frames(0, e), { duration, easing, delay: Math.min(n++ * 22, 160), fill: "backwards" });
+      }
+    },
+    { root: box, rootMargin: "0px 0px 24px 0px" },
+  );
+  waits.set(box, eye);
+  below.forEach((_, e) => eye.observe(e));
+}
+
+/** Lets everything come in that can be seen in a page, in a window or in a part of one. */
+function enter(box, side = 0) {
+  if (!box || calm() || document.hidden) return;
+  const frame = box.closest(".sub, .page, .win-body") || box, // what scrolls
+    view = frame.getBoundingClientRect(),
+    taken = new Set(),
+    around = new Set(),
+    now = [],
+    below = new Map();
+  if (!view.width) return;
+  until = performance.now() + 900;
+  quiet(900);
+  // first look at everything, then move it: so the browser works out the page only once
+  for (const kind of [...KINDS, [REST, () => from("translateY(12px)"), 420, GLIDE]])
+    for (const e of box.querySelectorAll(kind[0])) {
+      if (taken.has(e) || (kind[0] === REST && around.has(e))) continue;
+      taken.add(e);
+      for (let up = e.parentNode; up !== box && !around.has(up); up = up.parentNode) around.add(up);
+      if (e.matches(".who *, .svc *") || (!wide.matches && e.matches(".part"))) continue; // it comes with its coin
+      const r = e.getBoundingClientRect();
+      if (!r.width || r.bottom < view.top || r.left > view.right || r.right < view.left) continue;
+      if (r.top > view.bottom) below.set(e, kind);
+      else now.push([e, kind, r]);
+    }
+  now.sort((a, b) => a[2].top - b[2].top);
+  for (const [e, [, frames, duration, easing], r] of now.slice(0, MOST)) {
+    shown.add(e);
+    const down = Math.max(0, r.top - view.top) / view.height,
+      across = Math.max(0, r.left - view.left) / view.width;
+    play(e, frames(side, e), {
+      duration,
+      easing,
+      delay: Math.round(down * (frame.matches(".win-body") ? SPAN / 2 : SPAN) + (rtl ? 1 - across : across) * 60) - AHEAD,
+      fill: "backwards",
+    });
+  }
+  wait(frame, below);
+}
+
+/** Draws a part of a page again. A sum that has changed rolls in, and a coin that wasn't there before pops up. */
+function redraw(box, draw) {
+  const read = () => new Map([...box.querySelectorAll("[data-key]")].map((e) => [e.dataset.key, e])),
+    was = new Map([...read()].map(([k, e]) => [k, e.textContent]));
+  draw();
+  if (!was.size || calm() || document.hidden) return;
+  read().forEach((e, k) => {
+    if (!was.has(k)) play(e, from("scale(.6)"), { duration: 520, easing: SPRING });
+    else if (was.get(k) !== e.textContent) {
+      play(e.querySelector(".line-r, .amount") || e, from("translateY(70%)"), { duration: 420, easing: GLIDE });
+    }
+  });
+}
+
+// What was folded comes in when it is unfolded.
+document.addEventListener(
+  "toggle",
+  (e) => {
+    if (e.target.localName !== "details" || !e.target.open) return;
+    [...e.target.children]
+      .slice(1)
+      .forEach((x, i) => play(x, from("translateY(-8px)"), { duration: 320, delay: i * 30, fill: "backwards", easing: GLIDE }));
+  },
+  true,
+);
+return { settled, enter, redraw };
 })();
 /* src/core/windows.js */
-const m14 = (() => {
+const m16 = (() => {
 const { $, el } = m12;
-const { buzz } = m13;
+const { enter } = m15;
+const { rtl } = m6;
+const { quiet } = m14;
+const { buzz, calm } = m13;
 
 /** The buttons at the bottom of a window. The main one comes first. */
 const foot = (...buttons) => el("div", "foot", ...buttons);
@@ -3291,32 +3577,60 @@ function windowOf(id, onClose) {
     body = $(".win-body", dialog),
     title = $("h3", dialog),
     arrow = $(".win-back", dialog);
-  let goBack = null;
+  let goBack = null,
+    gone = 0,
+    side = 1; // the next step comes from where the text goes on, the one before from the other side
   const back = (run) => {
     goBack = run || null;
     arrow.hidden = !run;
   };
   arrow.addEventListener("click", () => {
+    side = -1;
     if (goBack) goBack();
+    side = 1;
   });
+  const empty = () => {
+    clearTimeout(gone);
+    gone = 0;
+    if (dialog.open) return;
+    back(null);
+    body.replaceChildren();
+  };
   const show = (name, ...kids) => {
+    const step = dialog.open && !gone,
+      was = body.querySelector(".prog"),
+      same = title.textContent === name && !was; // only drawn again, because something in it has changed
+    clearTimeout(gone);
+    gone = 0;
     back(null);
     title.textContent = name;
     body.replaceChildren(...kids.flat().filter(Boolean));
     if (!dialog.open) dialog.showModal();
     body.scrollTop = 0;
     title.focus({ preventScroll: true });
+    if (step && !same) enter(body, rtl ? -side : side);
   };
   dialog.addEventListener("close", () => {
     if (dialog.open) return; // it may have been opened again already
-    back(null);
-    body.replaceChildren();
+    // The contents stay until the window has slid away. Without them it would collapse on the way.
+    clearTimeout(gone);
+    quiet(500);
+    if (calm()) empty();
+    else gone = setTimeout(empty, 460);
     if (onClose) onClose();
   });
   return { dialog, body, show, back };
 }
 
 document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+
+// Whatever window opens, its contents come in with it.
+// This runs right after the lines that opened it, so by then it is filled.
+new MutationObserver((l) => {
+  for (const { target: d, oldValue } of l)
+    if (d.localName === "dialog" && d.open && oldValue === null && d.classList.contains("sheet")) enter($(".win-body", d));
+  document.documentElement.classList.toggle("windowed", !!document.querySelector("dialog[open]"));
+}).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"], attributeOldValue: true });
 
 // Tap the dimmed area around a window to close it. Not the lock, and not while a payment is being approved.
 document.querySelectorAll("dialog:not([data-firm])").forEach((d) =>
@@ -3365,7 +3679,7 @@ document.querySelectorAll(".sheet:not([data-firm])").forEach((d) => {
 return { foot, windowOf };
 })();
 /* src/features/shell/demo-banner.js */
-const m15 = (() => {
+const m17 = (() => {
 const { $, el } = m12;
 const { t } = m6;
 const { DEMO, SHOWCASE } = m7;
@@ -3384,7 +3698,7 @@ if (DEMO && !SHOWCASE) {
 }
 })();
 /* src/data/state.js */
-const m16 = (() => {
+const m18 = (() => {
 const { recoveryLink } = m3;
 const { DEMO } = m7;
 
@@ -3414,7 +3728,7 @@ const profileName = () => (state.settings && state.settings.name) || "";
 return { state, userId, signedIn, currency, profileName };
 })();
 /* src/data/vault.js */
-const m17 = (() => {
+const m19 = (() => {
 const ROUNDS = 600000;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -3821,7 +4135,7 @@ function pretend(start = {}) {
 return { works, canPasskey, pack, unpack, box, pretend };
 })();
 /* src/core/bus.js */
-const m18 = (() => {
+const m20 = (() => {
 const listeners = new Map();
 
 function on(name, run) {
@@ -3835,10 +4149,10 @@ const emit = (name, ...details) => Promise.all([...(listeners.get(name) || [])].
 return { on, emit };
 })();
 /* src/data/store.js */
-const m19 = (() => {
-const { emit } = m18;
+const m21 = (() => {
+const { emit } = m20;
 const { DEMO } = m7;
-const vault = m17;
+const vault = m19;
 
 // Rondo's data on this device has its own names, so it never touches what another app at the same address keeps there.
 const NS = "rondo";
@@ -3956,11 +4270,11 @@ async function destroySafe() {
 return { NS, store, closeSafe, openSafe, destroySafe };
 })();
 /* src/data/client.js */
-const m20 = (() => {
+const m22 = (() => {
 const { cfg } = m3;
 const { DEMO } = m7;
-const { state } = m16;
-const { NS } = m19;
+const { state } = m18;
+const { NS } = m21;
 
 const configured = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && !/YOUR-/.test(cfg.supabaseUrl + cfg.supabaseAnonKey));
 const loaded = () => !!globalThis.supabase;
@@ -4011,9 +4325,9 @@ function live(run) {
 return { configured, loaded, connect, savedSession, accessToken, rpc, live };
 })();
 /* src/data/requests.js */
-const m21 = (() => {
+const m23 = (() => {
 const { API, cfg } = m3;
-const { accessToken } = m20;
+const { accessToken } = m22;
 
 /** Our own tables with rates and rules. */
 async function openData(path) {
@@ -4067,15 +4381,15 @@ async function askMollie(body) {
 return { openData, leaks, approval, askAI, askMollie };
 })();
 /* src/data/identity.js */
-const m22 = (() => {
+const m24 = (() => {
 const { cfg, isIOS, plugin } = m3;
 const { en, t } = m6;
 const { stepOf } = m1;
-const { rpc } = m20;
+const { rpc } = m22;
 const { DEMO } = m7;
-const { approval } = m21;
-const { state } = m16;
-const { store } = m19;
+const { approval } = m23;
+const { state } = m18;
+const { store } = m21;
 
 /** In the demo there is no security chip. features/shell/demo-phone.js shows something like the phone's own question instead. */
 const stand = { ask: null };
@@ -4304,12 +4618,12 @@ const forget = () => store.del(KEY());
 return { stand, device, NAME, WITH, SIGN, lockOn, signer, canSign, supported, verify, approve, setUp, lockTo, forget };
 })();
 /* src/features/shell/demo-phone.js */
-const m23 = (() => {
+const m25 = (() => {
 const { $, attr, btn, el, svg: sv } = m12;
 const { t } = m6;
 const { calm, play, shake, SPRING } = m13;
 const { DEMO } = m7;
-const { device, NAME, SIGN, stand } = m22;
+const { device, NAME, SIGN, stand } = m24;
 
 const box = $("#phoneAsk"),
   later = (ms) => new Promise((r) => setTimeout(r, calm() ? 20 : ms)),
@@ -4394,7 +4708,7 @@ if (DEMO) {
 }
 })();
 /* src/features/auth/password-fields.js */
-const m24 = (() => {
+const m26 = (() => {
 // Show / hide on every password field, so people can check what they typed.
 document.querySelectorAll('input[type="password"]').forEach((inp) => {
   const btn = document.createElement("button");
@@ -4425,7 +4739,7 @@ document.querySelectorAll('input[type="password"]').forEach((inp) => {
 });
 })();
 /* src/core/toast.js */
-const m25 = (() => {
+const m27 = (() => {
 const { $ } = m12;
 
 let toastT;
@@ -4441,6 +4755,12 @@ function hideToast() {
 
 // action: { label, run }, for example Undo. Longer messages stay up longer, so there's time to read them.
 function toast(msg, action = null) {
+  const stage = $(".stage[open]");
+  if (stage) {
+    // a payment is being confirmed: nothing lies over it, and the message comes right afterwards
+    stage.addEventListener("close", () => toast(msg, action), { once: true });
+    return;
+  }
   const t = $("#toast"),
     btn = $("#toastBtn");
   hideToast();
@@ -4465,9 +4785,9 @@ $("#toastBtn").addEventListener("click", () => {
 return { hideToast, toast };
 })();
 /* src/data/second-step.js */
-const m26 = (() => {
-const { emit } = m18;
-const { state } = m16;
+const m28 = (() => {
+const { emit } = m20;
+const { state } = m18;
 
 async function aal() {
   try {
@@ -4500,7 +4820,7 @@ async function secondStepPending() {
 return { needsMfa, verifiedTotp, secondStepPending };
 })();
 /* src/features/auth/messages.js */
-const m27 = (() => {
+const m29 = (() => {
 function friendlyAuthError(err) {
   const m = (err && err.message) || "";
   if (/totp|mfa|factor|challenge/i.test(m))
@@ -4525,10 +4845,10 @@ function friendlyAuthError(err) {
 return { friendlyAuthError };
 })();
 /* src/features/auth/forms.js */
-const m28 = (() => {
+const m30 = (() => {
 const { $ } = m12;
 const { shake } = m13;
-const { friendlyAuthError } = m27;
+const { friendlyAuthError } = m29;
 
 async function withBusy(form, label, fn) {
   const btn = $("button[type=submit]", form),
@@ -4577,11 +4897,11 @@ async function busyButton(btn, label, fn) {
 return { withBusy, fail, busyButton };
 })();
 /* src/features/auth/passwords.js */
-const m29 = (() => {
+const m31 = (() => {
 const { $, el } = m12;
 const { locale } = m6;
-const { leaks } = m21;
-const { fail } = m28;
+const { leaks } = m23;
+const { fail } = m30;
 
 // The app checks these too, so you get a clear message before anything is sent.
 // (Set the same minimum in Supabase: see the README.)
@@ -4661,7 +4981,7 @@ const resetMeters = () => meters.forEach((u) => u());
 return { checkNewPassword, resetMeters };
 })();
 /* src/core/format.js */
-const m30 = (() => {
+const m32 = (() => {
 const { locale } = m6;
 const { formats } = m5;
 
@@ -4704,7 +5024,7 @@ const isoDate = (s) => {
 return { CURRENCIES, fmtNum, fmtDate, startOfMonth, pad, ymd, hm, parseYmd, rawHours, durationLabel, ord, isoDate };
 })();
 /* src/features/auth/state.js */
-const m31 = (() => {
+const m33 = (() => {
 const signIn = {
   next: null, // what to do once the code from the authenticator app is accepted
   own: false, // true while this device itself is signing in
@@ -4712,15 +5032,15 @@ const signIn = {
 return { signIn };
 })();
 /* src/features/auth/screens.js */
-const m32 = (() => {
-const { emit } = m18;
+const m34 = (() => {
+const { emit } = m20;
 const { $ } = m12;
 const { IS_APP, isIOS } = m3;
-const { CURRENCIES } = m30;
+const { CURRENCIES } = m32;
 const { hideSplash, stagger } = m13;
-const { state } = m16;
-const { resetMeters } = m29;
-const { signIn } = m31;
+const { state } = m18;
+const { resetMeters } = m31;
+const { signIn } = m33;
 
 const SCREENS = [
   "notConfigured",
@@ -4824,9 +5144,9 @@ document.querySelectorAll("[data-show]").forEach((b) =>
 return { fillCurrencies, guessCurrency, showScreen };
 })();
 /* src/data/cache.js */
-const m33 = (() => {
-const { state } = m16;
-const { store } = m19;
+const m35 = (() => {
+const { state } = m18;
+const { store } = m21;
 
 const cacheKey = () => `rondo.cache.${state.user.id}`;
 const outboxKey = () => `rondo.outbox.${state.user.id}`;
@@ -4841,9 +5161,9 @@ const saveFailed = () => store.set(failedKey(), { ops: state.failed, reason: sta
 return { cacheKey, outboxKey, taxKey, salaryKey, goalKey, breakKey, saveCache, saveOutbox, failedKey, saveFailed };
 })();
 /* src/data/jobs.js */
-const m34 = (() => {
-const { state } = m16;
-const { store } = m19;
+const m36 = (() => {
+const { state } = m18;
+const { store } = m21;
 
 // Twelve colours, ordered so that neighbours stay apart on the light and the dark theme, also for colour-blind people.
 // Mid-tones that stand out (3:1 or more) on both the light and the dark background.
@@ -4880,9 +5200,9 @@ const hasJob = () => activeJobs().length > 0;
 return { JOB_COLORS, jobColor, jobById, activeJobs, lastJobKey, defaultJobId, settingsPatch, mergeSettings, hasJob };
 })();
 /* src/data/rows.js */
-const m35 = (() => {
-const { jobById } = m34;
-const { state } = m16;
+const m37 = (() => {
+const { jobById } = m36;
+const { state } = m18;
 
 const toRow = (s) => ({
   id: s.id,
@@ -4949,13 +5269,13 @@ const jobFromRow = (r) =>
 return { toRow, fromRow, payColumns, jobToRow, jobFromRow };
 })();
 /* src/data/outbox.js */
-const m36 = (() => {
-const { emit } = m18;
-const { saveCache, saveFailed, saveOutbox } = m33;
-const { mergeSettings } = m34;
-const { fromRow, jobFromRow } = m35;
-const { secondStepPending } = m26;
-const { state } = m16;
+const m38 = (() => {
+const { emit } = m20;
+const { saveCache, saveFailed, saveOutbox } = m35;
+const { mergeSettings } = m36;
+const { fromRow, jobFromRow } = m37;
+const { secondStepPending } = m28;
+const { state } = m18;
 
 let flushing = false;
 const opKey = (op) =>
@@ -5108,14 +5428,14 @@ function stopRetrying() {
 return { applyLocal, queue, isRetryable, flush, stopRetrying };
 })();
 /* src/data/sync.js */
-const m37 = (() => {
-const { emit, on } = m18;
-const { saveCache } = m33;
-const { jobById, mergeSettings, settingsPatch } = m34;
-const { applyLocal, isRetryable, queue } = m36;
-const { fromRow, jobFromRow } = m35;
-const { secondStepPending } = m26;
-const { state } = m16;
+const m39 = (() => {
+const { emit, on } = m20;
+const { saveCache } = m35;
+const { jobById, mergeSettings, settingsPatch } = m36;
+const { applyLocal, isRetryable, queue } = m38;
+const { fromRow, jobFromRow } = m37;
+const { secondStepPending } = m28;
+const { state } = m18;
 
 const PAGE = 1000; // Supabase returns at most 1000 rows per request
 
@@ -5236,13 +5556,13 @@ on("reload", refresh);
 return { refresh, subscribe };
 })();
 /* src/features/auth/two-step.js */
-const m38 = (() => {
+const m40 = (() => {
 const { $ } = m12;
-const { verifiedTotp } = m26;
-const { state } = m16;
-const { fail, withBusy } = m28;
-const { showScreen } = m32;
-const { signIn } = m31;
+const { verifiedTotp } = m28;
+const { state } = m18;
+const { fail, withBusy } = m30;
+const { showScreen } = m34;
+const { signIn } = m33;
 
 let mfaFails = 0;
 let mfaWaitUntil = 0;
@@ -5307,101 +5627,84 @@ $("#mfaCancel").addEventListener("click", async () => {
 });
 return { verifyTotp, showMfa };
 })();
-/* src/core/later.js */
-const m39 = (() => {
-const waiting = new Map();
-let booked = 0;
-
-const pause = window.requestIdleCallback
-  ? (run) => requestIdleCallback(run, { timeout: 1500 })
-  : (run) => setTimeout(() => run({ timeRemaining: () => 0 }), 80);
-
-function next() {
-  let key = null,
-    least = Infinity;
-  for (const [k, x] of waiting)
-    if (x.rank < least) {
-      least = x.rank;
-      key = k;
-    }
-  const { run } = waiting.get(key);
-  waiting.delete(key);
-  run();
-}
-
-function work(pauseNow) {
-  booked = 0;
-  do if (waiting.size) next();
-  while (waiting.size && pauseNow.timeRemaining() > 12);
-  if (waiting.size) book();
-}
-const book = () => {
-  if (!booked) booked = pause(work) || 1;
-};
-
-/** Does it in the next pause. Asked twice under one name, it is done once. A higher rank waits longer. */
-function later(name, run, rank = 0) {
-  waiting.set(name, { run, rank });
-  book();
-}
-/** Not needed any more. */
-const never = (name) => waiting.delete(name);
-/** Everything that is still waiting, now. */
-function flush() {
-  while (waiting.size) next();
-}
-return { later, never, flush };
-})();
 /* src/features/shell/pages.js */
-const m40 = (() => {
+const m41 = (() => {
+const { on } = m20;
 const { $ } = m12;
+const { enter } = m15;
 const { rtl, t } = m6;
-const { flush, later } = m39;
+const { flush, LAST, later, quiet } = m14;
+const { GLIDE, letters, play } = m13;
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const seen = new Set();
 const TITLES = { home: "Rondo", loans: t("Leihen", "Loans"), work: t("Arbeit", "Work"), me: t("Ich", "Me") };
 
-/* While a window is open, the pages beside this one rest. The browser then has less than half the work to open and close it.
-   They wake up a moment after it has closed, or at once when somebody moves on. */
+/* Only the page you see is awake. The others are asleep: the browser doesn't lay them out, nobody can get into them, and so
+   everything that happens on this one is a fraction of the work. A swipe wakes the two beside it, a tap the one it leads to. */
 const app = $("#app");
-let waking = 0;
-const doze = (on) => {
-  clearTimeout(waking);
-  app.classList.toggle("resting", on);
+const wake = (p) => {
+  p.inert = false;
+  p.classList.add("awake");
 };
-const dialog = (e) => e.target.localName === "dialog";
-document.addEventListener("beforetoggle", (e) => dialog(e) && e.newState === "open" && doze(true), true);
-document.addEventListener(
-  "close",
-  (e) => {
-    if (!dialog(e) || document.querySelector("dialog[open]")) return;
-    clearTimeout(waking);
-    waking = setTimeout(doze, 600, false);
-  },
-  true,
-);
+const sleep = (p) => {
+  p.classList.remove("awake");
+  p.inert = true;
+};
 
 // In a language that runs from right to left the pages lie to the left, and the browser counts their place below zero.
 const way = rtl ? -1 : 1;
 
-/** A row of pages with a row of buttons. `mark` is the marker that slides along the buttons. A tap calls `aimed` at once,
-    `settled` follows when the page has arrived. */
+/** What scrolls on a page: the page itself, or the one of its own pages that shows. */
+const inner = (p) => $(".subpager > .awake", p) || p;
+const met = new WeakSet();
+/** Everything on a page comes in. By hand each time you tap your way there, with a swipe only the first time. */
+function come(p, side) {
+  met.add(inner(p));
+  enter(inner(p), side);
+}
+
+/** The marker stretches from one button to the next and draws itself together again there. */
+function slide(mark, a, b) {
+  const x = Math.min(a.x, b.x),
+    w = Math.max(a.x + a.w, b.x + b.w) - x,
+    at = (l, width) => ({ transform: `translate(${l}px, ${b.y}px) scaleX(${width / b.w})`, transformOrigin: "0 0" });
+  play(mark, [at(a.x, a.w), { ...at(x + w * 0.12, w * 0.76), offset: 0.38 }, at(b.x, b.w)], { duration: 460, easing: GLIDE });
+}
+
+/** A row of pages with a row of buttons. `mark` is the marker that slides along the buttons, `aimed` hears which page it is
+    now, and then `settled`. */
 function strip(box, pages, buttons, mark, settled, aimed = () => {}) {
   let now = 0,
-    goal = -1, // the page somebody tapped, while it is still on its way
+    lit = -1, // the button that is lit
     wait = 0,
     rest = 0,
-    wide = 0;
+    wide = 0,
+    turn = 0, // somebody tapped, and the page follows in the next picture
+    beside = false;
   let spots = null, // where the buttons lie, measured once and again when one of them changes its size
     lies = "";
   const spot = (b) => ({ x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight });
+  /** Lays the marker under a button, or between two. */
+  function put(mid) {
+    mark.style.transform = `translate(${mid("x")}px, ${mid("y")}px)`;
+    const size = `${mid("w").toFixed(1)}px ${mid("h").toFixed(1)}px`;
+    if (size !== lies) [mark.style.width, mark.style.height] = (lies = size).split(" ");
+  }
   function follow() {
     // between two buttons while the finger is between two pages
     wait = 0;
+    if (turn) return;
     const x = box.scrollLeft * way,
       page = box.clientWidth;
-    if (x !== now * page) flush(); // the page beside this one comes into sight
+    if (Math.abs(x - now * page) > 1 && !beside) {
+      beside = true; // the pages beside this one come into sight
+      flush();
+      for (const p of [pages[now - 1], pages[now + 1]].filter(Boolean)) {
+        wake(p);
+        if (!met.has(inner(p))) come(p);
+      }
+    }
     const at = Math.max(0, Math.min(pages.length - 1, page ? x / page : 0)),
       i = Math.floor(at),
       k = at - i,
@@ -5409,20 +5712,13 @@ function strip(box, pages, buttons, mark, settled, aimed = () => {}) {
       a = all[i],
       b = all[Math.min(i + 1, all.length - 1)],
       mid = (p) => a[p] + (b[p] - a[p]) * k;
-    mark.style.transform = `translate(${mid("x")}px, ${mid("y")}px)`;
-    const size = `${mid("w").toFixed(1)}px ${mid("h").toFixed(1)}px`;
-    if (size !== lies) [mark.style.width, mark.style.height] = (lies = size).split(" ");
+    put(mid);
     const near = Math.round(at);
-    buttons.forEach((e, n) => e.classList.toggle("on", n === (goal < 0 ? near : goal)));
-    settle(near, 90);
-  }
-  function settle(i, ms) {
+    if (near !== lit) buttons.forEach((e, n) => e.classList.toggle("on", n === near));
+    lit = near;
     clearTimeout(rest);
-    rest = setTimeout(() => {
-      if (goal >= 0 && i !== goal && ms < 400) return settle(i, 400); // a slow phone pauses between two pictures
-      goal = -1;
-      arrive(i);
-    }, ms);
+    // A finger that pauses halfway hasn't arrived anywhere.
+    rest = setTimeout(() => Math.abs(box.scrollLeft * way - near * box.clientWidth) < 2 && arrive(near), 90);
   }
   function show(i) {
     buttons.forEach((b, n) => {
@@ -5437,12 +5733,12 @@ function strip(box, pages, buttons, mark, settled, aimed = () => {}) {
   function arrive(i, first) {
     const was = now;
     now = i;
-    pages[i].classList.add("ready");
+    if (was === i && !first && !beside) return;
+    beside = false;
+    pages.forEach((p, n) => (n === i ? wake(p) : sleep(p)));
+    if (was === i && !first) return;
     show(i);
-    pages.forEach((p, n) => {
-      p.inert = n !== i;
-    });
-    if (was !== i || first) settled(i);
+    settled(i);
   }
   box.addEventListener(
     "scroll",
@@ -5451,16 +5747,6 @@ function strip(box, pages, buttons, mark, settled, aimed = () => {}) {
     },
     { passive: true },
   );
-  // A finger on the page takes over from the tap.
-  for (const type of ["touchstart", "wheel"])
-    box.addEventListener(
-      type,
-      () => {
-        goal = -1;
-        doze(false);
-      },
-      { passive: true },
-    );
   // Turning the phone or changing the window keeps the page you're on.
   new ResizeObserver(() => {
     if (box.clientWidth !== wide) {
@@ -5474,25 +5760,34 @@ function strip(box, pages, buttons, mark, settled, aimed = () => {}) {
     follow();
   });
   buttons.forEach((b) => sizes.observe(b));
+  /* A tap is answered in the very next picture, by the marker and the title. The page follows in the one after it: laying it
+     out takes longer than one picture on an older phone. It doesn't pull all the pages in between past you. Everything on it
+     comes in from the side where it lies. */
   const go = (i, quick) => {
     if (i < 0) return;
-    if (i !== now) {
-      doze(false);
-      flush();
-    }
-    const left = way * i * box.clientWidth,
-      slow = !quick && !calm.matches && Math.abs(box.scrollLeft - left) > 1;
-    goal = slow ? i : -1;
-    if (slow) {
-      show(i);
-      settle(now, 1500); // in case it never moves
-    }
-    box.scrollTo({ left, behavior: slow ? "smooth" : "instant" });
-    if (!slow) {
-      follow();
-      clearTimeout(rest);
-      arrive(i);
-    }
+    const from = now,
+      a = (spots ||= buttons.map(spot))[from],
+      b = spots[i];
+    const land = () => {
+      clearTimeout(turn);
+      turn = 0;
+      beside = false;
+      if (i !== from) flush();
+      pages.forEach((p, n) => (n === i ? wake(p) : sleep(p)));
+      box.scrollTo({ left: way * i * box.clientWidth, behavior: "instant" });
+      if (i !== from) settled(i);
+    };
+    clearTimeout(turn);
+    now = lit = i;
+    if (i !== from) show(i);
+    put((k) => b[k]);
+    if (quick || i === from || calm.matches || document.hidden) return land();
+    slide(mark, a, b);
+    quiet(700);
+    turn = setTimeout(() => {
+      land();
+      come(pages[i], Math.sign(i - from) * way);
+    }, 20);
   };
   buttons.forEach((b, i) =>
     b.addEventListener("click", () => {
@@ -5500,7 +5795,12 @@ function strip(box, pages, buttons, mark, settled, aimed = () => {}) {
       go(i);
     }),
   );
-  return { go, at: () => now, start: () => arrive(now, true), follow };
+  /** What lies on a sleeping page can't scroll. When that page wakes up, this puts it in its place. */
+  const align = () => {
+    const left = way * now * box.clientWidth;
+    if (!turn && Math.abs(box.scrollLeft - left) > 1) box.scrollTo({ left, behavior: "instant" });
+  };
+  return { go, at: () => now, start: () => arrive(now, true), align };
 }
 const pager = $("#main");
 const pages = [...pager.querySelectorAll(".page")];
@@ -5510,6 +5810,7 @@ const tell = () => {
   const page = names[main.at()],
     own = subs[page],
     key = own ? own.names[own.strip.at()] : page;
+  if (own) own.strip.align();
   if (!seen.has(key)) {
     seen.add(key);
     document.dispatchEvent(new CustomEvent("rondo:page", { detail: key }));
@@ -5549,8 +5850,11 @@ const main = strip(
   $(".tab-at"),
   tell,
   (i) => {
-    title.textContent = TITLES[names[i]];
-    pager.dataset.at = names[i];
+    if (title.textContent !== TITLES[names[i]]) {
+      title.textContent = TITLES[names[i]];
+      letters(title);
+    }
+    app.dataset.at = names[i];
   },
 );
 
@@ -5559,6 +5863,10 @@ function go(page, sub, quick) {
   if (sub && own) own.strip.go(own.names.indexOf(sub), quick || names[main.at()] !== page);
   main.go(names.indexOf(page), quick);
 }
+
+/** Everything on the page you see comes in: after opening the app, and after unlocking it. */
+const appear = () => come(pages[main.at()]);
+on("unlocked", appear);
 
 /** The phone's back button: first to the start page, then out of the app. */
 function back() {
@@ -5580,17 +5888,28 @@ function start() {
   addEventListener("resize", measure, { passive: true });
   Object.values(subs).forEach((s) => s.strip.start());
   main.start();
-  // The browser lays out only the page you see. The others follow one by one, last of all.
-  document.querySelectorAll(".page:not(.ready), .sub:not(.ready)").forEach((p) => later(p.id, () => p.classList.add("ready"), 9));
+  // The browser lays out only the page you see. The others follow one by one, last of all, and go back to sleep: it remembers.
+  document.querySelectorAll(".page:not(.awake), .sub:not(.awake)").forEach((p) =>
+    later(
+      p.id,
+      () => {
+        if (p.classList.contains("awake")) return;
+        p.classList.add("awake");
+        void p.scrollHeight;
+        p.classList.remove("awake");
+      },
+      LAST,
+    ),
+  );
 }
-return { go, back, at, start };
+return { go, appear, back, at, start };
 })();
 /* src/features/shell/shortcuts.js */
-const m41 = (() => {
-const { emit, on } = m18;
+const m42 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
-const { state } = m16;
-const nav = m40;
+const { state } = m18;
+const nav = m41;
 
 on("unlocked", openShortcut);
 
@@ -5613,11 +5932,11 @@ function openShortcut() {
 return { openShortcut };
 })();
 /* src/features/shell/sync-pill.js */
-const m42 = (() => {
-const { on } = m18;
+const m43 = (() => {
+const { on } = m20;
 const { $ } = m12;
 const { play } = m13;
-const { state } = m16;
+const { state } = m18;
 
 function setSync(now) {
   const pill = $("#syncPill"),
@@ -5633,15 +5952,15 @@ on("sync", setSync);
 return { setSync };
 })();
 /* src/features/shell/open.js */
-const m43 = (() => {
-const { emit, on } = m18;
+const m44 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
 const { IS_APP, isIOS, isStandalone } = m3;
 const { hideSplash } = m13;
-const { state } = m16;
-const { store } = m19;
-const { openShortcut } = m41;
-const { setSync } = m42;
+const { state } = m18;
+const { store } = m21;
+const { openShortcut } = m42;
+const { setSync } = m43;
 
 let ticks = null;
 let saved = false; // the app reopens a session that was still signed in (not right after typing a password)
@@ -5676,7 +5995,7 @@ $("#installTipClose").addEventListener("click", () => {
 return { lockNextTime, openApp };
 })();
 /* src/data/words.js */
-const m44 = (() => {
+const m45 = (() => {
 const { wordsFile } = m6;
 
 const keepWords = () => {
@@ -5685,10 +6004,10 @@ const keepWords = () => {
 return { keepWords };
 })();
 /* src/features/shell/update.js */
-const m45 = (() => {
+const m46 = (() => {
 const { IS_APP } = m3;
-const { toast } = m25;
-const { keepWords } = m44;
+const { toast } = m27;
+const { keepWords } = m45;
 
 /* The page forbids turning text into HTML or code (Trusted Types, see index.html). One address is allowed: our own sw.js. */
 const WORKER = "sw.js";
@@ -5716,24 +6035,24 @@ function offline() {
 return { offline };
 })();
 /* src/features/auth/session.js */
-const m46 = (() => {
-const { emit, on } = m18;
+const m47 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
-const { hideToast } = m25;
-const { breakKey, cacheKey, failedKey, goalKey, outboxKey, salaryKey, taxKey } = m33;
-const { configured, connect, loaded, savedSession } = m20;
+const { hideToast } = m27;
+const { breakKey, cacheKey, failedKey, goalKey, outboxKey, salaryKey, taxKey } = m35;
+const { configured, connect, loaded, savedSession } = m22;
 const { DEMO } = m7;
-const { applyLocal, flush, stopRetrying } = m36;
-const { needsMfa, verifiedTotp } = m26;
-const { state } = m16;
-const { closeSafe, openSafe, store } = m19;
-const { refresh, subscribe } = m37;
-const { fillCurrencies, showScreen } = m32;
-const { signIn } = m31;
-const { showMfa } = m38;
-const { lockNextTime, openApp } = m43;
-const { setSync } = m42;
-const { offline } = m45;
+const { applyLocal, flush, stopRetrying } = m38;
+const { needsMfa, verifiedTotp } = m28;
+const { state } = m18;
+const { closeSafe, openSafe, store } = m21;
+const { refresh, subscribe } = m39;
+const { fillCurrencies, showScreen } = m34;
+const { signIn } = m33;
+const { showMfa } = m40;
+const { lockNextTime, openApp } = m44;
+const { setSync } = m43;
+const { offline } = m46;
 
 let sessionRun = 0;
 
@@ -5944,19 +6263,19 @@ async function boot() {
 return { startSession, clearLocal, signOut, boot };
 })();
 /* src/features/auth/email-codes.js */
-const m47 = (() => {
+const m48 = (() => {
 const { $ } = m12;
 const { SITE_URL } = m3;
-const { toast } = m25;
-const { needsMfa } = m26;
-const { state } = m16;
-const { fail, withBusy } = m28;
-const { friendlyAuthError } = m27;
-const { checkNewPassword } = m29;
-const { showScreen } = m32;
-const { startSession } = m46;
-const { signIn } = m31;
-const { showMfa } = m38;
+const { toast } = m27;
+const { needsMfa } = m28;
+const { state } = m18;
+const { fail, withBusy } = m30;
+const { friendlyAuthError } = m29;
+const { checkNewPassword } = m31;
+const { showScreen } = m34;
+const { startSession } = m47;
+const { signIn } = m33;
+const { showMfa } = m40;
 
 // One screen for both: confirming a new account ("signup") and resetting a password ("recovery").
 // Codes work in the installed iPhone app, where email links would open Safari instead.
@@ -6048,20 +6367,20 @@ $("#verifyBack").addEventListener("click", () => showScreen(verifying.mode === "
 return { showVerify };
 })();
 /* src/features/auth/sign-in.js */
-const m48 = (() => {
+const m49 = (() => {
 const { $ } = m12;
 const { SITE_URL } = m3;
-const { toast } = m25;
-const { needsMfa } = m26;
-const { state } = m16;
-const { store } = m19;
-const { showVerify } = m47;
-const { withBusy } = m28;
-const { checkNewPassword } = m29;
-const { showScreen } = m32;
-const { startSession } = m46;
-const { signIn } = m31;
-const { showMfa } = m38;
+const { toast } = m27;
+const { needsMfa } = m28;
+const { state } = m18;
+const { store } = m21;
+const { showVerify } = m48;
+const { withBusy } = m30;
+const { checkNewPassword } = m31;
+const { showScreen } = m34;
+const { startSession } = m47;
+const { signIn } = m33;
+const { showMfa } = m40;
 
 // Slow down password guessing on this device (Supabase also rate-limits on its side).
 // Kept in storage so reloading the page doesn't reset it.
@@ -6178,7 +6497,7 @@ $("#newPassForm").addEventListener("submit", (e) => {
 return { guard, saveGuard };
 })();
 /* src/core/dates.js */
-const m49 = (() => {
+const m50 = (() => {
 const two = (n) => String(n).padStart(2, "0");
 const iso = (d) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
 /** Noon, so that summer time never moves a day. */
@@ -6203,10 +6522,10 @@ const dayDe = (s) => at(s).toLocaleDateString("de-DE", { day: "2-digit", month: 
 return { iso, at, today, plus, gap, uid, dayDe };
 })();
 /* src/data/invoices.js */
-const m50 = (() => {
-const { today } = m49;
-const { userId } = m16;
-const { store } = m19;
+const m51 = (() => {
+const { today } = m50;
+const { userId } = m18;
+const { store } = m21;
 
 const key = () => `rondo.invoices.${userId()}`;
 const load = () => Object.assign({ me: {}, clients: {}, list: [], next: 1, pending: {} }, store.get(key()) || {});
@@ -6259,7 +6578,7 @@ const forget = (id) => store.del(`rondo.invoices.${id}`);
 return { load, save, ready, isClient, late, unbilled, due, paid, nameOf, count, forget };
 })();
 /* src/domain/statements.js */
-const m51 = (() => {
+const m52 = (() => {
 const MAX = 10 * 1024 * 1024;
 const MOST = 20000;
 const clean = (s, n = 140) =>
@@ -6822,8 +7141,8 @@ function regular(items, today) {
 return { cents, day, read, kindOf, fresh, regular };
 })();
 /* src/core/format-tools.js */
-const m52 = (() => {
-const { isoDate, rawHours } = m30;
+const m53 = (() => {
+const { isoDate, rawHours } = m32;
 const { locale, plainNumber } = m10;
 const { formats } = m5;
 
@@ -6840,14 +7159,14 @@ const payDate = (s) => fmtDate(isoDate(s), { weekday: "short", day: "numeric", m
 return { numbers, fmtNum, fmtDate, hoursLabel, euro, pct, shortDate, payDate };
 })();
 /* src/features/money/parts.js */
-const m53 = (() => {
-const { at, iso, today } = m49;
+const m54 = (() => {
+const { at, iso, today } = m50;
 const { $, el, set } = m12;
-const { fmtDate, fmtNum, numbers } = m52;
+const { fmtDate, fmtNum, numbers } = m53;
 const { dot, mark, t } = m10;
-const { foot, windowOf } = m14;
-const B = m51;
-const { currency } = m16;
+const { foot, windowOf } = m16;
+const B = m52;
+const { currency } = m18;
 
 const win = windowOf("#moneyDialog");
 const { dialog, back } = win;
@@ -7029,7 +7348,7 @@ function picker(text, accept, cls, run) {
 return { dialog, back, cur, sym, eur, euro, cent, signed, pct, num, day, long, full, monthName, lastDay, otherMonth, thisMonth, add, same, keyOf, money, show, field, amountField, amountOf, form, keepApart, stop4, less, whole, soft, table, N, two, print, picker };
 })();
 /* src/features/money/state.js */
-const m54 = (() => {
+const m55 = (() => {
 const { $ } = m12;
 
 const EMPTY = () => ({
@@ -7499,7 +7818,7 @@ return { EMPTY, kept, panel, spend, slipBox, catBox, bell };
   return { VERSION, CATEGORIES, calculate, grossForNet, findTaxClass, loadRates, incomeTax: tariff, payPeriod, openPayPeriods };
 });
 /* src/domain/payroll.js */
-const m56 = (() => {
+const m57 = (() => {
 const library = {};
 
 const payroll = globalThis.GermanPayroll || library.default;
@@ -7507,7 +7826,7 @@ const { calculate, grossForNet, findTaxClass, loadRates, incomeTax, payPeriod, o
 return { calculate, grossForNet, findTaxClass, loadRates, incomeTax, payPeriod, openPayPeriods };
 })();
 /* src/domain/shifts.js */
-const m57 = (() => {
+const m58 = (() => {
 const toMin = (t) => {
   const [h, m] = String(t).split(":").map(Number);
   return h * 60 + m;
@@ -7527,9 +7846,9 @@ const shiftPay = (s) => Math.round(shiftHours(s) * (Number(s.rate) || 0) * 100) 
 return { toMin, grossMinutes, shiftMinutes, shiftHours, clampRate, shiftPay };
 })();
 /* src/data/amounts.js */
-const m58 = (() => {
-const { fmtNum } = m52;
-const { state } = m16;
+const m59 = (() => {
+const { fmtNum } = m53;
+const { state } = m18;
 
 function money(n) {
   try {
@@ -7550,10 +7869,10 @@ function moneyShort(n) {
 return { money, moneyShort };
 })();
 /* src/data/rates.js */
-const m59 = (() => {
+const m60 = (() => {
 const { API } = m3;
-const GermanPayroll = m56;
-const { store } = m19;
+const GermanPayroll = m57;
+const { store } = m21;
 
 const ratesByYear = {}; // tax rates per year, see "paydays, tax and net pay" below
 
@@ -7582,12 +7901,12 @@ async function ratesFor(year) {
 return { ratesByYear, ratesFor };
 })();
 /* src/data/work.js */
-const m60 = (() => {
-const { shiftHours, shiftPay } = m57;
-const { isClient } = m50;
-const { activeJobs, jobColor, settingsPatch } = m34;
-const { queue } = m36;
-const { state } = m16;
+const m61 = (() => {
+const { shiftHours, shiftPay } = m58;
+const { isClient } = m51;
+const { activeJobs, jobColor, settingsPatch } = m36;
+const { queue } = m38;
+const { state } = m18;
 
 /** Self-employed jobs are billed (features/invoices), not paid as wages: no payslip, no wage tax. */
 const billedJob = (id) => isClient(id);
@@ -7613,9 +7932,9 @@ const setActive = (iso, jobId = null) =>
 return { billedJob, wageJobs, workFacts, setActive };
 })();
 /* src/features/work/screen.js */
-const m61 = (() => {
-const { pad, startOfMonth } = m30;
-const { state } = m16;
+const m62 = (() => {
+const { pad, startOfMonth } = m32;
+const { state } = m18;
 
 const screen = {
   month: startOfMonth(new Date()), // the month on screen
@@ -7650,9 +7969,9 @@ function monthShifts() {
 return { screen, redrawAll, byDate, monthShifts };
 })();
 /* src/features/work/job-pick.js */
-const m62 = (() => {
+const m63 = (() => {
 const { $, attr, el } = m12;
-const { activeJobs, jobColor } = m34;
+const { activeJobs, jobColor } = m36;
 
 function renderJobPick(box, selectedId, onPick, extra = null) {
   const list = activeJobs();
@@ -7701,17 +8020,17 @@ function renderJobPick(box, selectedId, onPick, extra = null) {
 return { renderJobPick };
 })();
 /* src/features/work/tax-profile.js */
-const m63 = (() => {
-const { ymd } = m30;
-const GermanPayroll = m56;
-const { shiftPay } = m57;
-const { taxKey } = m33;
-const { activeJobs, jobById } = m34;
-const { queue } = m36;
-const { jobToRow, payColumns } = m35;
-const { state } = m16;
-const { store } = m19;
-const { wageJobs } = m60;
+const m64 = (() => {
+const { ymd } = m32;
+const GermanPayroll = m57;
+const { shiftPay } = m58;
+const { taxKey } = m35;
+const { activeJobs, jobById } = m36;
+const { queue } = m38;
+const { jobToRow, payColumns } = m37;
+const { state } = m18;
+const { store } = m21;
+const { wageJobs } = m61;
 
 const TAX_DEFAULTS = {
   german: null,
@@ -7846,25 +8165,25 @@ function taxInput(p, category, gross, second) {
 return { suggestClass, taxProfile, jobSetup, syncPaySetup, adoptLocalPaySetup, taxInput };
 })();
 /* src/features/work/shift-form.js */
-const m64 = (() => {
-const { uid: uuid } = m49;
+const m65 = (() => {
+const { uid: uuid } = m50;
 const { $, el } = m12;
-const { durationLabel, parseYmd, startOfMonth, ymd } = m30;
-const { fmtDate, hoursLabel } = m52;
+const { durationLabel, parseYmd, startOfMonth, ymd } = m32;
+const { fmtDate, hoursLabel } = m53;
 const { burst, buzz, calm, OUT, play } = m13;
-const { toast } = m25;
-const { clampRate, grossMinutes, shiftHours, shiftMinutes, shiftPay, toMin } = m57;
-const { money } = m58;
-const { breakKey } = m33;
-const { activeJobs, defaultJobId, jobById, jobColor, lastJobKey, settingsPatch } = m34;
-const { queue } = m36;
-const { toRow } = m35;
-const { state } = m16;
-const { store } = m19;
-const { setActive } = m60;
-const { renderJobPick } = m62;
-const { screen } = m61;
-const { taxProfile } = m63;
+const { toast } = m27;
+const { clampRate, grossMinutes, shiftHours, shiftMinutes, shiftPay, toMin } = m58;
+const { money } = m59;
+const { breakKey } = m35;
+const { activeJobs, defaultJobId, jobById, jobColor, lastJobKey, settingsPatch } = m36;
+const { queue } = m38;
+const { toRow } = m37;
+const { state } = m18;
+const { store } = m21;
+const { setActive } = m61;
+const { renderJobPick } = m63;
+const { screen } = m62;
+const { taxProfile } = m64;
 
 const LONG_SHIFT_H = 14; // warn above this many hours
 let editing = null; // { id } | { clockOut: true } | null
@@ -8188,18 +8507,18 @@ function foldAway(id, change) {
 return { openShift };
 })();
 /* src/features/work/shift-list.js */
-const m65 = (() => {
+const m66 = (() => {
 const { $, attr, el } = m12;
-const { parseYmd } = m30;
-const { fmtDate, hoursLabel } = m52;
+const { parseYmd } = m32;
+const { fmtDate, hoursLabel } = m53;
 const { lang } = m10;
 const { buzz, play, scramble, stagger } = m13;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { jobById, jobColor } = m34;
-const { state } = m16;
-const { monthShifts, screen } = m61;
-const { openShift } = m64;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { jobById, jobColor } = m36;
+const { state } = m18;
+const { monthShifts, screen } = m62;
+const { openShift } = m65;
 
 function shiftItem(s, showDate = true) {
   const dt = parseYmd(s.date);
@@ -8374,17 +8693,17 @@ function drawList(list, fresh) {
 return { shiftItem, drawList };
 })();
 /* src/features/work/day.js */
-const m66 = (() => {
+const m67 = (() => {
 const { $ } = m12;
-const { parseYmd } = m30;
-const { fmtDate, hoursLabel } = m52;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { activeJobs } = m34;
-const { state } = m16;
-const { byDate } = m61;
-const { openShift } = m64;
-const { shiftItem } = m65;
+const { parseYmd } = m32;
+const { fmtDate, hoursLabel } = m53;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { activeJobs } = m36;
+const { state } = m18;
+const { byDate } = m62;
+const { openShift } = m65;
+const { shiftItem } = m66;
 
 const dayDialog = $("#dayDialog");
 
@@ -8425,18 +8744,18 @@ $("#dayAddBtn").addEventListener("click", () => {
 return { fillDay, openDay };
 })();
 /* src/features/work/calendar.js */
-const m67 = (() => {
+const m68 = (() => {
 const { $ } = m12;
-const { pad, parseYmd } = m30;
-const { fmtDate, hoursLabel } = m52;
+const { pad, parseYmd } = m32;
+const { fmtDate, hoursLabel } = m53;
 const { lang } = m10;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { JOB_COLORS, jobById, jobColor } = m34;
-const { state } = m16;
-const { openDay } = m66;
-const { screen } = m61;
-const { openShift } = m64;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { JOB_COLORS, jobById, jobColor } = m36;
+const { state } = m18;
+const { openDay } = m67;
+const { screen } = m62;
+const { openShift } = m65;
 
 let calDays = [];
 
@@ -8562,22 +8881,22 @@ $("#calDays").addEventListener("click", (e) => {
 return { renderCalendar, drawPays };
 })();
 /* src/features/work/clock.js */
-const m68 = (() => {
-const { emit, on } = m18;
+const m69 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
-const { hm, pad, startOfMonth, ymd } = m30;
-const { fmtDate } = m52;
+const { hm, pad, startOfMonth, ymd } = m32;
+const { fmtDate } = m53;
 const { burst, buzz, play, rollText, scramble, SPRING } = m13;
-const { toast } = m25;
-const { money } = m58;
-const { breakKey } = m33;
-const { activeJobs, defaultJobId, jobById, jobColor, lastJobKey } = m34;
-const { state } = m16;
-const { store } = m19;
-const { setActive } = m60;
-const { renderJobPick } = m62;
-const { screen } = m61;
-const { openShift } = m64;
+const { toast } = m27;
+const { money } = m59;
+const { breakKey } = m35;
+const { activeJobs, defaultJobId, jobById, jobColor, lastJobKey } = m36;
+const { state } = m18;
+const { store } = m21;
+const { setActive } = m61;
+const { renderJobPick } = m63;
+const { screen } = m62;
+const { openShift } = m65;
 
 const timerText = (secs) => `${Math.floor(secs / 3600)}:${pad(Math.floor(secs / 60) % 60)}:${pad(secs % 60)}`;
 const clockTime = (d) => fmtDate(d, { hour: "numeric", minute: "2-digit" });
@@ -8718,20 +9037,20 @@ on("resume", renderClock);
 return { renderClock, liveHours };
 })();
 /* src/features/work/goal.js */
-const m69 = (() => {
-const { emit } = m18;
+const m70 = (() => {
+const { emit } = m20;
 const { $ } = m12;
-const { ymd } = m30;
-const { pct } = m52;
+const { ymd } = m32;
+const { pct } = m53;
 const { burst, buzz, scramble } = m13;
-const { toast } = m25;
-const { clampRate } = m57;
-const { money } = m58;
-const { goalKey } = m33;
-const { state } = m16;
-const { store } = m19;
-const nav = m40;
-const { screen } = m61;
+const { toast } = m27;
+const { clampRate } = m58;
+const { money } = m59;
+const { goalKey } = m35;
+const { state } = m18;
+const { store } = m21;
+const nav = m41;
+const { screen } = m62;
 
 // Once on the day itself.
 function payDayParty(day) {
@@ -8805,19 +9124,19 @@ $("#goalDel").addEventListener("click", () => {
 return { payDayParty, renderGoal };
 })();
 /* src/features/work/limits.js */
-const m70 = (() => {
+const m71 = (() => {
 const { $, attr, el } = m12;
-const { ymd } = m30;
-const { hoursLabel } = m52;
+const { ymd } = m32;
+const { hoursLabel } = m53;
 const { scramble } = m13;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { jobById } = m34;
-const { ratesByYear } = m59;
-const { state } = m16;
-const { wageJobs } = m60;
-const { liveHours } = m68;
-const { jobSetup } = m63;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { jobById } = m36;
+const { ratesByYear } = m60;
+const { state } = m18;
+const { wageJobs } = m61;
+const { liveHours } = m69;
+const { jobSetup } = m64;
 
 // The minijob limit for the calendar month, and the 20-hour week for working students.
 function renderLimits(p) {
@@ -8894,29 +9213,30 @@ function renderLimits(p) {
 return { renderLimits };
 })();
 /* src/features/work/paydays.js */
-const m71 = (() => {
-const { emit, on } = m18;
+const m72 = (() => {
+const { emit, on } = m20;
 const { $, attr, el } = m12;
-const { isoDate, ymd } = m30;
-const { payDate, shortDate } = m52;
+const { isoDate, ymd } = m32;
+const { payDate, shortDate } = m53;
+const { LAST, later } = m14;
 const { countTo, scramble, setText, stagger } = m13;
-const GermanPayroll = m56;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { taxKey } = m33;
-const invoiceBook = m50;
-const { activeJobs, jobById, jobColor } = m34;
-const { ratesByYear, ratesFor } = m59;
-const { payColumns } = m35;
-const { state } = m16;
-const { store } = m19;
-const { billedJob } = m60;
-const { drawPays } = m67;
-const { liveHours } = m68;
-const { payDayParty } = m69;
-const { renderLimits } = m70;
-const { screen } = m61;
-const { adoptLocalPaySetup, jobSetup, syncPaySetup, taxInput, taxProfile } = m63;
+const GermanPayroll = m57;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { taxKey } = m35;
+const invoiceBook = m51;
+const { activeJobs, jobById, jobColor } = m36;
+const { ratesByYear, ratesFor } = m60;
+const { payColumns } = m37;
+const { state } = m18;
+const { store } = m21;
+const { billedJob } = m61;
+const { drawPays } = m68;
+const { liveHours } = m69;
+const { payDayParty } = m70;
+const { renderLimits } = m71;
+const { screen } = m62;
+const { adoptLocalPaySetup, jobSetup, syncPaySetup, taxInput, taxProfile } = m64;
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
@@ -9323,7 +9643,7 @@ function renderNextPay(rows, p) {
 setInterval(() => {
   if (!state.settings || document.hidden) return;
   const stale = Date.now() - lastPayRender > (state.settings.active_start ? 10000 : 300000);
-  if (stale) renderPaydays();
+  if (stale) later("paydays", renderPaydays, LAST); // in a pause, never while something moves
 }, 5000);
 
 document.addEventListener("visibilitychange", () => {
@@ -9351,20 +9671,20 @@ on("private", () => {
 return { ROMAN, jobInput, paysBetween, takeFromSlip, provisionalNote, renderPaydays, renewPay };
 })();
 /* src/features/money/book.js */
-const m72 = (() => {
-const { emit, on } = m18;
+const m73 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
 const { plugin } = m3;
 const { t } = m10;
-const { later, never } = m39;
-const { toast } = m25;
+const { later, never } = m14;
+const { toast } = m27;
 const { DEMO } = m7;
-const { userId } = m16;
-const { NS } = m19;
-const V = m17;
-const { dialog, lastDay, otherMonth, thisMonth } = m53;
-const { bell, catBox, EMPTY, kept, panel, slipBox, spend } = m54;
-const { paysBetween } = m71;
+const { userId } = m18;
+const { NS } = m21;
+const V = m19;
+const { dialog, lastDay, otherMonth, thisMonth } = m54;
+const { bell, catBox, EMPTY, kept, panel, slipBox, spend } = m55;
+const { paysBetween } = m72;
 
 const ready = () => kept.state === "open" && !!kept.who;
 
@@ -9472,7 +9792,7 @@ on("closed", () => {
 return { ready, load, saveBook, saveSlips, saveNotices, start, stop, forget };
 })();
 /* src/domain/calc.js */
-const m73 = (() => {
+const m74 = (() => {
 const pad = (n) => String(n).padStart(2, "0");
 const at = (s) => new Date(s + "T12:00:00");
 const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -9879,7 +10199,7 @@ const vat = (cents, rate, from) => {
 return { plus, gap, month, lastDay, addMonths, words, amountIn, readNotice, readTap, twin, refundOf, dueIn, perMonth, ending, forecast, goal, shares, settle, ibanOk, giro, yearTax, taxDay, loan, payoff, savings, vat };
 })();
 /* src/features/money/categories.js */
-const m74 = (() => {
+const m75 = (() => {
 const { t } = m10;
 
 const CATS = {
@@ -9910,17 +10230,17 @@ const catOptions = (inn) => Object.keys(inn ? INS : CATS).map((k) => [k, nameCat
 return { CATS, INS, nameCat, catOptions };
 })();
 /* src/features/money/budget.js */
-const m75 = (() => {
-const { emit } = m18;
-const { today, uid } = m49;
+const m76 = (() => {
+const { emit } = m20;
+const { today, uid } = m50;
 const { $, btn, el, note } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const C = m73;
-const { saveBook } = m72;
-const { catOptions, CATS, nameCat } = m74;
-const { add, amountField, amountOf, back, dialog, field, form, money, monthName, otherMonth, show, stop4, sym, thisMonth } = m53;
-const { kept } = m54;
+const { foot } = m16;
+const C = m74;
+const { saveBook } = m73;
+const { catOptions, CATS, nameCat } = m75;
+const { add, amountField, amountOf, back, dialog, field, form, money, monthName, otherMonth, show, stop4, sym, thisMonth } = m54;
+const { kept } = m55;
 
 const often = (n) =>
   n === 12
@@ -10126,9 +10446,9 @@ function budgetView() {
 return { often, fixedView, fixedEdit, budgetView };
 })();
 /* src/core/files.js */
-const m76 = (() => {
+const m77 = (() => {
 const { IS_APP, isIOS, plugin } = m3;
-const { toast } = m25;
+const { toast } = m27;
 
 async function deliver(name, text, type) {
   // In the phone app: write the file and open the system's share sheet (save, mail, print, …).
@@ -10167,20 +10487,20 @@ const csvCell = (c) => {
 return { deliver, csvCell };
 })();
 /* src/features/money/entries.js */
-const m77 = (() => {
-const { emit } = m18;
-const { today, uid } = m49;
+const m78 = (() => {
+const { emit } = m20;
+const { today, uid } = m50;
 const { $, btn, el, note, set } = m12;
-const { csvCell, deliver } = m76;
+const { csvCell, deliver } = m77;
 const { column, dot, en, t } = m10;
-const { toast } = m25;
-const C = m73;
-const B = m51;
-const { workFacts } = m60;
-const { saveBook } = m72;
-const { catOptions, CATS, INS, nameCat } = m74;
-const { add, amountField, amountOf, cur, day, dialog, eur, field, form, keyOf, long, monthName, show, signed, stop4, sym } = m53;
-const { kept } = m54;
+const { toast } = m27;
+const C = m74;
+const B = m52;
+const { workFacts } = m61;
+const { saveBook } = m73;
+const { catOptions, CATS, INS, nameCat } = m75;
+const { add, amountField, amountOf, cur, day, dialog, eur, field, form, keyOf, long, monthName, show, signed, stop4, sym } = m54;
+const { kept } = m55;
 
 function guess(it) {
   const own = kept.book.rules[keyOf(it.name)];
@@ -10429,13 +10749,13 @@ function itemRow(i) {
 return { guess, entry, allItems, saveCsv, itemRow };
 })();
 /* src/features/money/month.js */
-const m78 = (() => {
-const { gap, plus, today } = m49;
-const C = m73;
-const invoiceBook = m50;
-const { add, cent, keyOf, lastDay, otherMonth, same, thisMonth } = m53;
-const { kept } = m54;
-const { paysBetween } = m71;
+const m79 = (() => {
+const { gap, plus, today } = m50;
+const C = m74;
+const invoiceBook = m51;
+const { add, cent, keyOf, lastDay, otherMonth, same, thisMonth } = m54;
+const { kept } = m55;
+const { paysBetween } = m72;
 
 // Pay that arrived on the account is recognised by its date, its amount and the sender's name.
 function arrivals(pays) {
@@ -10651,7 +10971,7 @@ async function account() {
 return { arrivals, model, account };
 })();
 /* src/data/device.js */
-const m79 = (() => {
+const m80 = (() => {
 const { plugin } = m3;
 const { DEMO } = m7;
 
@@ -10659,13 +10979,13 @@ const notes = DEMO ? null : plugin("LocalNotifications");
 return { notes };
 })();
 /* src/features/money/tell.js */
-const m80 = (() => {
+const m81 = (() => {
 const { $ } = m12;
 const { en, spoken, t } = m6;
 const { DEMO } = m7;
-const { notes } = m79;
-const { ready, saveNotices } = m72;
-const { bell, kept } = m54;
+const { notes } = m80;
+const { ready, saveNotices } = m73;
+const { bell, kept } = m55;
 
 // Each one comes once (its key). While Rondo is open it can also use the device's own notifications.
 function tell(kind, key, title, text, quiet = false) {
@@ -10723,22 +11043,22 @@ function drawBell(fresh) {
 return { tell, PLAIN, detail, drawBell };
 })();
 /* src/features/money/statement.js */
-const m81 = (() => {
-const { emit } = m18;
-const { gap, plus, today, uid } = m49;
+const m82 = (() => {
+const { emit } = m20;
+const { gap, plus, today, uid } = m50;
 const { btn, el, note, set } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const B = m51;
-const { saveBook } = m72;
-const { often } = m75;
-const { nameCat } = m74;
-const { guess } = m77;
-const { arrivals } = m78;
-const { add, cent, cur, day, dialog, eur, euro, long, money, N, picker, same, show, signed, table } = m53;
-const { kept } = m54;
-const { tell } = m80;
-const { paysBetween } = m71;
+const { foot } = m16;
+const B = m52;
+const { saveBook } = m73;
+const { often } = m76;
+const { nameCat } = m75;
+const { guess } = m78;
+const { arrivals } = m79;
+const { add, cent, cur, day, dialog, eur, euro, long, money, N, picker, same, show, signed, table } = m54;
+const { kept } = m55;
+const { tell } = m81;
+const { paysBetween } = m72;
 
 const WHY = {
   big: [
@@ -11121,13 +11441,13 @@ async function importTake(fresh, from, to, kind, balance) {
 return { WHY, importStart, bytes };
 })();
 /* src/features/money/auto.js */
-const m82 = (() => {
+const m83 = (() => {
 const { btn, el, note } = m12;
 const { IS_APP } = m3;
 const { t } = m10;
-const { toast } = m25;
-const { show } = m53;
-const { importStart } = m81;
+const { toast } = m27;
+const { show } = m54;
+const { importStart } = m82;
 
 function autoView() {
   const steps = (...l) => el("ol", "steps", ...l.filter(Boolean).map(([g, e]) => el("li", "", t(g, e)))),
@@ -11237,23 +11557,23 @@ function autoView() {
 return { autoView };
 })();
 /* src/features/money/incoming.js */
-const m83 = (() => {
-const { emit, on } = m18;
-const { iso, today, uid } = m49;
+const m84 = (() => {
+const { emit, on } = m20;
+const { iso, today, uid } = m50;
 const { btn, el, note, set } = m12;
 const { plugin } = m3;
 const { en, lang, t } = m10;
 const { buzz } = m13;
-const { foot } = m14;
-const C = m73;
-const B = m51;
-const { ready, saveBook } = m72;
-const { nameCat } = m74;
-const { entry, guess } = m77;
-const { account, model } = m78;
-const { amountField, cur, dialog, eur, form, long, show, stop4, sym, thisMonth } = m53;
-const { kept } = m54;
-const { tell } = m80;
+const { foot } = m16;
+const C = m74;
+const B = m52;
+const { ready, saveBook } = m73;
+const { nameCat } = m75;
+const { entry, guess } = m78;
+const { account, model } = m79;
+const { amountField, cur, dialog, eur, form, long, show, stop4, sym, thisMonth } = m54;
+const { kept } = m55;
+const { tell } = m81;
 
 // From the phone (Apple Pay, the bank's own messages) or the demo. Told twice counts once; a refund finds its purchase.
 async function take(p, at = Date.now()) {
@@ -11488,25 +11808,25 @@ on("book-open", () => {
 return { inbox, forPhone, demoPay, askLinked, balanceEdit };
 })();
 /* src/features/money/notices.js */
-const m84 = (() => {
-const { emit, on } = m18;
-const { at, gap, plus, today } = m49;
+const m85 = (() => {
+const { emit, on } = m20;
+const { at, gap, plus, today } = m50;
 const { $, btn, el, note, set } = m12;
 const { IS_APP } = m3;
-const { fmtDate, fmtNum } = m30;
+const { fmtDate, fmtNum } = m32;
 const { mark } = m10;
 const { en, locale, t } = m6;
-const { toast } = m25;
-const C = m73;
+const { toast } = m27;
+const C = m74;
 const { DEMO } = m7;
-const { notes } = m79;
-const { autoView } = m82;
-const { ready, saveBook, saveNotices } = m72;
-const { nameCat } = m74;
-const { model } = m78;
-const { cur, dialog, otherMonth, show, thisMonth } = m53;
-const { bell, kept } = m54;
-const { detail, PLAIN, tell } = m80;
+const { notes } = m80;
+const { autoView } = m83;
+const { ready, saveBook, saveNotices } = m73;
+const { nameCat } = m75;
+const { model } = m79;
+const { cur, dialog, otherMonth, show, thisMonth } = m54;
+const { bell, kept } = m55;
+const { detail, PLAIN, tell } = m81;
 
 // The other windows about money are among the tools; this one is in the language of the app.
 const eur = (c) => fmtNum({ style: "currency", currency: cur() }, (Math.round(c) || 0) / 100),
@@ -11780,24 +12100,24 @@ on("book-open", check);
 return { watch, noticeView, reminders };
 })();
 /* src/features/money/protect.js */
-const m85 = (() => {
-const { emit } = m18;
-const { today } = m49;
+const m86 = (() => {
+const { emit } = m20;
+const { today } = m50;
 const { btn, el, note } = m12;
 const { plugin } = m3;
-const { deliver } = m76;
+const { deliver } = m77;
 const { en, t } = m10;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const { DEMO } = m7;
-const { store } = m19;
-const V = m17;
-const { forget, ready, saveBook, saveSlips, start, stop } = m72;
-const { saveCsv } = m77;
-const { inbox } = m83;
-const { dialog, field, form, keepApart, long, picker, show, stop4 } = m53;
-const { EMPTY, kept, panel } = m54;
-const { renewPay } = m71;
+const { store } = m21;
+const V = m19;
+const { forget, ready, saveBook, saveSlips, start, stop } = m73;
+const { saveCsv } = m78;
+const { inbox } = m84;
+const { dialog, field, form, keepApart, long, picker, show, stop4 } = m54;
+const { EMPTY, kept, panel } = m55;
+const { renewPay } = m72;
 
 async function wipe(question) {
   if (!confirm(question)) return;
@@ -12118,8 +12438,8 @@ function touch() {
 return { wipe, backupForm, protect, touch };
 })();
 /* src/domain/payslip.js */
-const m86 = (() => {
-const GermanPayroll = m56;
+const m87 = (() => {
+const GermanPayroll = m57;
 
 const MAX = 10 * 1024 * 1024;
 const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -13248,19 +13568,19 @@ function explain(slip, base, rates, calc, a, ls) {
 return { text, find, LINES, compare };
 })();
 /* src/features/work/facts.js */
-const m87 = (() => {
-const { isoDate, ymd } = m30;
-const { fmtDate, hoursLabel } = m52;
-const { payPeriod } = m56;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { taxKey } = m33;
-const { state } = m16;
-const { store } = m19;
-const { wageJobs } = m60;
-const { jobInput } = m71;
-const { screen } = m61;
-const { jobSetup, taxProfile } = m63;
+const m88 = (() => {
+const { isoDate, ymd } = m32;
+const { fmtDate, hoursLabel } = m53;
+const { payPeriod } = m57;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { taxKey } = m35;
+const { state } = m18;
+const { store } = m21;
+const { wageJobs } = m61;
+const { jobInput } = m72;
+const { screen } = m62;
+const { jobSetup, taxProfile } = m64;
 
 /** Whether take-home pay is worked out at all. */
 const showsNet = () => taxProfile().german;
@@ -13325,26 +13645,26 @@ function workSummary() {
 return { showsNet, payInput, periodOn, taxSummary, workSummary };
 })();
 /* src/features/money/slips.js */
-const m88 = (() => {
-const { emit } = m18;
-const { at, today, uid } = m49;
+const m89 = (() => {
+const { emit } = m20;
+const { at, today, uid } = m50;
 const { btn, el, note, set } = m12;
 const { IS_APP } = m3;
 const { dot, en, t } = m10;
-const { toast } = m25;
-const { foot } = m14;
-const P = m86;
-const B = m51;
-const invoiceBook = m50;
-const { ratesFor } = m59;
-const { workFacts } = m60;
-const { saveSlips } = m72;
-const { amountField, amountOf, cent, dialog, euro, field, form, full, keyOf, less, long, money, monthName, N, num, otherMonth, pct, show, signed, soft, stop4, sym, table, thisMonth, two, whole } = m53;
-const { kept } = m54;
-const { bytes, WHY } = m81;
-const { tell } = m80;
-const { payInput, periodOn, showsNet } = m87;
-const { paysBetween, takeFromSlip } = m71;
+const { toast } = m27;
+const { foot } = m16;
+const P = m87;
+const B = m52;
+const invoiceBook = m51;
+const { ratesFor } = m60;
+const { workFacts } = m61;
+const { saveSlips } = m73;
+const { amountField, amountOf, cent, dialog, euro, field, form, full, keyOf, less, long, money, monthName, N, num, otherMonth, pct, show, signed, soft, stop4, sym, table, thisMonth, two, whole } = m54;
+const { kept } = m55;
+const { bytes, WHY } = m82;
+const { tell } = m81;
+const { payInput, periodOn, showsNet } = m88;
+const { paysBetween, takeFromSlip } = m72;
 
 const LINE = {
   wageTax: ["Lohnsteuer", "Wage tax"],
@@ -14366,19 +14686,19 @@ const STATES = {
 return { nameLine, readSlip, slipForm, slipReport, STATES };
 })();
 /* src/features/money/report.js */
-const m89 = (() => {
-const { today } = m49;
+const m90 = (() => {
+const { today } = m50;
 const { btn, el, note, set } = m12;
 const { IS_APP } = m3;
 const { en, t } = m10;
-const { foot } = m14;
-const P = m86;
-const { nameCat } = m74;
-const { allItems } = m77;
-const { model } = m78;
-const { add, cent, day, eur, euro, full, less, money, monthName, N, otherMonth, pct, show, table, thisMonth, two } = m53;
-const { nameLine, STATES } = m88;
-const { kept } = m54;
+const { foot } = m16;
+const P = m87;
+const { nameCat } = m75;
+const { allItems } = m78;
+const { model } = m79;
+const { add, cent, day, eur, euro, full, less, money, monthName, N, otherMonth, pct, show, table, thisMonth, two } = m54;
+const { nameLine, STATES } = m89;
+const { kept } = m55;
 
 async function report(month) {
   const [m, last] = await Promise.all([model(month), model(otherMonth(month, -1))]),
@@ -14589,31 +14909,31 @@ async function report(month) {
 return { report };
 })();
 /* src/features/money/panels.js */
-const m90 = (() => {
-const { emit, on } = m18;
-const { today, uid } = m49;
+const m91 = (() => {
+const { emit, on } = m20;
+const { today, uid } = m50;
 const { $, btn, el, note, set } = m12;
 const { dot, en, t } = m10;
 const { buzz } = m13;
-const { toast } = m25;
+const { toast } = m27;
 const { DEMO } = m7;
-const { store } = m19;
-const { autoView } = m82;
-const { load, ready, saveBook } = m72;
-const { budgetView, fixedView } = m75;
-const { nameCat } = m74;
-const { allItems, entry, guess, itemRow } = m77;
-const { balanceEdit, demoPay, forPhone } = m83;
-const { account, model } = m78;
-const { watch } = m84;
-const { amountField, amountOf, cent, eur, field, form, keepApart, long, money, monthName, pct, picker, stop4, sym, thisMonth } = m53;
-const { protect, touch, wipe } = m85;
-const { report } = m89;
-const { readSlip, slipForm, slipReport, STATES } = m88;
-const { bell, catBox, kept, panel, slipBox, spend } = m54;
-const { importStart } = m81;
-const { drawBell } = m80;
-const { paysBetween } = m71;
+const { store } = m21;
+const { autoView } = m83;
+const { load, ready, saveBook } = m73;
+const { budgetView, fixedView } = m76;
+const { nameCat } = m75;
+const { allItems, entry, guess, itemRow } = m78;
+const { balanceEdit, demoPay, forPhone } = m84;
+const { account, model } = m79;
+const { watch } = m85;
+const { amountField, amountOf, cent, eur, field, form, keepApart, long, money, monthName, pct, picker, stop4, sym, thisMonth } = m54;
+const { protect, touch, wipe } = m86;
+const { report } = m90;
+const { readSlip, slipForm, slipReport, STATES } = m89;
+const { bell, catBox, kept, panel, slipBox, spend } = m55;
+const { importStart } = m82;
+const { drawBell } = m81;
+const { paysBetween } = m72;
 
 let drawing = 0;
 const redraw = () => {
@@ -15044,19 +15364,19 @@ on("pays", render);
 on("book-changed", redraw);
 })();
 /* src/features/money/index.js */
-const m91 = (() => {
+const m92 = (() => {
 
-return { forget: m72.forget, reminders: m84.reminders };
+return { forget: m73.forget, reminders: m85.reminders };
 })();
 /* src/features/account/app-lock.js */
-const m92 = (() => {
-const { emit, on } = m18;
+const m93 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
 const { en, t } = m6;
 const { buzz, play, shake } = m13;
-const { lockOn, NAME, SIGN, supported, verify, WITH } = m22;
-const { state } = m16;
-const { signOut } = m46;
+const { lockOn, NAME, SIGN, supported, verify, WITH } = m24;
+const { state } = m18;
+const { signOut } = m47;
 
 const AWAY_MS = 60 * 1000, // away from the app
   IDLE_MS = 5 * 60 * 1000; // open but untouched, on a desk or in a café
@@ -15171,16 +15491,16 @@ const lockText = () =>
 return { lockSupported, lockText };
 })();
 /* src/features/account/job-editor.js */
-const m93 = (() => {
-const { uid: uuid } = m49;
+const m94 = (() => {
+const { uid: uuid } = m50;
 const { $, attr, el } = m12;
 const { play } = m13;
-const { toast } = m25;
-const { clampRate } = m57;
-const { activeJobs, JOB_COLORS, jobById } = m34;
-const { jobToRow } = m35;
-const { state } = m16;
-const { fail } = m28;
+const { toast } = m27;
+const { clampRate } = m58;
+const { activeJobs, JOB_COLORS, jobById } = m36;
+const { jobToRow } = m37;
+const { state } = m18;
+const { fail } = m30;
 
 function addJobRow(box, j = {}) {
   const rows = [...box.querySelectorAll(".job-row")];
@@ -15303,19 +15623,19 @@ function jobOps(list) {
 return { fillJobEditor, readJobEditor, jobOps };
 })();
 /* src/features/account/reminders.js */
-const m94 = (() => {
-const { on } = m18;
+const m95 = (() => {
+const { on } = m20;
 const { $, el } = m12;
-const { parseYmd, ymd } = m30;
+const { parseYmd, ymd } = m32;
 const { en, lang, t } = m10;
-const { toast } = m25;
-const { money } = m58;
-const { notes } = m79;
-const { jobById } = m34;
-const { state } = m16;
-const { store } = m19;
-const moneyPages = m91;
-const { screen } = m61;
+const { toast } = m27;
+const { money } = m59;
+const { notes } = m80;
+const { jobById } = m36;
+const { state } = m18;
+const { store } = m21;
+const moneyPages = m92;
+const { screen } = m62;
 
 // A website can't wake your phone at a set time, so reminders are a feature of the installed app.
 // They're scheduled on the phone itself: nothing is sent to a server, and they work offline.
@@ -15480,22 +15800,22 @@ on("closed", cancelReminders);
 return { renderReminders };
 })();
 /* src/features/account/settings.js */
-const m95 = (() => {
-const { on } = m18;
+const m96 = (() => {
+const { on } = m20;
 const { $, el } = m12;
 const { locale, t, together } = m6;
-const { toast } = m25;
-const { activeJobs, settingsPatch } = m34;
-const { queue } = m36;
-const { verifiedTotp } = m26;
-const { state } = m16;
-const { lockSupported, lockText } = m92;
-const { fillJobEditor, jobOps, readJobEditor } = m93;
-const { renderReminders } = m94;
-const { resetMeters } = m29;
-const { guessCurrency } = m32;
-const { renderClock } = m68;
-const { screen } = m61;
+const { toast } = m27;
+const { activeJobs, settingsPatch } = m36;
+const { queue } = m38;
+const { verifiedTotp } = m28;
+const { state } = m18;
+const { lockSupported, lockText } = m93;
+const { fillJobEditor, jobOps, readJobEditor } = m94;
+const { renderReminders } = m95;
+const { resetMeters } = m31;
+const { guessCurrency } = m34;
+const { renderClock } = m69;
+const { screen } = m62;
 
 const settingsDialog = $("#settingsDialog");
 const sf = $("#settingsForm");
@@ -15597,20 +15917,20 @@ on("security", renderSecurity);
 return { settingsDialog, sf };
 })();
 /* src/features/account/password.js */
-const m96 = (() => {
-const { emit } = m18;
+const m97 = (() => {
+const { emit } = m20;
 const { $ } = m12;
-const { toast } = m25;
-const { needsMfa, verifiedTotp } = m26;
-const { state } = m16;
-const { settingsDialog, sf } = m95;
-const { busyButton, fail } = m28;
-const { friendlyAuthError } = m27;
-const { checkNewPassword, resetMeters } = m29;
-const { startSession } = m46;
-const { guard, saveGuard } = m48;
-const { signIn } = m31;
-const { showMfa, verifyTotp } = m38;
+const { toast } = m27;
+const { needsMfa, verifiedTotp } = m28;
+const { state } = m18;
+const { settingsDialog, sf } = m96;
+const { busyButton, fail } = m30;
+const { friendlyAuthError } = m29;
+const { checkNewPassword, resetMeters } = m31;
+const { startSession } = m47;
+const { guard, saveGuard } = m49;
+const { signIn } = m33;
+const { showMfa, verifyTotp } = m40;
 
 // Sensitive changes need the current password, so someone holding an unlocked phone can't take over the account.
 // With two-step sign-in on, the authenticator code is needed as well.
@@ -15687,18 +16007,18 @@ $("#changePassBtn").addEventListener("click", (e) =>
 return { checkCurrentPassword };
 })();
 /* src/features/account/delete.js */
-const m97 = (() => {
+const m98 = (() => {
 const { $ } = m12;
-const invoiceBook = m50;
-const { state } = m16;
-const { destroySafe } = m19;
-const { forget } = m22;
-const { checkCurrentPassword } = m96;
-const { settingsDialog } = m95;
-const { busyButton, fail } = m28;
-const { showScreen } = m32;
-const { clearLocal } = m46;
-const moneyPages = m91;
+const invoiceBook = m51;
+const { state } = m18;
+const { destroySafe } = m21;
+const { forget } = m24;
+const { checkCurrentPassword } = m97;
+const { settingsDialog } = m96;
+const { busyButton, fail } = m30;
+const { showScreen } = m34;
+const { clearLocal } = m47;
+const moneyPages = m92;
 
 $("#deleteAccountBtn").addEventListener("click", (e) =>
   busyButton(e.currentTarget, "Deleting…", async () => {
@@ -15737,21 +16057,21 @@ $("#deleteAccountBtn").addEventListener("click", (e) =>
 );
 })();
 /* src/features/account/export.js */
-const m98 = (() => {
+const m99 = (() => {
 const { $ } = m12;
 const { IS_APP } = m3;
-const { csvCell, deliver } = m76;
-const { pad, parseYmd, rawHours, ymd } = m30;
-const { fmtDate, hoursLabel, shortDate } = m52;
+const { csvCell, deliver } = m77;
+const { pad, parseYmd, rawHours, ymd } = m32;
+const { fmtDate, hoursLabel, shortDate } = m53;
 const { column, de, plainNumber, t } = m10;
-const { toast } = m25;
-const GermanPayroll = m56;
-const { shiftHours, shiftPay, toMin } = m57;
-const { activeJobs, jobById } = m34;
-const { state } = m16;
-const { settingsDialog } = m95;
-const { monthShifts, screen } = m61;
-const { jobSetup, taxProfile } = m63;
+const { toast } = m27;
+const GermanPayroll = m57;
+const { shiftHours, shiftPay, toMin } = m58;
+const { activeJobs, jobById } = m36;
+const { state } = m18;
+const { settingsDialog } = m96;
+const { monthShifts, screen } = m62;
+const { jobSetup, taxProfile } = m64;
 
 $("#exportCsvBtn").addEventListener("click", () => {
   // German Excel expects ";" between columns and a decimal comma; otherwise everything lands in one column.
@@ -15937,7 +16257,7 @@ $("#printSheetBtn").addEventListener("click", () => {
 });
 })();
 /* src/domain/qr.js */
-const m99 = (() => {
+const m100 = (() => {
 const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22];
 const BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9];
 const EXP = new Uint8Array(512);
@@ -16140,7 +16460,7 @@ function path(text) {
 return { matrix, path };
 })();
 /* src/domain/scan.js */
-const m100 = (() => {
+const m101 = (() => {
 const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22];
 const BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9];
 const TOP = 13;
@@ -16647,9 +16967,9 @@ function code(s) {
 return { read, code };
 })();
 /* src/features/lending/format.js */
-const m101 = (() => {
+const m102 = (() => {
 const { attr, el } = m12;
-const { fmtDate, fmtNum } = m30;
+const { fmtDate, fmtNum } = m32;
 const { en, t, withSign } = m6;
 const E = m0;
 
@@ -16682,9 +17002,10 @@ const inDays = (n) =>
 
 /** Cents a day are often less than one, so they get a decimal place. The plus belongs to the number, wherever the language puts it. */
 function perDay(c, plus) {
-  const x = c >= 100 ? eur(Math.round(c)) : num(c, c < 10 ? 1 : 0),
-    n = plus ? withSign(1, x) : x;
-  return c >= 100 ? t(`${n} am Tag`, en`${n} a day`) : t(`${n} Cent am Tag`, en`${n} cents a day`);
+  const a = Math.abs(c),
+    x = a >= 100 ? eur(Math.round(a)) : num(a, a < 10 ? 1 : 0),
+    n = plus ? withSign(c, x) : x;
+  return a >= 100 ? t(`${n} am Tag`, en`${n} a day`) : t(`${n} Cent am Tag`, en`${n} cents a day`);
 }
 
 function centsOf(v) {
@@ -16724,7 +17045,7 @@ const list = (d) => (/Array/.test(Object.prototype.toString.call(d)) ? d : []);
 return { eur, whole, pct, today, noon, near, full, days, inDays, perDay, centsOf, money, first, face, most, list };
 })();
 /* src/features/lending/state.js */
-const m102 = (() => {
+const m103 = (() => {
 const ledger = {
   data: null, // { me, people, deals, market, codes, bank }
   account: "private", // or "business"
@@ -16742,18 +17063,18 @@ const guard = { run: null };
 return { ledger, guard };
 })();
 /* src/features/lending/ledger.js */
-const m103 = (() => {
-const { emit } = m18;
-const { uid } = m49;
+const m104 = (() => {
+const { emit } = m20;
+const { uid } = m50;
 const { t } = m6;
 const { buzz } = m13;
-const { toast } = m25;
+const { toast } = m27;
 const { needs } = m1;
 const E = m0;
-const { rpc } = m20;
-const { store } = m19;
-const { list, today } = m101;
-const { guard, ledger } = m102;
+const { rpc } = m22;
+const { store } = m21;
+const { list, today } = m102;
+const { guard, ledger } = m103;
 
 const KEY = "rondo.acct";
 const WHY = {
@@ -16986,13 +17307,13 @@ const changed = (p) => !!p.paypalDay && E.gap(p.paypalDay, today()) < E.LIMITS.f
 return { KEY, why, useAccount, fault, call, refresh, change, act, mine, side, here, other, isLive, isDone, now, deals, moves, todos, waiting, others, known, changed };
 })();
 /* src/features/lending/parts.js */
-const m104 = (() => {
+const m105 = (() => {
 const { attr, el, set, svg: sv } = m12;
 const { t } = m6;
 const { play } = m13;
 const E = m0;
-const { today } = m101;
-const { moves, now, other, side, waiting } = m103;
+const { today } = m102;
+const { moves, now, other, side, waiting } = m104;
 
 const ic = (n, cls = "") =>
   sv("svg", { class: "ic" + (cls ? " " + cls : ""), "aria-hidden": "true" }, sv("use", { href: "#i-" + n }));
@@ -17018,7 +17339,9 @@ function coin(cls, run, pic, name, sum, { part, dots = 0, say } = {}) {
     pic.style.setProperty("--at", Math.round(Math.max(0, Math.min(1, part)) * 100) + "%");
   }
   if (dots) pic.append(el("b", "dot", String(dots)));
-  return plain("who" + (cls ? " " + cls : ""), run, pic, el("span", "", name), sum, say ? el("span", "sr-only", say) : null);
+  const b = plain("who" + (cls ? " " + cls : ""), run, pic, el("span", "", name), sum, say ? el("span", "sr-only", say) : null);
+  b.dataset.key = `${cls.split(" ")[0]} ${name}`; // to find it again when the page is drawn again (core/enter.js)
+  return b;
 }
 /** A coin that does something: an icon instead of a face. */
 const tool = (icon, name, run, cls = "") =>
@@ -17091,14 +17414,14 @@ const empty = (title, text, ...more) =>
 return { ic, art, rings, plain, coin, tool, card, all, line, items, tag, searchBox, empty };
 })();
 /* src/features/lending/sheet.js */
-const m105 = (() => {
+const m106 = (() => {
 const { attr, btn, el, set, svg: sv } = m12;
 const { dot, en, signFirst, t } = m6;
 const { burst, buzz, play, SPRING } = m13;
-const { foot, windowOf } = m14;
-const { centsOf } = m101;
-const { ic, plain, rings } = m104;
-const { ledger } = m102;
+const { foot, windowOf } = m16;
+const { centsOf } = m102;
+const { ic, plain, rings } = m105;
+const { ledger } = m103;
 
 /** Windows that others open without knowing them. deal.js and people.js enter themselves here. */
 const sheets = { deal: null, person: null };
@@ -17310,23 +17633,23 @@ const pad = (left, press, wipe) => {
 return { dialog, body, back, sheets, show, doneSheet, sure, chips, recordText, slider, amountField, camOn, pad };
 })();
 /* src/features/lending/codes.js */
-const m106 = (() => {
-const { emit } = m18;
+const m107 = (() => {
+const { emit } = m20;
 const { attr, btn, el, note, set, svg: sv } = m12;
 const { plugin, SITE_URL } = m3;
 const { en, t } = m6;
 const { buzz } = m13;
-const { toast } = m25;
-const { foot } = m14;
-const qrCode = m99;
-const scan = m100;
+const { toast } = m27;
+const { foot } = m16;
+const qrCode = m100;
+const scan = m101;
 const { DEMO } = m7;
-const { store } = m19;
-const { eur, face, money, whole } = m101;
-const { act, call, here, KEY, others, refresh, side } = m103;
-const { ic, items, line } = m104;
-const { back, camOn, dialog, sheets, show } = m105;
-const { ledger } = m102;
+const { store } = m21;
+const { eur, face, money, whole } = m102;
+const { act, call, here, KEY, others, refresh, side } = m104;
+const { ic, items, line } = m105;
+const { back, camOn, dialog, sheets, show } = m106;
+const { ledger } = m103;
 
 const linkOf = (code) => `${SITE_URL.split(/[?#]/)[0]}#c=${code}`;
 const pretty = (c) => `${c.slice(0, 4)}-${c.slice(4)}`;
@@ -17641,13 +17964,13 @@ async function look(view, say) {
 return { share, codeSheet, myCode, linkSheet, connectSheet, scanSheet };
 })();
 /* src/features/lending/day-slider.js */
-const m107 = (() => {
+const m108 = (() => {
 const { attr, el, set, svg: sv } = m12;
 const { en, rtl, t } = m6;
 const { buzz } = m13;
 const E = m0;
-const { days, eur, money, near, today } = m101;
-const { side } = m103;
+const { days, eur, money, near, today } = m102;
+const { side } = m104;
 
 /** The chart runs from left to right in every language, the words in it as they are written. */
 const words = (s) => (rtl ? `\u2067${s}\u2069` : s);
@@ -17794,17 +18117,17 @@ function daySlider(d, { from = today(), span = 120, at = 30 } = {}) {
 return { daySlider };
 })();
 /* src/features/lending/overview.js */
-const m108 = (() => {
+const m109 = (() => {
 const { attr, btn, el } = m12;
 const { en, t } = m6;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const E = m0;
-const { eur, money, near, today, whole } = m101;
-const { act, isLive, now, other, deals, side, waiting } = m103;
-const { card, plain } = m104;
-const { amountField, dialog, show } = m105;
-const { ledger } = m102;
+const { eur, money, near, today, whole } = m102;
+const { act, isLive, now, other, deals, side, waiting } = m104;
+const { card, plain } = m105;
+const { amountField, dialog, show } = m106;
+const { ledger } = m103;
 
 const owing = () => E.owes(ledger.data.deals, ledger.data.me.id, today());
 
@@ -17922,20 +18245,19 @@ function limitSheet() {
 return { owing, overview, limitSheet };
 })();
 /* src/features/lending/new-deal.js */
-const m109 = (() => {
+const m110 = (() => {
 const { attr, el, note, set } = m12;
-const { en, rtl, t } = m6;
-const { calm, play } = m13;
-const { foot } = m14;
+const { en, t } = m6;
+const { foot } = m16;
 const E = m0;
-const { codeSheet } = m106;
-const { daySlider } = m107;
-const { days, eur, face, first, full, money, most, near, pct, perDay, today, whole } = m101;
-const { change, others, refresh, why } = m103;
-const { owing } = m108;
-const { ic, items, line, plain, searchBox } = m104;
-const { amountField, back, body, chips, doneSheet, recordText, show, slider } = m105;
-const { ledger } = m102;
+const { codeSheet } = m107;
+const { daySlider } = m108;
+const { days, eur, face, first, full, money, most, near, pct, perDay, today, whole } = m102;
+const { change, others, refresh, why } = m104;
+const { owing } = m109;
+const { ic, items, line, plain, searchBox } = m105;
+const { amountField, back, chips, doneSheet, recordText, show, slider } = m106;
+const { ledger } = m103;
 
 function newDeal(role, start = {}) {
   if (!ledger.data || !ledger.data.me) {
@@ -18383,15 +18705,12 @@ function newDeal(role, start = {}) {
       );
     },
   };
-  let last = 0;
   function open(k) {
     const at = STEPS.indexOf(k),
-      on = at < last === rtl ? 18 : -18, // the next step comes from where the text goes on, the one before from the other side
       page = PAGE[k]();
-    last = at;
     show(
       name,
-      attr(el("div", "prog", ...STEPS.map((s, i) => el("i", i <= at ? "on" : ""))), {
+      attr(el("div", "prog", ...STEPS.map((s, i) => el("i", (i <= at ? "on" : "") + (i === at ? " at" : "")))), {
         role: "img",
         "aria-label": t(`Schritt ${at + 1} von ${STEPS.length}`, en`Step ${at + 1} of ${STEPS.length}`),
       }),
@@ -18407,29 +18726,20 @@ function newDeal(role, start = {}) {
         ? () => open(STEPS[at - 1])
         : start.back || null,
     );
-    if (!calm())
-      play(
-        body,
-        [
-          { opacity: 0, transform: `translateX(${on}px)` },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 240, easing: "cubic-bezier(.22, 1, .36, 1)" },
-      );
   }
   open(STEPS[0]);
 }
 return { newDeal };
 })();
 /* src/features/lending/missing.js */
-const m110 = (() => {
+const m111 = (() => {
 const { attr, btn, el, note, set } = m12;
 const { en, t } = m6;
-const { toast } = m25;
-const { foot } = m14;
-const { eur, face, first, near, whole } = m101;
-const { act, other } = m103;
-const { back, sheets, show } = m105;
+const { toast } = m27;
+const { foot } = m16;
+const { eur, face, first, near, whole } = m102;
+const { act, other } = m104;
+const { back, sheets, show } = m106;
 
 const steps = (...list) => el("ol", "steps2", ...list.map(([b, small]) => el("li", "", el("b", "", b), el("small", "", small))));
 
@@ -18572,13 +18882,13 @@ const stuck = (d, pay) => {
 return { notThere, sendProof, stuck };
 })();
 /* src/features/lending/paper.js */
-const m111 = (() => {
+const m112 = (() => {
 const { $, attr, el } = m12;
-const { fmtDate, fmtNum } = m52;
+const { fmtDate, fmtNum } = m53;
 const { en, t } = m10;
 const E = m0;
-const { noon, today } = m101;
-const { dialog } = m105;
+const { noon, today } = m102;
+const { dialog } = m106;
 
 // On paper everything is in the language of the contract, German or English.
 const eur = (c) => fmtNum({ style: "currency", currency: "EUR" }, c / 100),
@@ -18743,17 +19053,17 @@ function contract(d) {
 return { stepName, contract };
 })();
 /* src/features/lending/payoff.js */
-const m112 = (() => {
+const m113 = (() => {
 const { attr, btn, el, note } = m12;
 const { en, t } = m6;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const E = m0;
-const { state } = m16;
-const { store } = m19;
-const { eur, money, near, pct, today, whole } = m101;
-const { now } = m103;
-const { back, sheets, show, slider } = m105;
+const { state } = m18;
+const { store } = m21;
+const { eur, money, near, pct, today, whole } = m102;
+const { now } = m104;
+const { back, sheets, show, slider } = m106;
 
 const KEY = () => `rondo.plans.${state.user.id}`;
 /** The monthly amount chosen for this loan, or 0. */
@@ -18866,14 +19176,14 @@ function planText(d) {
 return { planned, plannable, planSheet, planText };
 })();
 /* src/features/lending/scam.js */
-const m113 = (() => {
+const m114 = (() => {
 const { btn, el } = m12;
 const { en, t } = m6;
-const { foot } = m14;
-const { first, near, whole } = m101;
-const { changed, known, other } = m103;
-const { ic, items, line } = m104;
-const { back, dialog, sheets, show } = m105;
+const { foot } = m16;
+const { first, near, whole } = m102;
+const { changed, known, other } = m104;
+const { ic, items, line } = m105;
+const { back, dialog, sheets, show } = m106;
 
 const answered = new Set(); // for this visit
 
@@ -18976,12 +19286,12 @@ function askFirst(d, go) {
 return { risky, askFirst };
 })();
 /* src/features/lending/trip.js */
-const m114 = (() => {
+const m115 = (() => {
 const { attr, el, svg: sv } = m12;
 const { t } = m6;
 const { play } = m13;
-const { face, first } = m101;
-const { mine, now, waiting } = m103;
+const { face, first } = m102;
+const { mine, now, waiting } = m104;
 
 // Two arcs of the same circle between two points. A coin on an arc only has to turn around the arc's middle.
 const LEFT = 14,
@@ -19041,27 +19351,27 @@ function trip(d, still) {
 return { trip };
 })();
 /* src/features/lending/deal.js */
-const m115 = (() => {
+const m116 = (() => {
 const { attr, btn, el, note } = m12;
 const { SITE_URL } = m3;
 const { dot, en, t, together } = m6;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const E = m0;
 const { DEMO } = m7;
 const D = m2;
-const { codeSheet, share } = m106;
-const { daySlider } = m107;
-const { days, eur, face, first, full, inDays, money, most, near, pct, perDay, today, whole } = m101;
-const { act, changed, isDone, known, moves, now, other, side, waiting, why } = m103;
-const { notThere, sendProof, stuck } = m110;
-const { contract, stepName } = m111;
-const { ic, items, line, plain, tag } = m104;
-const { plannable, planned, planSheet, planText } = m112;
-const { askFirst, risky } = m113;
-const { amountField, back, body, dialog, doneSheet, sheets, show, sure } = m105;
-const { ledger } = m102;
-const { trip } = m114;
+const { codeSheet, share } = m107;
+const { daySlider } = m108;
+const { days, eur, face, first, full, inDays, money, most, near, pct, perDay, today, whole } = m102;
+const { act, changed, isDone, known, moves, now, other, side, waiting, why } = m104;
+const { notThere, sendProof, stuck } = m111;
+const { contract, stepName } = m112;
+const { ic, items, line, plain, tag } = m105;
+const { plannable, planned, planSheet, planText } = m113;
+const { askFirst, risky } = m114;
+const { amountField, back, body, dialog, doneSheet, sheets, show, sure } = m106;
+const { ledger } = m103;
+const { trip } = m115;
 
 /** Where a deal stands, as the stations of a parcel. */
 function track(d) {
@@ -19690,15 +20000,15 @@ sheets.deal = dealSheet;
 return { dealSheet };
 })();
 /* src/features/lending/payments.js */
-const m116 = (() => {
+const m117 = (() => {
 const { attr, el } = m12;
 const { locale, t, together, withSign } = m6;
 const E = m0;
-const { dealSheet } = m115;
-const { eur, face, noon, today } = m101;
-const { deals, other, side } = m103;
-const { all, card, items, line } = m104;
-const nav = m40;
+const { dealSheet } = m116;
+const { eur, face, noon, today } = m102;
+const { deals, other, side } = m104;
+const { all, card, items, line } = m105;
+const nav = m41;
 
 function paid(list = deals()) {
   const out = [];
@@ -19776,14 +20086,14 @@ function recent() {
 return { paid, signed, when, paidRow, recent };
 })();
 /* src/features/lending/thread.js */
-const m117 = (() => {
+const m118 = (() => {
 const { el } = m12;
 const { en, t } = m6;
-const { dealSheet } = m115;
-const { eur, whole } = m101;
-const { now, side } = m103;
-const { ic, plain, tag } = m104;
-const { when } = m116;
+const { dealSheet } = m116;
+const { eur, whole } = m102;
+const { now, side } = m104;
+const { ic, plain, tag } = m105;
+const { when } = m117;
 
 const DAY = (d) => d.sent || d.start || d.made || "";
 
@@ -19865,20 +20175,19 @@ function thread(deals) {
 return { thread };
 })();
 /* src/features/lending/people.js */
-const m118 = (() => {
+const m119 = (() => {
 const { btn, el, note } = m12;
 const { en, locale, t } = m6;
-const { stagger } = m13;
-const { toast } = m25;
-const { foot } = m14;
-const { connectSheet } = m106;
-const { eur, face, first, full } = m101;
-const { act, here, isLive, now, other, others, side, waiting } = m103;
-const { newDeal } = m109;
-const { empty, ic, items, line } = m104;
-const { back, recordText, sheets, show, sure } = m105;
-const { ledger } = m102;
-const { thread } = m117;
+const { toast } = m27;
+const { foot } = m16;
+const { connectSheet } = m107;
+const { eur, face, first, full } = m102;
+const { act, here, isLive, now, other, others, side, waiting } = m104;
+const { newDeal } = m110;
+const { empty, ic, items, line } = m105;
+const { back, recordText, sheets, show, sure } = m106;
+const { ledger } = m103;
+const { thread } = m118;
 
 function peopleSheet() {
   const l = ledger.data.people.flatMap(others).sort((a, b) => a.name.localeCompare(b.name, locale));
@@ -19962,7 +20271,6 @@ function personSheet(p, before) {
   );
   if (talk) {
     talk.lastChild.scrollIntoView({ block: "nearest" }); // the newest is at the bottom, as in every chat
-    stagger(talk.querySelectorAll(".bub"), { y: 10, step: 45 });
   }
   back(before);
 }
@@ -19989,15 +20297,15 @@ sheets.person = personSheet;
 return { peopleSheet, personSheet };
 })();
 /* src/features/lending/protect.js */
-const m119 = (() => {
+const m120 = (() => {
 const { btn, el } = m12;
 const { en, t } = m6;
-const { foot } = m14;
+const { foot } = m16;
 const E = m0;
-const { pct } = m101;
-const { limitSheet } = m108;
-const { ic } = m104;
-const { dialog, show } = m105;
+const { pct } = m102;
+const { limitSheet } = m109;
+const { ic } = m105;
+const { dialog, show } = m106;
 
 const RULES = [
   [
@@ -20102,7 +20410,7 @@ function protectSheet() {
 return { protectSheet };
 })();
 /* src/core/sound.js */
-const m120 = (() => {
+const m121 = (() => {
 let ctx = null;
 const mute = { on: false };
 
@@ -20135,15 +20443,15 @@ function sound() {
 return { mute, sound };
 })();
 /* src/features/account/hide-amounts.js */
-const m121 = (() => {
-const { emit, on } = m18;
+const m122 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
 const { t } = m6;
 const { buzz, play, SPRING } = m13;
-const { toast } = m25;
-const { lockOn, verify } = m22;
-const { state } = m16;
-const { store } = m19;
+const { toast } = m27;
+const { lockOn, verify } = m24;
+const { state } = m18;
+const { store } = m21;
 
 const KEY = "rondo.hideAmounts",
   guardKey = () => `rondo.guard.${state.user.id}`;
@@ -20221,9 +20529,9 @@ $("#hideAmountsBtn").addEventListener("click", async () => {
 return { guarded, covered, uncover, cover, guardTo };
 })();
 /* src/features/lending/sounds.js */
-const m122 = (() => {
-const { mute } = m120;
-const { store } = m19;
+const m123 = (() => {
+const { mute } = m121;
+const { store } = m21;
 
 const KEY = "rondo.sound";
 const soundOn = () => store.get(KEY) !== false;
@@ -20235,22 +20543,22 @@ mute.on = !soundOn();
 return { soundOn, quiet };
 })();
 /* src/features/lending/security.js */
-const m123 = (() => {
-const { emit, on } = m18;
+const m124 = (() => {
+const { emit, on } = m20;
 const { $, attr, btn, el, note } = m12;
 const { en, locale, t, together } = m6;
-const { sound } = m120;
-const { toast } = m25;
-const { foot } = m14;
+const { sound } = m121;
+const { toast } = m27;
+const { foot } = m16;
 const { TIMES } = m1;
-const { approve, canSign, forget, lockOn, lockTo, NAME, setUp, SIGN, signer, supported, verify, WITH } = m22;
-const { guarded, guardTo } = m121;
-const { near } = m101;
-const { call, change, fault, refresh } = m103;
-const { card, ic, plain } = m104;
-const { back, dialog, show, sure } = m105;
-const { ledger } = m102;
-const { quiet, soundOn } = m122;
+const { approve, canSign, forget, lockOn, lockTo, NAME, setUp, SIGN, signer, supported, verify, WITH } = m24;
+const { guarded, guardTo } = m122;
+const { near } = m102;
+const { call, change, fault, refresh } = m104;
+const { card, ic, plain } = m105;
+const { back, dialog, show, sure } = m106;
+const { ledger } = m103;
+const { quiet, soundOn } = m123;
 
 const safe = () => (ledger.data && ledger.data.me && ledger.data.me.safe) || { armed: false, frozen: false, devices: [] };
 /** How many of the three protections are on. */
@@ -20606,24 +20914,24 @@ on("security", async () => {
 return { securityText, securitySheet, safetyCard };
 })();
 /* src/features/lending/profile.js */
-const m124 = (() => {
-const { on } = m18;
+const m125 = (() => {
+const { on } = m20;
 const { $, attr, btn, el, note, set } = m12;
 const { en, t, together } = m6;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const E = m0;
 const D = m2;
-const { profileName, state } = m16;
-const { myCode } = m106;
-const { face, money, pct, today } = m101;
-const { call, change, mine, why } = m103;
-const { ic, plain } = m104;
-const { peopleSheet } = m118;
-const { protectSheet } = m119;
-const { securitySheet, securityText } = m123;
-const { dialog, show } = m105;
-const { ledger } = m102;
+const { profileName, state } = m18;
+const { myCode } = m107;
+const { face, money, pct, today } = m102;
+const { call, change, mine, why } = m104;
+const { ic, plain } = m105;
+const { peopleSheet } = m119;
+const { protectSheet } = m120;
+const { securitySheet, securityText } = m124;
+const { dialog, show } = m106;
+const { ledger } = m103;
 
 const KINDS = [
   ["private", "Privat", "Private", "Leihen und verleihen unter Freunden", "Lend and borrow between friends"],
@@ -20734,8 +21042,16 @@ function drawMe() {
     biz = m.kind === "business",
     name = biz ? m.shop : m.name,
     need1 = (!biz && !m.paypal) || (m.kind !== "private" && !m.shopPaypal);
+  // the colour says what it is about: you, others, safety, money
+  const TONE = { edit: 0, qr: 3, people: 4, lock: 1, shield: 5, info: 2 };
   const row = (i, title, small, run) =>
-    plain("set-row", run, ic(i), el("span", "", el("b", "", title), small ? el("small", "", small) : null), ic("next", "go"));
+    plain(
+      "set-row",
+      run,
+      ic(i, "t" + TONE[i]),
+      el("span", "", el("b", "", title), small ? el("small", "", small) : null),
+      ic("next", "go"),
+    );
   $("#meBox").replaceChildren(
     ...[
       el(
@@ -20886,15 +21202,15 @@ on("ledger", () => {
 return { profileSheet, drawMe, join };
 })();
 /* src/features/account/first-start.js */
-const m125 = (() => {
+const m126 = (() => {
 const { $ } = m12;
-const { settingsPatch } = m34;
-const { queue } = m36;
-const { state } = m16;
-const { subscribe } = m37;
-const { withBusy } = m28;
-const { join } = m124;
-const { openApp } = m43;
+const { settingsPatch } = m36;
+const { queue } = m38;
+const { state } = m18;
+const { subscribe } = m39;
+const { withBusy } = m30;
+const { join } = m125;
+const { openApp } = m44;
 
 // First start: who you are and how you'll use Rondo. Jobs come later, under Work, for those who want them.
 $("#profileForm").addEventListener("submit", (e) => {
@@ -20913,15 +21229,15 @@ $("#profileForm").addEventListener("submit", (e) => {
 });
 })();
 /* src/features/account/languages.js */
-const m126 = (() => {
-const { on } = m18;
+const m127 = (() => {
+const { on } = m20;
 const { attr, el, note, set } = m12;
 const { lang, locale, setLang, spoken, t } = m6;
 const { LANGUAGES } = m4;
-const { toast } = m25;
-const { windowOf } = m14;
-const { ic, searchBox } = m104;
-const nav = m40;
+const { toast } = m27;
+const { windowOf } = m16;
+const { ic, searchBox } = m105;
+const nav = m41;
 
 const BACK = "rondo.back"; // after the change the app opens on this page again
 const win = windowOf("#langDialog");
@@ -21018,14 +21334,14 @@ on("open", () => {
 });
 })();
 /* src/features/account/sign-in-alerts.js */
-const m127 = (() => {
-const { emit, on } = m18;
+const m128 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
 const { locale } = m6;
-const { toast } = m25;
-const { state } = m16;
-const { store } = m19;
-const { signIn } = m31;
+const { toast } = m27;
+const { state } = m18;
+const { store } = m21;
+const { signIn } = m33;
 
 // The server records when the account last signed in, on any device. This device remembers its own
 // sign-ins, so a newer one it didn't make means someone signed in somewhere else, and you're told.
@@ -21060,17 +21376,17 @@ $("#signInAlertReview").addEventListener("click", () => emit("settings", "access
 on("signed-in", checkSignIns);
 })();
 /* src/features/account/two-step-setup.js */
-const m128 = (() => {
-const { emit } = m18;
+const m129 = (() => {
+const { emit } = m20;
 const { $ } = m12;
-const { toast } = m25;
-const { verifiedTotp } = m26;
-const { state } = m16;
-const { checkCurrentPassword } = m96;
-const { sf } = m95;
-const { busyButton, fail, withBusy } = m28;
-const { friendlyAuthError } = m27;
-const { verifyTotp } = m38;
+const { toast } = m27;
+const { verifiedTotp } = m28;
+const { state } = m18;
+const { checkCurrentPassword } = m97;
+const { sf } = m96;
+const { busyButton, fail, withBusy } = m30;
+const { friendlyAuthError } = m29;
+const { verifyTotp } = m40;
 
 const mfaDialog = $("#mfaDialog");
 const mef = $("#mfaEnrollForm");
@@ -21148,7 +21464,7 @@ mfaDialog.addEventListener("close", () => {
 });
 })();
 /* src/domain/privacy.js */
-const m129 = (() => {
+const m130 = (() => {
 // Order matters: a bank account number also contains something that looks like a phone number.
 const KINDS = [
   ["email", /[^\s@<>()"“”„]+@[^\s@<>()"“”„]+\.[a-z]{2,}/gi, "an email address", "eine E-Mail-Adresse", "[email]", "[E-Mail]"],
@@ -21235,7 +21551,7 @@ const list = (words, lang) =>
 return { clean, care, list };
 })();
 /* src/features/lending/drag.js */
-const m130 = (() => {
+const m131 = (() => {
 const { attr, el, svg } = m12;
 const { buzz, calm, play, SPRING } = m13;
 
@@ -21415,19 +21731,20 @@ function dragCoins(box, coinOf, meaning, done) {
 return { dragCoins };
 })();
 /* src/features/lending/loans.js */
-const m131 = (() => {
+const m132 = (() => {
 const { $, btn, el, note } = m12;
+const { enter, redraw } = m15;
 const { en, locale, t, together } = m6;
 const E = m0;
-const { dealSheet } = m115;
-const { days, eur, face, money, noon, perDay, today } = m101;
-const { deals, isDone, isLive, now, other, side } = m103;
-const { newDeal } = m109;
-const { overview } = m108;
-const { card, empty, ic, items, line, searchBox, tag } = m104;
-const { paid, paidRow, signed } = m116;
-const { chips } = m105;
-const { ledger } = m102;
+const { dealSheet } = m116;
+const { days, eur, face, money, noon, perDay, today } = m102;
+const { deals, isDone, isLive, now, other, side } = m104;
+const { newDeal } = m110;
+const { overview } = m109;
+const { card, empty, ic, items, line, searchBox, tag } = m105;
+const { paid, paidRow, signed } = m117;
+const { chips } = m106;
+const { ledger } = m103;
 
 function dealRow(d) {
   const p = other(d),
@@ -21448,7 +21765,7 @@ function dealRow(d) {
     );
   const bar = span ? el("i", "run1") : null;
   if (bar) bar.style.setProperty("--at", gone + "%");
-  return line(
+  const row = line(
     "deal " + (side(d) === "creditor" ? "get" : "owe"),
     () => dealSheet(d.id),
     face(p),
@@ -21457,6 +21774,8 @@ function dealRow(d) {
     el("span", "line-r", money(isDone(d) ? d.cents : s.total), tag(d)),
     bar,
   );
+  row.dataset.key = d.id;
+  return row;
 }
 const group = (title, l, sum) =>
   l.length
@@ -21474,7 +21793,8 @@ const whose = () =>
       )
     : null;
 
-function drawMine() {
+const drawMine = () => redraw($("#mineBox"), fillMine);
+function fillMine() {
   const l = deals().filter((d) => !isDone(d)),
     live = l.filter(isLive),
     ask = l.filter((d) => !isLive(d)),
@@ -21589,6 +21909,7 @@ function drawPast() {
       (v) => {
         shown = v;
         list1();
+        enter(hold);
       },
     ),
     hold = el("div", "cards one1"),
@@ -21615,6 +21936,8 @@ function drawPast() {
       (v) => {
         month = v;
         list1();
+        enter(top);
+        enter(hold);
       },
     );
   if (strip) strip.classList.add("months1");
@@ -21703,15 +22026,15 @@ function drawPast() {
 return { dealRow, drawMine, drawPast };
 })();
 /* src/features/lending/post.js */
-const m132 = (() => {
+const m133 = (() => {
 const { btn, note } = m12;
 const { t } = m6;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const E = m0;
-const { days, pct, whole } = m101;
-const { act } = m103;
-const { dialog, show, slider } = m105;
+const { days, pct, whole } = m102;
+const { act } = m104;
+const { dialog, show, slider } = m106;
 
 function postSheet() {
   const x = { cents: 20000, rate: E.LIMITS.usual, days: 180 },
@@ -21744,19 +22067,20 @@ function postSheet() {
 return { postSheet };
 })();
 /* src/features/lending/market.js */
-const m133 = (() => {
+const m134 = (() => {
 const { $, attr, btn, el, note, set } = m12;
-const { apart, en, t } = m6;
-const { toast } = m25;
+const { enter } = m15;
+const { apart, en, rtl, t } = m6;
+const { toast } = m27;
 const E = m0;
 const { DEMO } = m7;
-const { days, eur, face, first, money, pct, whole } = m101;
-const { act, useAccount } = m103;
-const { all, card, empty, items, plain } = m104;
-const { postSheet } = m132;
-const { recordText, slider } = m105;
-const { ledger } = m102;
-const nav = m40;
+const { days, eur, face, first, money, pct, whole } = m102;
+const { act, useAccount } = m104;
+const { all, card, empty, items, plain } = m105;
+const { postSheet } = m133;
+const { recordText, slider } = m106;
+const { ledger } = m103;
+const nav = m41;
 
 let want = "need";
 let need = { cents: 20000, rate: 800, days: 90 };
@@ -21811,6 +22135,7 @@ function drawMarket() {
             if (want === k) return;
             want = k;
             drawMarket();
+            enter($(".market", $("#marketBox")), (k === "offer") === rtl ? -1 : 1);
           },
           name,
         ),
@@ -22031,10 +22356,10 @@ function drawMarket() {
 return { drawMarket };
 })();
 /* src/features/lending/ways.js */
-const m134 = (() => {
+const m135 = (() => {
 const { $ } = m12;
 const { calm } = m13;
-const nav = m40;
+const nav = m41;
 
 const toWork = (sub, id) => () => {
   nav.go("work", sub);
@@ -22049,17 +22374,113 @@ const toWork = (sub, id) => () => {
 };
 return { toWork };
 })();
+/* src/features/lending/more.js */
+const m136 = (() => {
+const { emit, on } = m20;
+const { attr, el } = m12;
+const { pad, ymd } = m32;
+const { t } = m6;
+const { rollText } = m13;
+const { state } = m18;
+const { shiftMinutes } = m58;
+const nav = m41;
+const { liveHours } = m69;
+const { screen } = m62;
+const { eur } = m102;
+const { ic, plain } = m105;
+const { toWork } = m135;
+
+const timer = attr(el("b", "svc-now"), { role: "img" }),
+  sum = el("b", "svc-now amount"),
+  week = attr(el("span", "svc-week"), { "aria-hidden": "true" });
+
+const clocked = () => !!(state.settings && state.settings.active_start);
+
+/** The hours of the last seven days, one bar for each, and in the last one what runs right now. */
+function bars() {
+  const day = (back) => {
+      const d = new Date();
+      d.setDate(d.getDate() - back);
+      return ymd(d);
+    },
+    hours = [6, 5, 4, 3, 2, 1, 0].map((back) =>
+      state.shifts
+        .filter((s) => s.date === day(back))
+        .reduce((a, s) => a + shiftMinutes(s), back || !clocked() ? 0 : liveHours() * 60),
+    ),
+    most = Math.max(240, ...hours);
+  week.replaceChildren(
+    ...hours.map((m) => {
+      const b = el("i");
+      b.style.setProperty("--at", (0.08 + (0.92 * m) / most).toFixed(3));
+      return b;
+    }),
+  );
+}
+function clock() {
+  const runs = clocked();
+  timer.hidden = !runs;
+  if (!runs || !timer.isConnected) return;
+  const s = Math.floor(liveHours() * 3600);
+  rollText(timer, `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`);
+}
+function pays() {
+  const jobs = new Map([...screen.nextPays].reverse().map((p) => [p.id, p])),
+    cents = [...jobs.values()].reduce((a, p) => a + Math.round(p.amount * 100), 0);
+  sum.hidden = !cents;
+  sum.textContent = cents ? eur(cents) : "";
+}
+
+function services() {
+  // The colour says which part of the app it belongs to: loans, work, tax, spending, planning, shops.
+  const one = (i, tone, name, run, cls = "", ...more) =>
+    plain("svc" + cls, run, el("i", "t" + tone, ic(i)), el("span", "", name), ...more);
+  bars();
+  pays();
+  const board = el(
+    "section",
+    "part services",
+    el("div", "part-head", el("h3", "", t("Mehr mit Rondo", "More with Rondo"))),
+    el(
+      "div",
+      "svcs",
+      one("clock", 1, t("Schichten", "Shifts"), toWork("shifts"), " big g1", timer, week),
+      one("pay", 1, t("Lohn", "Wages"), toWork("pay"), " wide", sum),
+      one("calc", 2, t("Gehaltsrechner", "Salary"), toWork("calc")),
+      one("tax", 2, t("Steuern", "Tax"), toWork("tax")),
+      one("market", 5, t("Markt", "Market"), () => nav.go("loans", "market")),
+      one("cart", 4, t("Ausgaben", "Spending"), toWork("spending")),
+      one("chart", 3, t("Planung", "Planning"), toWork("ahead")),
+      one("slip", 1, t("Abrechnung prüfen", "Check a payslip"), toWork("pay", "slips")),
+      one("bill", 5, t("Rechnungen", "Invoices"), toWork("pay", "invoices")),
+      one("people", 0, t("Kosten teilen", "Split costs"), () => emit("tool", "groups")),
+      one("day", 3, t("Verträge", "Contracts"), () => emit("tool", "contracts")),
+      one("up", 3, t("Sparziele", "Savings goals"), () => emit("tool", "goals")),
+    ),
+  );
+  clock();
+  return board;
+}
+
+on("tick", () => nav.at()[0] === "home" && clock());
+on("next-pays", pays);
+on("change", () => {
+  bars();
+  clock();
+});
+return { services };
+})();
 /* src/features/lending/promos.js */
-const m135 = (() => {
+const m137 = (() => {
 const { attr, btn, el } = m12;
 const { en, locale, t } = m6;
 const E = m0;
-const { connectSheet, scanSheet } = m106;
-const { eur, money, noon, pct, whole } = m101;
-const { newDeal } = m109;
-const { art } = m104;
-const { ledger } = m102;
-const { toWork } = m134;
+const { connectSheet, scanSheet } = m107;
+const { eur, money, noon, pct, whole } = m102;
+const { newDeal } = m110;
+const { art } = m105;
+const { ledger } = m103;
+const { toWork } = m135;
 
 const promo = (tone, pic, title, text, ...buttons) =>
   el("li", `promo ${pic} f${tone}`, el("h3", "", ...title), el("p", "", text), art(pic), el("div", "promo-do", ...buttons));
@@ -22117,20 +22538,409 @@ const promos = () =>
   );
 return { promos };
 })();
+/* src/core/coin.js */
+const m138 = (() => {
+const SIGN = [
+  "M12.24 30.77V18.82a10.06 10.06 0 1 1 17.03 7.31l-4.39 -3.18a4.9 4.9 0 1 0 -7.4 -4.13v11.95a2.58 2.58 0 0 1 -5.25 0Z",
+  "M24.37 24.32l6.28 4.47a2.58 2.58 0 0 1 -3.01 4.21L21.36 28.54a2.58 2.58 0 0 1 3.01 -4.21Z",
+];
+const FAR = 1400; // how far away the eye is, in pixels
+const THICK = 0.13; // half of it, for a coin with radius 1
+
+/* From the middle to the edge: how far out, how high, and which way the surface looks there */
+const SHAPE = [
+  [0, THICK - 0.035, 0, 1],
+  [0.8, THICK - 0.035, 0, 1],
+  [0.8, THICK - 0.035, -0.8, 0.6],
+  [0.845, THICK, -0.5, 0.86],
+  [0.845, THICK, 0, 1],
+  [0.94, THICK, 0, 1],
+  [0.94, THICK, 0.3, 0.95],
+  [0.985, THICK - 0.02, 0.8, 0.6],
+  [1, THICK - 0.055, 1, 0],
+  [1, 0, 1, 0],
+];
+const ROUND = 96;
+
+const VERTEX = `
+attribute vec3 p; attribute vec3 n;
+uniform mat3 turn; uniform vec4 at; uniform vec3 view;
+varying vec3 P; varying vec3 N; varying vec3 W;
+void main() {
+  P = p; N = n;
+  W = turn * p * at.w + at.xyz;
+  float w = 1.0 - W.z / view.z;
+  gl_Position = vec4(W.x / view.x, W.y / view.y, -W.z / 4000.0 * w, w);
+}`;
+const PIXEL = `
+precision highp float;
+varying vec3 P; varying vec3 N; varying vec3 W;
+uniform mat3 turn; uniform vec3 view; uniform sampler2D face; uniform vec3 deep; uniform vec3 mid; uniform vec3 high; uniform vec4 ink; uniform float alpha;
+float relief(vec2 u) { return texture2D(face, u).g; }
+float room(vec3 r) {
+  float l = mix(0.24, 0.92, smoothstep(-0.8, 0.8, r.y));
+  float key = max(dot(r, normalize(vec3(-0.55, 0.62, 0.72))), 0.0);
+  l += 0.55 * pow(key, 7.0) + 1.1 * pow(key, 60.0);
+  l += 0.5 * smoothstep(0.16, 0.0, abs(r.x - 0.62)) * smoothstep(-0.5, 0.4, r.y);
+  l -= 0.34 * smoothstep(0.24, 0.0, abs(r.y + 0.12)) * smoothstep(0.9, 0.3, r.z);
+  return l;
+}
+void main() {
+  vec3 n = normalize(N);
+  float drawn = 0.0;
+  if (abs(N.z) > 0.99 && dot(P.xy, P.xy) < 0.66) {
+    vec2 u = vec2(P.x * sign(N.z), -P.y) / 1.64 + 0.5;
+    float e = 1.0 / 200.0;
+    float dx = relief(u + vec2(e, 0.0)) - relief(u - vec2(e, 0.0)), dy = relief(u + vec2(0.0, e)) - relief(u - vec2(0.0, e));
+    n = normalize(vec3(-dx * 5.5 * sign(N.z), dy * 5.5, N.z));
+    drawn = texture2D(face, u).r;
+  } else if (abs(N.z) < 0.02) {
+    float a = atan(P.y, P.x);
+    n = normalize(n + vec3(-sin(a), cos(a), 0.0) * sin(a * 84.0) * 0.55);
+  }
+  vec3 w = normalize(turn * n), eye = normalize(vec3(0.0, 0.0, view.z) - W);
+  float l = room(reflect(-eye, w)) * 0.74 + max(dot(w, normalize(vec3(-0.35, 0.5, 0.8))), 0.0) * 0.34;
+  l += 0.3 * pow(1.0 - max(dot(w, eye), 0.0), 4.0);
+  vec3 c = l < 0.55 ? mix(deep, mid, l / 0.55) : mix(mid, high, min((l - 0.55) / 0.75, 1.0));
+  c = mix(c, ink.rgb * (0.78 + 0.22 * min(l, 1.0)), drawn * ink.a);
+  gl_FragColor = vec4(c * alpha, alpha);
+}`;
+/* Shadows, and the line a coin leaves behind */
+const VERTEX_FLAT = `
+attribute vec4 q; uniform vec3 view; varying float A;
+void main() { float w = 1.0 - q.z / view.z; A = q.w; gl_Position = vec4(q.x / view.x, q.y / view.y, -q.z / 4000.0 * w, w); }`;
+const PIXEL_FLAT = `
+precision mediump float; varying float A; uniform vec4 tone;
+void main() { float a = A * tone.a; gl_FragColor = vec4(tone.rgb * a, a); }`;
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const mix = (a, b, part) => a.map((x, i) => x + (b[i] - x) * part);
+const GOLD = { deep: rgb("#a35a00"), mid: rgb("#ffae22"), high: rgb("#fff0c2"), ink: [0, 0, 0, 0] };
+/** The colours of a person's coin: enamel with white letters. */
+const enamel = (hex) => {
+  const c = rgb(hex);
+  return { deep: mix(c, [0, 0, 0.05], 0.55), mid: c, high: mix(c, [1, 1, 1], 0.72), ink: [1, 1, 1, 1] };
+};
+
+/** Which way it looks: turned about its upright line, then leaned towards you or away, then to the side. */
+function turned(yaw, pitch, roll) {
+  const [a, b, c, d, e, f] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch), Math.cos(roll), Math.sin(roll)];
+  return new Float32Array([
+    a * e + b * d * f,
+    c * f,
+    -b * e + a * d * f,
+    -a * f + b * d * e,
+    c * e,
+    b * f + a * d * e,
+    b * c,
+    -d,
+    a * c,
+  ]);
+}
+
+function shape() {
+  const points = [],
+    corners = [],
+    rows = [...SHAPE, ...SHAPE.toReversed().map(([r, z, out, up]) => [r, -z, out, -up])];
+  rows.forEach(([r, z, out, up]) => {
+    for (let i = 0; i <= ROUND; i++) {
+      const a = (i / ROUND) * Math.PI * 2,
+        [x, y] = [Math.cos(a), Math.sin(a)];
+      points.push(x * r, y * r, z, x * out, y * out, up);
+    }
+  });
+  for (let k = 0; k < rows.length - 1; k++)
+    for (let i = 0; i < ROUND; i++) {
+      const a = k * (ROUND + 1) + i,
+        b = a + ROUND + 1;
+      corners.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  return [new Float32Array(points), new Uint16Array(corners)];
+}
+
+/** What is drawn in white gets a second, soft copy in the green part of the picture: that one is the height of the relief. */
+function soften(g, size) {
+  const picture = g.getImageData(0, 0, size, size),
+    wide = 7;
+  let from = new Float32Array(size * size),
+    to = new Float32Array(size * size);
+  for (let i = 0; i < from.length; i++) from[i] = picture.data[i * 4];
+  for (let round = 0; round < 6; round++) {
+    // once along and once down, three times over, is as good as a real lens; every pass also swaps along and down
+    for (let y = 0; y < size; y++) {
+      let sum = 0;
+      for (let x = -wide; x < size; x++) {
+        if (x + wide < size) sum += from[y * size + x + wide];
+        if (x - wide > 0) sum -= from[y * size + x - wide - 1];
+        if (x >= 0) to[x * size + y] = sum / (2 * wide + 1);
+      }
+    }
+    [from, to] = [to, from];
+  }
+  for (let i = 0; i < from.length; i++) picture.data[i * 4 + 1] = from[i];
+  g.putImageData(picture, 0, 0);
+}
+
+/** Draws coins on a canvas. */
+function coins(canvas, { sharp = 2 } = {}) {
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
+  if (!gl) return null;
+  const build = (vertex, pixel) => {
+    const p = gl.createProgram();
+    for (const [kind, text] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, pixel],
+    ]) {
+      const s = gl.createShader(kind);
+      gl.shaderSource(s, text);
+      gl.compileShader(s);
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+  };
+  const solid = build(VERTEX, PIXEL),
+    flat = build(VERTEX_FLAT, PIXEL_FLAT);
+  if (!solid || !flat) return null;
+  const at = (p) => {
+    const found = {};
+    return (name) => (found[name] ??= gl.getUniformLocation(p, name));
+  };
+  const u = at(solid),
+    f = at(flat),
+    places = { p: gl.getAttribLocation(solid, "p"), n: gl.getAttribLocation(solid, "n"), q: gl.getAttribLocation(flat, "q") },
+    [points, corners] = shape(),
+    body = gl.createBuffer(),
+    order = gl.createBuffer(),
+    loose = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, body);
+  gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  /* What stands on a coin: the sign, or somebody's letters */
+  const faces = new Map();
+  function face(text) {
+    if (faces.has(text)) return faces.get(text);
+    const c = document.createElement("canvas"),
+      size = 512;
+    c.width = c.height = size;
+    const g = c.getContext("2d");
+    g.fillStyle = "#000";
+    g.fillRect(0, 0, size, size);
+    g.fillStyle = "#fff";
+    if (text) {
+      g.font = `700 ${size * 0.42}px system-ui, "Segoe UI", Roboto, sans-serif`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(text, size / 2, size * 0.525);
+    } else {
+      g.scale(size / 30, size / 30);
+      g.translate(-6.4, -6);
+      for (const d of SIGN) g.fill(new Path2D(d));
+    }
+    soften(g, size);
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    faces.set(text, t);
+    return t;
+  }
+
+  let view = [1, 1, FAR];
+  function size() {
+    const k = Math.min(sharp, window.devicePixelRatio || 1),
+      [w, h] = [canvas.clientWidth, canvas.clientHeight];
+    if (!w || !h || w > 4000 || h > 4000) return false; // nothing to see, or a page without its styles
+    const [x, y] = [Math.round(w * k), Math.round(h * k)];
+    if (canvas.width !== x || canvas.height !== y) [canvas.width, canvas.height] = [x, y];
+    view = [w / 2, h / 2, FAR];
+    gl.viewport(0, 0, x, y);
+    return true;
+  }
+  /** A strip or a disc without any light on it. Four numbers for each point: where it is, and how strong. */
+  function plain(points, tone, kind) {
+    gl.useProgram(flat);
+    gl.bindBuffer(gl.ARRAY_BUFFER, loose);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.STREAM_DRAW);
+    gl.enableVertexAttribArray(places.q);
+    gl.vertexAttribPointer(places.q, 4, gl.FLOAT, false, 0, 0);
+    gl.uniform3fv(f("view"), view);
+    gl.uniform4fv(f("tone"), tone);
+    gl.disable(gl.DEPTH_TEST);
+    gl.drawArrays(kind, 0, points.length / 4);
+  }
+  function shadow({ x = 0, y = 0, z = 0, r, shade }) {
+    const p = [x + r * 0.1, y - r * 0.34, z, 1];
+    for (let i = 0; i <= 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      p.push(x + r * 0.1 + Math.cos(a) * r * 1.45, y - r * 0.34 + Math.sin(a) * r * 1.45, z, 0);
+    }
+    plain(p, [0.02, 0.03, 0.1, shade], gl.TRIANGLE_FAN);
+  }
+  function one({ x = 0, y = 0, z = 0, r, yaw = 0, pitch = 0, roll = 0, tone = GOLD, text = "", alpha = 1 }) {
+    gl.useProgram(solid);
+    gl.enable(gl.DEPTH_TEST);
+    gl.bindBuffer(gl.ARRAY_BUFFER, body);
+    gl.enableVertexAttribArray(places.p);
+    gl.enableVertexAttribArray(places.n);
+    gl.vertexAttribPointer(places.p, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(places.n, 3, gl.FLOAT, false, 24, 12);
+    gl.uniformMatrix3fv(u("turn"), false, turned(yaw, pitch, roll));
+    gl.uniform4f(u("at"), x, y, z, r);
+    gl.uniform3fv(u("view"), view);
+    for (const k of ["deep", "mid", "high"]) gl.uniform3fv(u(k), tone[k]);
+    gl.uniform4fv(u("ink"), tone.ink);
+    gl.uniform1f(u("alpha"), alpha);
+    gl.bindTexture(gl.TEXTURE_2D, face(text));
+    gl.drawElements(gl.TRIANGLES, corners.length, gl.UNSIGNED_SHORT, 0);
+  }
+  return {
+    /** Everything at once, the farthest first. `strips` lie below the coins. */
+    draw(list, strips = []) {
+      if (gl.isContextLost() || !size()) return;
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      for (const s of strips) plain(s.points, s.tone, gl.TRIANGLE_STRIP);
+      for (const c of [...list].sort((a, b) => (a.z || 0) - (b.z || 0))) {
+        if (c.shade) shadow(c);
+        one(c);
+      }
+    },
+    end: () => gl.getExtension("WEBGL_lose_context")?.loseContext(),
+  };
+}
+return { enamel, GOLD, rgb, coins };
+})();
+/* src/features/lending/purse.js */
+const m139 = (() => {
+const { coins } = m138;
+const { attr, el } = m12;
+const { rtl } = m6;
+const { later } = m14;
+const { calm, GLIDE, letters, play } = m13;
+
+const REST = -0.42, // how it stands when nothing happens: turned a little to the side, so that one sees how thick it is
+  LEAN = 0.2,
+  ROUND = Math.PI * 2;
+
+const canvas = attr(el("canvas", "purse-coin"), { "aria-hidden": "true" }),
+  words = el("div", "purse-in"),
+  card = el("div", "purse", el("i", "purse-light"), canvas, words);
+let pen, // undefined: not tried yet, null: this browser can't
+  turn = REST, // where it is
+  fast = 0, // how fast it turns, per second
+  lean = LEAN,
+  goal = [0, 0], // where the mouse is
+  rolled = 0, // how far the page has been scrolled
+  frame = 0,
+  last = 0,
+  said = "";
+
+function paint() {
+  if (pen === undefined) {
+    pen = coins(canvas);
+    if (!pen) card.classList.add("flat");
+  }
+  if (!pen || !canvas.isConnected) return;
+  const r = canvas.clientWidth * 0.4;
+  pen.draw([{ r, yaw: (turn + goal[0] + rolled) * (rtl ? -1 : 1), pitch: lean + goal[1], roll: -0.12 }]);
+}
+function step(now) {
+  const s = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  // It loses speed, and in the end a soft spring draws it to the next place where it faces you
+  const home = REST + Math.round((turn - REST) / ROUND) * ROUND,
+    near = Math.abs(fast) < 5;
+  fast += (near ? (home - turn) * 26 - fast * 5.2 : -fast * 1.35) * s;
+  turn += fast * s;
+  paint();
+  frame = Math.abs(fast) > 0.004 || Math.abs(home - turn) > 0.002 ? requestAnimationFrame(step) : 0;
+}
+function run() {
+  if (frame || calm() || document.hidden) return paint();
+  last = performance.now();
+  frame = requestAnimationFrame(step);
+}
+/** A push: a number of turns, with a sign for the way. */
+function spin(turns) {
+  if (calm()) return paint();
+  fast += turns * 8.2;
+  run();
+}
+
+/** The card with what stands on it. It stays the same one when the page is drawn again, so the coin goes on turning. */
+function purse(key, ...kids) {
+  const before = card.dataset.of;
+  words.replaceChildren(...kids.filter(Boolean));
+  const sum = words.querySelector(".purse-sum"),
+    says = sum && sum.textContent;
+  card.dataset.of = key;
+  if (sum) sum.classList.toggle("long", says.length > 10); // the coin stays free
+  if (before && before !== key) {
+    play(
+      card,
+      [
+        { transform: "perspective(900px) rotateY(-88deg) scale(.94)", opacity: 0.2 },
+        { transform: "perspective(900px) rotateY(0deg) scale(1)", opacity: 1 },
+      ],
+      { duration: 620, easing: GLIDE },
+    );
+    spin(1.2);
+    letters(sum, 160);
+  } else if (sum && says !== said) letters(sum);
+  said = says;
+  if (!before) later("coin", () => spin(1.6));
+  else if (before === key) later("coin", run); // it may have been drawn at another size
+  return card;
+}
+
+card.addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+  spin(e.clientX < canvas.getBoundingClientRect().left + canvas.clientWidth / 2 ? 1.4 : -1.4);
+});
+card.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse" || calm()) return;
+  const r = card.getBoundingClientRect();
+  goal = [((e.clientX - r.left) / r.width - 0.5) * 0.9, ((e.clientY - r.top) / r.height - 0.5) * 0.5];
+  card.style.setProperty("--x", `${e.clientX - r.left}px`);
+  card.style.setProperty("--y", `${e.clientY - r.top}px`);
+  if (!frame) requestAnimationFrame(paint);
+});
+card.addEventListener("pointerleave", () => {
+  turn += goal[0];
+  goal = [0, 0];
+  run();
+});
+/** The coin rolls a little further with the page. */
+function roll(top) {
+  const now = Math.min(top, 400) * 0.011;
+  if (calm() || now === rolled) return;
+  rolled = now;
+  if (!frame) requestAnimationFrame(paint);
+}
+new ResizeObserver(() => pen && !frame && paint()).observe(canvas);
+return { spin, purse, roll };
+})();
 /* src/features/lending/till.js */
-const m136 = (() => {
+const m140 = (() => {
 const { attr, btn, el, set } = m12;
 const { en, locale, t } = m6;
-const { toast } = m25;
+const { toast } = m27;
 const E = m0;
-const { codeSheet } = m106;
-const { dealSheet } = m115;
-const { eur, face, inDays, money, today } = m101;
-const { act, now, other, why } = m103;
-const { newDeal } = m109;
-const { card, empty, ic, items, line } = m104;
-const { pad } = m105;
-const { ledger } = m102;
+const { codeSheet } = m107;
+const { dealSheet } = m116;
+const { eur, face, inDays, money, today } = m102;
+const { act, now, other, why } = m104;
+const { newDeal } = m110;
+const { card, empty, ic, items, line } = m105;
+const { pad } = m106;
+const { ledger } = m103;
 
 function till() {
   let c = 0;
@@ -22237,10 +23047,10 @@ function openBills(l) {
 return { till, openBills };
 })();
 /* src/features/work/tax-card.js */
-const m137 = (() => {
+const m141 = (() => {
 const { $, attr, el, note } = m12;
 const { en, t } = m10;
-const { taxSummary } = m87;
+const { taxSummary } = m88;
 
 const LAND = {
   BW: "Baden-Württemberg",
@@ -22308,37 +23118,39 @@ function drawTax() {
 return { drawTax };
 })();
 /* src/features/lending/home.js */
-const m138 = (() => {
-const { emit, on } = m18;
+const m142 = (() => {
+const { on } = m20;
 const { $, attr, btn, el } = m12;
-const { en, t } = m6;
-const { later } = m39;
-const { play } = m13;
+const { redraw } = m15;
+const { en, t, withSign } = m6;
+const { later } = m14;
 const E = m0;
-const { SIGN } = m22;
-const { store } = m19;
-const { connectSheet, myCode, scanSheet } = m106;
-const { dealSheet } = m115;
-const { dragCoins } = m130;
-const { eur, face, first, money, pct, perDay, today, whole } = m101;
-const { deals, isLive, mine, moves, now, other, others, refresh, side, todos, useAccount, waiting } = m103;
-const { drawMine, drawPast } = m131;
-const { drawMarket } = m133;
-const { newDeal } = m109;
-const { all, card, coin, empty, ic, items, line, plain, tool } = m104;
-const { recent, signed } = m116;
-const { peopleSheet, personSheet } = m118;
-const { drawMe, profileSheet } = m124;
-const { promos } = m135;
-const { safetyCard } = m123;
-const { dialog } = m105;
-const { ledger } = m102;
-const { openBills, till } = m136;
-const { toWork } = m134;
-const { cover, covered, guarded, uncover } = m121;
-const nav = m40;
-const { screen } = m61;
-const { drawTax } = m137;
+const { SIGN } = m24;
+const { store } = m21;
+const { connectSheet, myCode, scanSheet } = m107;
+const { dealSheet } = m116;
+const { dragCoins } = m131;
+const { eur, face, first, money, pct, perDay, today, whole } = m102;
+const { deals, isLive, mine, moves, now, other, others, refresh, side, todos, useAccount, waiting } = m104;
+const { drawMine, drawPast } = m132;
+const { drawMarket } = m134;
+const { services } = m136;
+const { newDeal } = m110;
+const { all, card, coin, empty, ic, items, line, plain, tool } = m105;
+const { recent, signed } = m117;
+const { peopleSheet, personSheet } = m119;
+const { drawMe, profileSheet } = m125;
+const { promos } = m137;
+const { purse, roll, spin } = m139;
+const { safetyCard } = m124;
+const { dialog } = m106;
+const { ledger } = m103;
+const { openBills, till } = m140;
+const { toWork } = m135;
+const { cover, covered, guarded, uncover } = m122;
+const nav = m41;
+const { screen } = m62;
+const { drawTax } = m141;
 
 const home = $("#homeBox");
 const narrow = matchMedia("(max-width: 900px)"); // one column, with the people right after what waits for you
@@ -22461,11 +23273,15 @@ function accounts() {
     },
     one = { ...me, biz: false },
     shop = { name: me.shop || me.name, biz: true };
-  const eye = covered()
-    ? plain("eye1", uncover, ic(SIGN), t("Kontostand zeigen", "Show balance"))
-    : guarded()
-    ? plain("eye1", cover, ic("eye"), t("Verdecken", "Cover"))
-    : null;
+  const look = (run) => () => {
+      spin(1);
+      run();
+    },
+    eye = covered()
+      ? plain("eye1 under", look(uncover), ic(SIGN), t("Kontostand zeigen", "Show balance"))
+      : guarded()
+      ? plain("eye1", look(cover), ic("eye"), t("Verdecken", "Cover"))
+      : null;
   const mineOnly = both
     ? attr(el("div", "acct", own("private", one, t("Privat", "Private")), own("business", shop, me.shop)), {
         role: "group",
@@ -22474,15 +23290,30 @@ function accounts() {
     : ledger.account === "business"
     ? own("business", shop, me.shop)
     : own("private", one, t("Sie", "You"));
-  return part(
-    "mine",
-    t("Konto", "Account"),
-    null,
-    null,
-    eye,
-    mineOnly,
-    tool("qr", t("Mein Code", "My code"), myCode),
-    tool("scan", t("Scannen", "Scan"), () => scanSheet(), " on-wide"), // a phone has it in the middle of the bar at the bottom
+  const biz = ledger.account === "business",
+    all = open(biz),
+    live = deals().filter(isLive),
+    more = (role) => grow(live.filter((d) => side(d) === role)),
+    daily = more("creditor") - more("debtor");
+  return el(
+    "section",
+    "part mine",
+    purse(
+      ledger.account,
+      el("h3", "", biz ? t(`Konto: ${me.shop}`, en`Account: ${me.shop}`) : t("Konto: Privat", "Account: Private")),
+      covered() ? null : eye,
+      covered() ? hidden() : attr(el("b", "purse-sum amount", withSign(all, eur(Math.abs(all)))), { "data-key": "purse" }),
+      covered()
+        ? eye
+        : el("span", "purse-day", daily ? perDay(daily, true) : t("im Moment ohne Zinsen", "no interest right now")),
+    ),
+    el(
+      "div",
+      "people-row",
+      mineOnly,
+      tool("qr", t("Mein Code", "My code"), myCode),
+      tool("scan", t("Scannen", "Scan"), () => scanSheet(), " on-wide"), // a phone has it in the middle of the bar at the bottom
+    ),
   );
 }
 
@@ -22555,9 +23386,49 @@ function work() {
   );
 }
 const workBox = el("div", "work1");
-const drawWork = () => workBox.replaceChildren(...[work()].filter(Boolean));
+const drawWork = () => redraw(workBox, () => workBox.replaceChildren(...[work()].filter(Boolean)));
+
+// Rows that go on sideways keep their place when the page is drawn again: the rows by name, and how far each has been moved
+const places = new Map();
+let again = 0,
+  sliding = 0;
+home.addEventListener(
+  "scroll",
+  ({ target: e }) => {
+    sliding = performance.now() + 250;
+    places.set(e, {
+      account: ledger.account,
+      name: e.className,
+      n: [...home.getElementsByClassName(e.className)].indexOf(e),
+      left: e.scrollLeft,
+    });
+  },
+  { capture: true, passive: true },
+);
+function keepPlaces() {
+  const all = [...places.values()].filter((x) => x.account === ledger.account && x.left);
+  places.clear();
+  for (const x of all) {
+    const e = home.getElementsByClassName(x.name)[x.n];
+    if (!e) continue;
+    e.scrollLeft = x.left;
+    places.set(e, x);
+  }
+}
 
 function drawHome() {
+  clearTimeout(again);
+  if (home.classList.contains("dragging") || performance.now() < sliding) {
+    // somebody has a coin in the hand, or a row is sliding: everything stays where it is until that is over
+    again = setTimeout(() => ledger.data && ledger.data.me && drawHome(), 300);
+    return;
+  }
+  const first = !home.firstChild;
+  redraw(home, fill);
+  if (places.size) keepPlaces();
+  if (first && nav.at()[0] === "home") nav.appear();
+}
+function fill() {
   const biz = ledger.account === "business",
     live = deals().filter(isLive),
     get = live.filter((d) => side(d) === "creditor"),
@@ -22735,32 +23606,7 @@ function people(live) {
   );
 }
 
-/** Everything else the app can do, one tap away. */
-function services() {
-  // The colour says which part of the app it belongs to: loans, work, tax, spending, planning, shops.
-  const one = (i, tone, name, run) => plain("svc", run, el("i", "t" + tone, ic(i)), el("span", "", name));
-  return el(
-    "section",
-    "part services",
-    el("div", "part-head", el("h3", "", t("Mehr mit Rondo", "More with Rondo"))),
-    el(
-      "div",
-      "svcs",
-      one("market", 5, t("Markt", "Market"), () => nav.go("loans", "market")),
-      one("clock", 1, t("Schichten", "Shifts"), toWork("shifts")),
-      one("pay", 1, t("Lohn", "Wages"), toWork("pay")),
-      one("calc", 2, t("Gehaltsrechner", "Salary"), toWork("calc")),
-      one("tax", 2, t("Steuern", "Tax"), toWork("tax")),
-      one("cart", 4, t("Ausgaben", "Spending"), toWork("spending")),
-      one("chart", 3, t("Planung", "Planning"), toWork("ahead")),
-      one("slip", 1, t("Abrechnung prüfen", "Check a payslip"), toWork("pay", "slips")),
-      one("bill", 5, t("Rechnungen", "Invoices"), toWork("pay", "invoices")),
-      one("people", 0, t("Kosten teilen", "Split costs"), () => emit("tool", "groups")),
-      one("day", 3, t("Verträge", "Contracts"), () => emit("tool", "contracts")),
-      one("up", 3, t("Sparziele", "Savings goals"), () => emit("tool", "goals")),
-    ),
-  );
-}
+$("#p-home").addEventListener("scroll", (e) => e.target.id === "p-home" && roll(e.target.scrollTop), { passive: true });
 
 on("ledger", draw);
 on("next-pays", () => ledger.data && ledger.data.me && drawWork());
@@ -22768,47 +23614,33 @@ narrow.addEventListener("change", () => {
   if (ledger.data && ledger.data.me) drawHome();
 });
 on("ledger-failed", broken);
-on("covered", (yes) => {
+on("covered", () => {
   if (!ledger.data || !ledger.data.me) return;
   drawHome();
-  if (!yes)
-    home.querySelectorAll(".hero .amount").forEach((b, i) =>
-      play(
-        b,
-        [
-          { transform: "translateY(12px)", opacity: 0 },
-          { transform: "none", opacity: 1 },
-        ],
-        {
-          duration: 420,
-          delay: i * 45,
-          fill: "backwards",
-        },
-      ),
-    );
 });
 return { home, drawHome };
 })();
 /* src/features/lending/index.js */
-const m139 = (() => {
-const { on } = m18;
+const m143 = (() => {
+const { on } = m20;
 const { $ } = m12;
+const { settled } = m15;
 const { en, t } = m6;
 const { buzz } = m13;
-const { toast } = m25;
-const { live } = m20;
+const { toast } = m27;
+const { live } = m22;
 const { answered } = m7;
-const { hasJob } = m34;
-const { linkSheet, scanSheet } = m106;
-const { eur, first, noon, today, whole } = m101;
-const { drawHome, home } = m138;
-const { mine, now, refresh } = m103;
-const { newDeal } = m109;
-const { dialog } = m105;
-const { ledger } = m102;
-const nav = m40;
-const { paysBetween } = m71;
-const { drawTax } = m137;
+const { hasJob } = m36;
+const { linkSheet, scanSheet } = m107;
+const { eur, first, noon, today, whole } = m102;
+const { drawHome, home } = m142;
+const { mine, now, refresh } = m104;
+const { newDeal } = m110;
+const { dialog } = m106;
+const { ledger } = m103;
+const nav = m41;
+const { paysBetween } = m72;
+const { drawTax } = m141;
 
 function news(old) {
   if (!old || !ledger.data.me) return;
@@ -22925,7 +23757,6 @@ async function start() {
   const drawn = !!ledger.data;
   await asked;
   if (!ledger.on) return;
-  if (drawn && ledger.months && ledger.data && ledger.data.me) drawHome();
   if (ledger.data && ledger.data.me) linked();
   clearInterval(ledger.poll);
   ledger.poll = setInterval(() => {
@@ -22937,6 +23768,8 @@ async function start() {
     ledger.unlisten = null;
   }
   answered.run = () => refresh();
+  await settled(); // not while everything is still coming in
+  if (ledger.on && drawn && ledger.months && ledger.data && ledger.data.me) drawHome();
 }
 
 function stop() {
@@ -23001,7 +23834,7 @@ on("shortcut", (what) => {
 return { facts };
 })();
 /* src/domain/answers.js */
-const m140 = (() => {
+const m144 = (() => {
 function answers(locale) {
   const eur = (n) =>
     new Intl.NumberFormat(locale, {
@@ -23112,18 +23945,18 @@ function answers(locale) {
 return { answers };
 })();
 /* src/features/assistant/index.js */
-const m141 = (() => {
-const { today } = m49;
+const m145 = (() => {
+const { today } = m50;
 const { $, el } = m12;
 const { cfg } = m3;
 const { de, lang: L, locale } = m10;
-const { answers } = m140;
-const P = m129;
-const { askAI, openData } = m21;
-const { signedIn, userId } = m16;
-const { store } = m19;
-const lending = m139;
-const { workSummary } = m87;
+const { answers } = m144;
+const P = m130;
+const { askAI, openData } = m23;
+const { signedIn, userId } = m18;
+const { store } = m21;
+const lending = m143;
+const { workSummary } = m88;
 
 const dialog = $("#askDialog");
 const T = de
@@ -23708,8 +24541,8 @@ dialog.addEventListener("close", () => {
 });
 })();
 /* src/features/invoices/state.js */
-const m142 = (() => {
-const { windowOf } = m14;
+const m146 = (() => {
+const { windowOf } = m16;
 const { DEMO } = m7;
 
 const mollie = {
@@ -23722,16 +24555,16 @@ const { dialog, show, back } = win;
 return { dialog, show, back, mollie };
 })();
 /* src/features/invoices/server.js */
-const m143 = (() => {
-const { at } = m49;
+const m147 = (() => {
+const { at } = m50;
 const { cfg } = m3;
 const { en, locale, t } = m10;
-const { toast } = m25;
-const { load, nameOf, save } = m50;
-const { askMollie } = m21;
-const { signedIn, userId } = m16;
-const { mollie } = m142;
-const { renderPaydays } = m71;
+const { toast } = m27;
+const { load, nameOf, save } = m51;
+const { askMollie } = m23;
+const { signedIn, userId } = m18;
+const { mollie } = m146;
+const { renderPaydays } = m72;
 
 // Coming back from Mollie: take the code out of the address before anything else reads it.
 const back = new URLSearchParams(location.search);
@@ -23815,13 +24648,13 @@ function problem(e) {
 return { eur, day, merge, sync, problem };
 })();
 /* src/features/invoices/paper.js */
-const m144 = (() => {
-const { dayDe, plus, today } = m49;
+const m148 = (() => {
+const { dayDe, plus, today } = m50;
 const { $, el } = m12;
 const { t } = m10;
-const { load, nameOf } = m50;
-const { eur } = m143;
-const { dialog } = m142;
+const { load, nameOf } = m51;
+const { eur } = m147;
+const { dialog } = m146;
 
 function build(jobId, list) {
   const d = load(),
@@ -23950,21 +24783,21 @@ function print(v) {
 return { build, paper, print };
 })();
 /* src/features/invoices/sheet.js */
-const m145 = (() => {
-const { today } = m49;
+const m149 = (() => {
+const { today } = m50;
 const { $, btn, el, note } = m12;
 const { IS_APP: native } = m3;
 const { en, t } = m10;
-const { toast } = m25;
-const { foot } = m14;
+const { toast } = m27;
+const { foot } = m16;
 const { DEMO } = m7;
-const { late, load, nameOf, save, unbilled } = m50;
-const { askMollie } = m21;
-const { workFacts } = m60;
-const { build, paper, print } = m144;
-const { day, eur, merge, problem } = m143;
-const { dialog, mollie, show } = m142;
-const { renderPaydays } = m71;
+const { late, load, nameOf, save, unbilled } = m51;
+const { askMollie } = m23;
+const { workFacts } = m61;
+const { build, paper, print } = m148;
+const { day, eur, merge, problem } = m147;
+const { dialog, mollie, show } = m146;
+const { renderPaydays } = m72;
 
 function field(label, name, value, more = {}) {
   const i = document.createElement(more.options ? "select" : "input");
@@ -24445,21 +25278,21 @@ function detail(id) {
 return { askClient, draft, detail };
 })();
 /* src/features/invoices/index.js */
-const m146 = (() => {
-const { on } = m18;
-const { today } = m49;
+const m150 = (() => {
+const { on } = m20;
+const { today } = m50;
 const { $, btn, el, note } = m12;
 const { IS_APP: native } = m3;
 const { de, en, t } = m10;
-const { toast } = m25;
+const { toast } = m27;
 const { DEMO } = m7;
-const { late, load, nameOf, ready, unbilled } = m50;
-const { askMollie } = m21;
-const { userId } = m16;
-const { workFacts } = m60;
-const { day, eur, problem, sync } = m143;
-const { askClient, detail, draft } = m145;
-const { mollie } = m142;
+const { late, load, nameOf, ready, unbilled } = m51;
+const { askMollie } = m23;
+const { userId } = m18;
+const { workFacts } = m61;
+const { day, eur, problem, sync } = m147;
+const { askClient, detail, draft } = m149;
+const { mollie } = m146;
 
 const panel = $("#invoices");
 let sig = "";
@@ -24639,16 +25472,16 @@ document.addEventListener("visibilitychange", () => {
 on("pays", render);
 })();
 /* src/features/lending/approve.js */
-const m147 = (() => {
+const m151 = (() => {
 const { $, attr, btn, el, svg: sv } = m12;
 const { en, t, together } = m6;
-const { burst, buzz, calm, play } = m13;
-const { sound } = m120;
-const { approve, NAME, SIGN, WITH } = m22;
-const { eur, face, whole } = m101;
-const { fault, now, other, others, side, waiting } = m103;
-const { art, ic } = m104;
-const { guard, ledger } = m102;
+const { burst, buzz, calm, letters, play } = m13;
+const { sound } = m121;
+const { approve, NAME, SIGN, WITH } = m24;
+const { eur, face, whole } = m102;
+const { fault, now, other, others, side, waiting } = m104;
+const { art, ic } = m105;
+const { guard, ledger } = m103;
 
 const box = $("#payStage"),
   SHORTEST = 620, // so that nothing flashes by; no longer than that, because nobody likes to wait
@@ -24773,6 +25606,7 @@ function draw(x) {
 const state = (name, text) => {
   box.dataset.at = name;
   parts.say.textContent = text;
+  if (name === "done") letters(parts.say, 260);
   parts.why.textContent = "";
   parts.low.replaceChildren();
 };
@@ -24904,16 +25738,16 @@ box.addEventListener("cancel", (e) => {
 guard.run = run;
 })();
 /* src/features/lending/export.js */
-const m148 = (() => {
+const m152 = (() => {
 const { $ } = m12;
-const { csvCell, deliver } = m76;
+const { csvCell, deliver } = m77;
 const { column, de, dot, t } = m6;
-const { toast } = m25;
+const { toast } = m27;
 const E = m0;
-const { today } = m101;
-const { mine } = m103;
-const { paid } = m116;
-const { ledger } = m102;
+const { today } = m102;
+const { mine } = m104;
+const { paid } = m117;
+const { ledger } = m103;
 
 /** [[day, account, person, what, purpose, received, sent, state, rate, id], …], then one line for each year with interest. */
 function table() {
@@ -24987,12 +25821,12 @@ $("#exportLoansBtn").addEventListener("click", () => {
 return { table };
 })();
 /* src/features/lending/front.js */
-const m149 = (() => {
+const m153 = (() => {
 const { $, attr, el } = m12;
 const { t } = m6;
-const { eur, face } = m101;
-const { ic } = m104;
-const { signed } = m116;
+const { eur, face } = m102;
+const { ic } = m105;
+const { signed } = m117;
 
 function stage(box) {
   const pic = (icon) => el("span", "face big add", ic(icon)),
@@ -25059,14 +25893,14 @@ if ($("#stage")) {
 }
 })();
 /* src/features/planning/parts.js */
-const m150 = (() => {
-const { emit } = m18;
-const { at, today } = m49;
+const m154 = (() => {
+const { emit } = m20;
+const { at, today } = m50;
 const { $, el } = m12;
 const { en, locale, t } = m10;
-const { toast } = m25;
-const { saveBook } = m72;
-const { long: dayLong, num } = m53;
+const { toast } = m27;
+const { saveBook } = m73;
+const { long: dayLong, num } = m54;
 
 const year4 = today().slice(0, 4);
 const long = (s) =>
@@ -25114,16 +25948,16 @@ const keep = async () => {
 return { long, row, fore, tools, hours, rows, line, bar, copy, keep };
 })();
 /* src/features/planning/accounts.js */
-const m151 = (() => {
-const { today, uid } = m49;
+const m155 = (() => {
+const { today, uid } = m50;
 const { btn, el, note } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const { balanceEdit } = m83;
-const { account } = m78;
-const { add, amountField, amountOf, back, field, form, money, show, stop4, sym } = m53;
-const { kept } = m54;
-const { keep, line, long, rows } = m150;
+const { foot } = m16;
+const { balanceEdit } = m84;
+const { account } = m79;
+const { add, amountField, amountOf, back, field, form, money, show, stop4, sym } = m54;
+const { kept } = m55;
+const { keep, line, long, rows } = m154;
 
 const TYPES = {
   save: ["Sparkonto", "Savings account"],
@@ -25209,20 +26043,20 @@ function accountEdit(a) {
 return { total, accounts };
 })();
 /* src/features/planning/forecast.js */
-const m152 = (() => {
-const { gap, plus, today } = m49;
+const m156 = (() => {
+const { gap, plus, today } = m50;
 const { btn, el, note, set, svg } = m12;
 const { en, t } = m10;
-const C = m73;
-const invoiceBook = m50;
-const { ready } = m72;
-const { balanceEdit } = m83;
-const { account, model } = m78;
-const { add, cent, day, eur, otherMonth, same, signed, thisMonth } = m53;
-const { kept } = m54;
-const { fore, long } = m150;
-const { periodOn } = m87;
-const { paysBetween } = m71;
+const C = m74;
+const invoiceBook = m51;
+const { ready } = m73;
+const { balanceEdit } = m84;
+const { account, model } = m79;
+const { add, cent, day, eur, otherMonth, same, signed, thisMonth } = m54;
+const { kept } = m55;
+const { fore, long } = m154;
+const { periodOn } = m88;
+const { paysBetween } = m72;
 
 const DAYS = 60;
 
@@ -25491,21 +26325,21 @@ function stopForecast() {
 return { DAYS, perHour, ahead, drawFore, stopForecast };
 })();
 /* src/features/planning/calculators.js */
-const m153 = (() => {
-const { plus, today } = m49;
+const m157 = (() => {
+const { plus, today } = m50;
 const { el, note } = m12;
 const { en, t } = m10;
-const C = m73;
-const { grossForNet } = m56;
-const invoiceBook = m50;
-const { ratesFor } = m59;
-const { workFacts } = m60;
-const { add, amountField, amountOf, back, cent, dialog, eur, euro, field, money, num, show, sym } = m53;
-const { go } = m40;
-const { ahead, DAYS, perHour } = m152;
-const { hours, line, long, rows } = m150;
-const { payInput, showsNet } = m87;
-const { paysBetween } = m71;
+const C = m74;
+const { grossForNet } = m57;
+const invoiceBook = m51;
+const { ratesFor } = m60;
+const { workFacts } = m61;
+const { add, amountField, amountOf, back, cent, dialog, eur, euro, field, money, num, show, sym } = m54;
+const { go } = m41;
+const { ahead, DAYS, perHour } = m156;
+const { hours, line, long, rows } = m154;
+const { payInput, showsNet } = m88;
+const { paysBetween } = m72;
 
 const CALCS = [
   [
@@ -25767,19 +26601,19 @@ const SHOW = {
 return { calculators };
 })();
 /* src/features/planning/contracts.js */
-const m154 = (() => {
-const { emit } = m18;
-const { today } = m49;
+const m158 = (() => {
+const { emit } = m20;
+const { today } = m50;
 const { $, btn, el, note } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const C = m73;
-const { saveBook } = m72;
-const { fixedEdit, often } = m75;
-const { add, back, eur, field, form, money, N, print, same, show, stop4, table, two } = m53;
-const { kept } = m54;
-const { perHour } = m152;
-const { copy, hours, keep, line, long, rows } = m150;
+const { foot } = m16;
+const C = m74;
+const { saveBook } = m73;
+const { fixedEdit, often } = m76;
+const { add, back, eur, field, form, money, N, print, same, show, stop4, table, two } = m54;
+const { kept } = m55;
+const { perHour } = m156;
+const { copy, hours, keep, line, long, rows } = m154;
 
 const KINDS = {
   "": ["Kein Vertrag", "Not a contract"],
@@ -26099,16 +26933,16 @@ function letter(f, ends) {
 return { kindOf, over, contracts };
 })();
 /* src/features/planning/goals.js */
-const m155 = (() => {
-const { today, uid } = m49;
+const m159 = (() => {
+const { today, uid } = m50;
 const { $, btn, el, note } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const C = m73;
-const { model } = m78;
-const { amountField, amountOf, back, eur, field, form, money, N, show, signed, stop4, sym, table, thisMonth, two } = m53;
-const { kept } = m54;
-const { bar, keep, line, long, rows } = m150;
+const { foot } = m16;
+const C = m74;
+const { model } = m79;
+const { amountField, amountOf, back, eur, field, form, money, N, show, signed, stop4, sym, table, thisMonth, two } = m54;
+const { kept } = m55;
+const { bar, keep, line, long, rows } = m154;
 
 function goals() {
   const l = kept.book.goals;
@@ -26254,12 +27088,12 @@ async function goal(g) {
 return { goals };
 })();
 /* src/features/account/safety.js */
-const m156 = (() => {
-const { emit } = m18;
+const m160 = (() => {
+const { emit } = m20;
 const { $ } = m12;
-const { state } = m16;
-const { lockOn } = m22;
-const { lockSupported } = m92;
+const { state } = m18;
+const { lockOn } = m24;
+const { lockSupported } = m93;
 
 async function signInSafety() {
   return {
@@ -26276,18 +27110,18 @@ async function signInSafety() {
 return { signInSafety };
 })();
 /* src/features/planning/safety.js */
-const m157 = (() => {
-const { gap, today } = m49;
+const m161 = (() => {
+const { gap, today } = m50;
 const { btn, el } = m12;
 const { en, t } = m10;
 const { DEMO } = m7;
-const vault = m17;
-const { signInSafety } = m156;
-const { noticeView } = m84;
-const { show } = m53;
-const { backupForm, protect } = m85;
-const { kept } = m54;
-const { long } = m150;
+const vault = m19;
+const { signInSafety } = m160;
+const { noticeView } = m85;
+const { show } = m54;
+const { backupForm, protect } = m86;
+const { kept } = m55;
+const { long } = m154;
 
 async function checks() {
   const s = await signInSafety(),
@@ -26427,17 +27261,17 @@ async function safety() {
 return { checks, safety };
 })();
 /* src/features/planning/shared.js */
-const m158 = (() => {
-const { today, uid } = m49;
+const m162 = (() => {
+const { today, uid } = m50;
 const { $, btn, el, note, set, svg } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const C = m73;
-const qrCode = m99;
-const { saveBook } = m72;
-const { amountField, amountOf, back, cur, dialog, eur, field, form, money, show, stop4, sym, two } = m53;
-const { kept } = m54;
-const { copy, keep, line, long } = m150;
+const { foot } = m16;
+const C = m74;
+const qrCode = m100;
+const { saveBook } = m73;
+const { amountField, amountOf, back, cur, dialog, eur, field, form, money, show, stop4, sym, two } = m54;
+const { kept } = m55;
+const { copy, keep, line, long } = m154;
 
 const who = (g, i) => (i ? g.people[i] : t("Ich", "Me"));
 
@@ -26779,19 +27613,19 @@ function qr(text) {
 return { groups };
 })();
 /* src/features/planning/tax-return.js */
-const m159 = (() => {
-const { today } = m49;
+const m163 = (() => {
+const { today } = m50;
 const { $, btn, el, note, set } = m12;
 const { en, t } = m10;
-const { foot } = m14;
-const C = m73;
-const { incomeTax } = m56;
-const { ratesFor } = m59;
-const { add, amountField, amountOf, cent, dialog, euro, field, form, full, N, print, show, stop4, sym, table, two } = m53;
-const { kept } = m54;
-const { keep, long } = m150;
-const { showsNet } = m87;
-const { paysBetween } = m71;
+const { foot } = m16;
+const C = m74;
+const { incomeTax } = m57;
+const { ratesFor } = m60;
+const { add, amountField, amountOf, cent, dialog, euro, field, form, full, N, print, show, stop4, sym, table, two } = m54;
+const { kept } = m55;
+const { keep, long } = m154;
+const { showsNet } = m88;
+const { paysBetween } = m72;
 
 // Pay from before Rondo or from another job, straight from the yearly statement (the numbers are its lines).
 const MORE = [
@@ -27209,46 +28043,46 @@ function taxReport(d) {
 return { yearOf, taxView };
 })();
 /* src/features/planning/index.js */
-const m160 = (() => {
-const { on } = m18;
-const { gap, today } = m49;
+const m164 = (() => {
+const { on } = m20;
+const { gap, today } = m50;
 const { el, set } = m12;
 const { en, t } = m10;
-const C = m73;
-const { ic } = m104;
-const { ready } = m72;
-const { account } = m78;
-const { add, eur, euro } = m53;
-const { kept } = m54;
-const { accounts, total } = m151;
-const { calculators } = m153;
-const { contracts, kindOf, over } = m154;
-const { drawFore, stopForecast } = m152;
-const { goals } = m155;
-const { fore, long, row, tools } = m150;
-const { checks, safety } = m157;
-const { groups } = m158;
-const { taxView, yearOf } = m159;
-const { go } = m40;
-const { showsNet } = m87;
+const C = m74;
+const { ic } = m105;
+const { ready } = m73;
+const { account } = m79;
+const { add, eur, euro } = m54;
+const { kept } = m55;
+const { accounts, total } = m155;
+const { calculators } = m157;
+const { contracts, kindOf, over } = m158;
+const { drawFore, stopForecast } = m156;
+const { goals } = m159;
+const { fore, long, row, tools } = m154;
+const { checks, safety } = m161;
+const { groups } = m162;
+const { taxView, yearOf } = m163;
+const { go } = m41;
+const { showsNet } = m88;
 
 const TOOLS = [
-  ["contracts", "day", "Verträge", "Contracts", () => contracts()],
-  ["goals", "up", "Sparziele", "Savings goals", () => goals()],
-  ["groups", "people", "Gemeinsame Kosten", "Shared bills", () => groups()],
-  ["tax", "tax", "Steuererklärung", "Tax return", () => taxView()],
-  ["accounts", "pay", "Alle Konten", "All accounts", () => accounts()],
-  ["calc", "calc", "Rechner", "Calculators", () => calculators()],
-  ["safe", "shield", "Sicherheits-Check", "Security check", () => safety()],
+  ["contracts", "day", 3, "Verträge", "Contracts", () => contracts()],
+  ["goals", "up", 1, "Sparziele", "Savings goals", () => goals()],
+  ["groups", "people", 4, "Gemeinsame Kosten", "Shared bills", () => groups()],
+  ["tax", "tax", 2, "Steuererklärung", "Tax return", () => taxView()],
+  ["accounts", "pay", 0, "Alle Konten", "All accounts", () => accounts()],
+  ["calc", "calc", 2, "Rechner", "Calculators", () => calculators()],
+  ["safe", "shield", 5, "Sicherheits-Check", "Security check", () => safety()],
 ];
 let says = null;
 
 function drawTools() {
   if (!says) {
     says = {};
-    const list = TOOLS.map(([k, icon, g, e, open]) => {
+    const list = TOOLS.map(([k, icon, tone, g, e, open]) => {
       const s = (says[k] = el("small", "amount")),
-        b = el("button", "set-row", ic(icon), el("span", "", el("b", "", t(g, e)), s), ic("next", "go"));
+        b = el("button", "set-row", ic(icon, "t" + tone), el("span", "", el("b", "", t(g, e)), s), ic("next", "go"));
       b.type = "button";
       b.dataset.tool = k;
       b.addEventListener("click", open);
@@ -27329,19 +28163,19 @@ on("book-closed", stop);
 // From the start page. The tools need the open book; without it, the planning page says what is missing.
 on("tool", (key) => {
   const one = TOOLS.find(([k]) => k === key);
-  if (one && kept.book) one[4]();
+  if (one && kept.book) one[5]();
   else go("work", "ahead");
 });
 })();
 /* src/features/shell/connection.js */
-const m161 = (() => {
-const { emit, on } = m18;
-const { savedSession } = m20;
-const { flush } = m36;
-const { state } = m16;
-const { refresh, subscribe } = m37;
-const { showScreen } = m32;
-const { setSync } = m42;
+const m165 = (() => {
+const { emit, on } = m20;
+const { savedSession } = m22;
+const { flush } = m38;
+const { state } = m18;
+const { refresh, subscribe } = m39;
+const { showScreen } = m34;
+const { setSync } = m43;
 
 addEventListener("online", async () => {
   if (!state.user || !state.sb) return;
@@ -27378,11 +28212,11 @@ document.addEventListener("visibilitychange", () => {
 return { comeBack };
 })();
 /* src/features/shell/greeting.js */
-const m162 = (() => {
-const { on } = m18;
+const m166 = (() => {
+const { on } = m20;
 const { $ } = m12;
-const { fmtDate } = m30;
-const { state } = m16;
+const { fmtDate } = m32;
+const { state } = m18;
 
 function renderHello() {
   if (!state.settings) return;
@@ -27397,10 +28231,10 @@ on("open", renderHello);
 on("change", renderHello);
 })();
 /* src/features/shell/phone.js */
-const m163 = (() => {
+const m167 = (() => {
 const { IS_APP, PLATFORM, plugin } = m3;
-const { comeBack } = m161;
-const { back } = m40;
+const { comeBack } = m165;
+const { back } = m41;
 
 /** Android's back button: one step back in the open window, then to the start page, then out of the app. */
 function backButton(app) {
@@ -27439,13 +28273,13 @@ if (IS_APP) {
 }
 })();
 /* src/features/shell/refused.js */
-const m164 = (() => {
-const { on } = m18;
+const m168 = (() => {
+const { on } = m20;
 const { $ } = m12;
-const { saveFailed } = m33;
-const { queue } = m36;
-const { state } = m16;
-const { refresh } = m37;
+const { saveFailed } = m35;
+const { queue } = m38;
+const { state } = m18;
+const { refresh } = m39;
 
 function renderFailBar() {
   const bar = $("#failBar");
@@ -27482,18 +28316,18 @@ on("change", renderFailBar);
 on("open", renderFailBar);
 })();
 /* src/features/work/earnings.js */
-const m165 = (() => {
+const m169 = (() => {
 const { $, el, svg: svgEl } = m12;
-const { ymd } = m30;
-const { fmtDate } = m52;
+const { ymd } = m32;
+const { fmtDate } = m53;
 const { lang } = m10;
 const { play, scramble } = m13;
-const { shiftPay } = m57;
-const { money, moneyShort } = m58;
-const { goalKey } = m33;
-const { state } = m16;
-const { store } = m19;
-const { screen } = m61;
+const { shiftPay } = m58;
+const { money, moneyShort } = m59;
+const { goalKey } = m35;
+const { state } = m18;
+const { store } = m21;
+const { screen } = m62;
 
 const plot = $("#earnPlot");
 
@@ -27666,14 +28500,14 @@ if ("ResizeObserver" in window)
 return { renderEarn };
 })();
 /* src/features/work/by-job.js */
-const m166 = (() => {
+const m170 = (() => {
 const { $ } = m12;
-const { pct } = m52;
+const { pct } = m53;
 const { lang } = m10;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { activeJobs, jobById, jobColor } = m34;
-const { state } = m16;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { activeJobs, jobById, jobColor } = m36;
+const { state } = m18;
 
 // Pay for each job this month, as one bar under the calendar: the bigger the share, the bigger
 // the bubble. Each bubble is plain text (name, share, amount), so screen readers read it as written.
@@ -27730,16 +28564,16 @@ function renderByJob(list) {
 return { renderByJob };
 })();
 /* src/features/work/trend.js */
-const m167 = (() => {
-const { emit } = m18;
+const m171 = (() => {
+const { emit } = m20;
 const { $, attr, el } = m12;
-const { parseYmd, startOfMonth, ymd } = m30;
-const { fmtDate, hoursLabel } = m52;
+const { parseYmd, startOfMonth, ymd } = m32;
+const { fmtDate, hoursLabel } = m53;
 const { buzz, play, scramble } = m13;
-const { shiftHours, shiftPay } = m57;
-const { money, moneyShort } = m58;
-const { state } = m16;
-const { screen } = m61;
+const { shiftHours, shiftPay } = m58;
+const { money, moneyShort } = m59;
+const { state } = m18;
+const { screen } = m62;
 
 function renderTrend() {
   const box = $("#trendBars"),
@@ -27825,25 +28659,25 @@ function growBars() {
 return { renderTrend, growBars };
 })();
 /* src/features/work/month.js */
-const m168 = (() => {
-const { on } = m18;
+const m172 = (() => {
+const { on } = m20;
 const { $, el } = m12;
-const { startOfMonth, ymd } = m30;
-const { fmtDate, hoursLabel } = m52;
+const { startOfMonth, ymd } = m32;
+const { fmtDate, hoursLabel } = m53;
 const { buzz, calm, countTo, intLabel, OUT, play } = m13;
-const { shiftHours, shiftPay } = m57;
-const { money } = m58;
-const { state } = m16;
-const { renderByJob } = m166;
-const { renderCalendar } = m67;
-const { fillDay } = m66;
-const { renderEarn } = m165;
-const { renderGoal } = m69;
-const { renderPaydays } = m71;
-const { monthShifts, screen } = m61;
-const { openShift } = m64;
-const { drawList } = m65;
-const { renderTrend } = m167;
+const { shiftHours, shiftPay } = m58;
+const { money } = m59;
+const { state } = m18;
+const { renderByJob } = m170;
+const { renderCalendar } = m68;
+const { fillDay } = m67;
+const { renderEarn } = m169;
+const { renderGoal } = m70;
+const { renderPaydays } = m72;
+const { monthShifts, screen } = m62;
+const { openShift } = m65;
+const { drawList } = m66;
+const { renderTrend } = m171;
 
 let payT = 0;
 
@@ -28006,21 +28840,21 @@ on("month", (to) => (to ? showMonth(to) : renderMonth()));
 return { renderMonth };
 })();
 /* src/features/work/index.js */
-const m169 = (() => {
-const { emit, on } = m18;
+const m173 = (() => {
+const { emit, on } = m20;
 const { $ } = m12;
-const { ymd } = m30;
+const { ymd } = m32;
 const { t } = m10;
-const { later } = m39;
-const { calm, play, stagger } = m13;
-const { activeJobs } = m34;
-const { state } = m16;
-const { at } = m40;
-const { renderClock } = m68;
-const { renderEarn } = m165;
-const { renderMonth } = m168;
-const { redrawAll } = m61;
-const { growBars } = m167;
+const { later } = m14;
+const { calm } = m13;
+const { activeJobs } = m36;
+const { state } = m18;
+const { at } = m41;
+const { renderClock } = m69;
+const { renderEarn } = m169;
+const { renderMonth } = m172;
+const { redrawAll } = m62;
+const { growBars } = m171;
 
 function render() {
   if (!state.settings) return;
@@ -28061,24 +28895,12 @@ document.addEventListener("rondo:page", (e) => {
     growBars();
     renderEarn(true);
   }
-  if (e.detail === "shifts") stagger($("#shiftList").children, { delay: 80 });
-  if (e.detail === "tax")
-    document
-      .querySelectorAll("#limits .meter i")
-      .forEach((i) => play(i, [{ transform: "scaleX(0)" }, { transform: i.style.transform }], { duration: 900 }));
 });
 
-// Opening the app: the panels come in, and the numbers count up from zero.
-let opening = 0;
+// Opening the app: the numbers count up from zero.
 on("open", () => {
   screen.day = ymd(new Date());
   if (!calm()) {
-    const app = $("#app");
-    app.classList.remove("boot");
-    void app.offsetWidth;
-    app.classList.add("boot");
-    clearTimeout(opening);
-    opening = setTimeout(() => app.classList.remove("boot"), 2800);
     redrawAll();
     ["#sumPay", "#sumHours", "#sumShifts", "#sumDays", "#sumOff", "#npAmount"].forEach((s) => {
       const box = $(s);
@@ -28095,9 +28917,9 @@ on("open", () => {
 on("change", () => (at()[0] === "work" ? render() : later("work", render)));
 })();
 /* src/domain/salary.js */
-const m170 = (() => {
-const { yearTax } = m73;
-const { calculate, grossForNet, incomeTax } = m56;
+const m174 = (() => {
+const { yearTax } = m74;
+const { calculate, grossForNet, incomeTax } = m57;
 
 const r2 = (n) => Math.round(n * 100) / 100;
 const add = (list, f) => r2(list.reduce((a, x) => a + f(x), 0));
@@ -28287,13 +29109,13 @@ const grossFor = (net, kind, person, rates) => grossForNet(net, { ...person, cat
 return { WEEKS, monthOf, hourOf, miniHours, underMinimum, together, classes, couple, otherHours, grossFor };
 })();
 /* src/features/work/salary-results.js */
-const m171 = (() => {
+const m175 = (() => {
 const { $, attr, btn, el, note, set } = m12;
 const { en, t } = m10;
 const { countTo } = m13;
-const S = m170;
-const { amountOf, euro, field, num, pct, whole } = m53;
-const { ROMAN } = m71;
+const S = m174;
+const { amountOf, euro, field, num, pct, whole } = m54;
+const { ROMAN } = m72;
 
 const roman = (n) => ROMAN[n - 1];
 const WHO = [
@@ -28843,21 +29665,21 @@ function results(run) {
 return { results };
 })();
 /* src/features/work/salary.js */
-const m172 = (() => {
-const { on } = m18;
+const m176 = (() => {
+const { on } = m20;
 const { $, attr, btn, el, note, set } = m12;
-const { ymd } = m30;
+const { ymd } = m32;
 const { en, plainNumber, t } = m10;
-const S = m170;
-const { salaryKey } = m33;
-const { ratesByYear, ratesFor } = m59;
-const { state } = m16;
-const { store } = m19;
-const { wageJobs, workFacts } = m60;
-const { amountOf, field, show } = m53;
-const { ROMAN } = m71;
-const { results } = m171;
-const { jobSetup, taxInput, taxProfile } = m63;
+const S = m174;
+const { salaryKey } = m35;
+const { ratesByYear, ratesFor } = m60;
+const { state } = m18;
+const { store } = m21;
+const { wageJobs, workFacts } = m61;
+const { amountOf, field, show } = m54;
+const { ROMAN } = m72;
+const { results } = m175;
+const { jobSetup, taxInput, taxProfile } = m64;
 
 const KINDS = [
   ["parttime", "Angestellt", "Employee"],
@@ -29209,22 +30031,22 @@ const visitors = $("#tryCalcBtn");
 visitors.addEventListener("click", () => show(t("Gehaltsrechner", "Salary calculator"), calculator()));
 })();
 /* src/features/work/tax-form.js */
-const m173 = (() => {
+const m177 = (() => {
 const { $, attr, el, note } = m12;
-const { isoDate, ord, ymd } = m30;
-const { payDate, shortDate } = m52;
+const { isoDate, ord, ymd } = m32;
+const { payDate, shortDate } = m53;
 const { locale } = m10;
 const { calm } = m13;
-const GermanPayroll = m56;
-const { taxKey } = m33;
-const { jobColor } = m34;
-const { ratesByYear, ratesFor } = m59;
-const { payColumns } = m35;
-const { store } = m19;
-const { wageJobs } = m60;
-const { provisionalNote, renderPaydays, ROMAN } = m71;
-const { screen } = m61;
-const { jobSetup, suggestClass, syncPaySetup, taxProfile } = m63;
+const GermanPayroll = m57;
+const { taxKey } = m35;
+const { jobColor } = m36;
+const { ratesByYear, ratesFor } = m60;
+const { payColumns } = m37;
+const { store } = m21;
+const { wageJobs } = m61;
+const { provisionalNote, renderPaydays, ROMAN } = m72;
+const { screen } = m62;
+const { jobSetup, suggestClass, syncPaySetup, taxProfile } = m64;
 
 const taxDialog = $("#taxDialog");
 const tf = $("#taxForm");
@@ -29522,8 +30344,8 @@ taxDialog.addEventListener("close", () => {
 $("#npSetup").addEventListener("click", () => $("#taxBtn").click());
 })();
 /* src/main.js */
-const m174 = (() => {
-const { boot } = m46;
+const m178 = (() => {
+const { boot } = m47;
 
 boot();
 })();

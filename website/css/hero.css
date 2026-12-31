@@ -1,0 +1,365 @@
+/* Rondo website — © 2026 Uttam Muthukrishnan. All rights reserved.
+   The beginning in three dimensions (js/hero.js), letters that move (js/letters.js), the two lines that run past, the idea in a few
+   words (js/story.js), and small answers to what somebody does (js/touch.js). */
+
+/* The coins around the phone: one canvas behind the words, one in front of the phone */
+.orbit {
+  position: absolute;
+  pointer-events: none;
+}
+#far {
+  position: fixed;
+  z-index: 0;
+}
+.film-stage .orbit {
+  z-index: 2;
+}
+.film-on .film-stage {
+  perspective: 1500px;
+}
+/* In the first step the phone leans back, from the second one on it stands straight */
+.film-on .film.large .phone {
+  transform: translate3d(0, var(--y, 60svh), 0) scale(var(--big)) perspective(1300px) rotateX(13deg);
+}
+.chip {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  padding: 10px 18px 11px;
+  border: 1px solid var(--rim);
+  border-radius: 20px;
+  background: var(--pane);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  box-shadow: 0 18px 40px -18px var(--shade);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+  transition:
+    opacity 0.25s,
+    transform 0.3s;
+}
+.film-on .chip {
+  display: block;
+}
+.chip b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.chip span {
+  color: var(--muted);
+}
+#chipHome b {
+  color: var(--good);
+}
+.film.large .chip {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s 0.9s,
+    transform 0.9s 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+body:has(#intro) .chip {
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+}
+
+/* A headline of single letters. Near the mouse they rise and take the colour of what can be pressed. */
+.wd {
+  display: inline-block;
+  white-space: nowrap;
+}
+.lt {
+  --up: 0;
+  display: inline-block;
+  color: color-mix(in srgb, var(--blue-word) calc(var(--up) * 100%), var(--ink));
+  translate: 0 calc(var(--up) * -0.16em);
+  rotate: calc(var(--up) * -5deg);
+  transition:
+    translate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    rotate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    color 0.3s;
+}
+
+/* Two lines as large as the page */
+.band {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  padding: clamp(56px, 8vw, 120px) 0 clamp(20px, 3vw, 48px);
+}
+.band-row {
+  transform: skewX(var(--slant, 0deg));
+}
+.band-run {
+  display: flex;
+  width: max-content;
+  animation: run 46s linear infinite paused;
+}
+.band-run > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.band b {
+  font: 700 clamp(52px, 10.4vw, 176px) / 1.16 var(--serif);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.band b:nth-of-type(even) {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.5px, 0.16vw, 2.5px) var(--ink);
+}
+.band i {
+  flex: none;
+  width: clamp(26px, 4.6vw, 78px);
+  aspect-ratio: 1;
+  margin-inline: clamp(18px, 2.6vw, 46px);
+  border-radius: 50%;
+  background: var(--coin);
+  box-shadow: inset 0 0 0 clamp(4px, 0.6vw, 10px) color-mix(in srgb, var(--coin) 72%, #7a3d00);
+  animation: flip 5s linear infinite paused;
+}
+.band-row + .band-row .band-run {
+  animation-direction: reverse;
+  animation-duration: 60s;
+}
+.band-row + .band-row b {
+  color: var(--muted);
+  font: 500 clamp(22px, 3.1vw, 50px) / 1.6 var(--sans);
+  letter-spacing: -0.015em;
+  -webkit-text-stroke: 0;
+}
+.band-row + .band-row i {
+  width: clamp(9px, 1vw, 16px);
+  margin-inline: clamp(16px, 2vw, 34px);
+  box-shadow: none;
+}
+.band.runs :is(.band-run, i) {
+  animation-play-state: running;
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes flip {
+  to {
+    transform: rotateY(1turn);
+  }
+}
+
+/* The idea in a few words */
+.story.scene {
+  height: 300svh;
+  padding-block: 0;
+}
+.story > .in {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  height: 100svh;
+}
+.tale {
+  max-width: 19em;
+  margin-inline: auto;
+  font: 700 clamp(32px, min(5.6vw, 8.6svh), 86px) / 1.36 var(--serif);
+  letter-spacing: -0.028em;
+  text-align: center;
+  text-wrap: balance;
+}
+.tale span {
+  opacity: 0.16;
+  transition: opacity 0.35s;
+}
+.tale .lit {
+  opacity: 1;
+}
+.hop {
+  --d: clamp(38px, 4.2vw, 64px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.hop.there {
+  opacity: 1;
+}
+.hop canvas {
+  position: absolute;
+  bottom: calc(var(--d) * -0.22);
+  left: calc(var(--d) / -2);
+  width: var(--d);
+  height: var(--d);
+}
+.hop.flat canvas {
+  border-radius: 50%;
+  background: var(--coin);
+}
+.still .story.scene {
+  height: auto;
+  padding-block: clamp(80px, 10vw, 150px);
+}
+.still .story > .in {
+  position: relative;
+  height: auto;
+}
+.still .hop {
+  display: none;
+}
+.show .story.scene {
+  height: auto;
+}
+.show .story > .in {
+  position: relative;
+  height: auto;
+}
+.show .tale {
+  font-size: 58px;
+}
+.show .band {
+  display: none;
+}
+
+/* A wave from where somebody pressed */
+.btn,
+.pick button,
+.judge button {
+  position: relative;
+  overflow: hidden;
+}
+.wave {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+}
+.btn,
+.round,
+.chat-fab {
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--ease),
+    translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.round:active {
+  transform: scale(0.9);
+}
+/* The address has been copied: a tick is drawn beside the word */
+.done::before {
+  content: "";
+  width: 9px;
+  height: 17px;
+  margin: -5px 12px 0 4px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(42deg);
+  animation: ticked 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes ticked {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(0.2);
+  }
+}
+
+/* The mark in the bar glides from word to word */
+.nav-at {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 0;
+  border-radius: 99px;
+  background: var(--raise);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease),
+    width 0.5s var(--ease),
+    opacity 0.3s;
+}
+.nav-at.there {
+  opacity: 1;
+}
+@media (min-width: 1201px) {
+  .bar nav {
+    position: relative;
+    isolation: isolate;
+  }
+  .bar nav a[aria-current] {
+    background: none;
+  }
+}
+@media (max-width: 1200px) {
+  .nav-at {
+    display: none;
+  }
+}
+
+/* The button for light or dark opens the new colours as a circle (js/looks.js) */
+.turning::view-transition-old(root),
+.turning::view-transition-new(root) {
+  animation: none;
+}
+.turning::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+.still :is(.band-run, .band i) {
+  animation-play-state: paused;
+}
+@media (max-width: 700px) {
+  .chip {
+    padding: 7px 12px 8px;
+    border-radius: 16px;
+    font-size: 12.5px;
+  }
+  .chip b {
+    font-size: 17px;
+  }
+  .film-stage[data-coin="home"] #chipAway,
+  .film-stage[data-coin="away"] #chipHome {
+    opacity: 0;
+    transform: scale(0.8);
+    transition-duration: 0.25s;
+    transition-delay: 0s;
+  }
+  .film.large .chip {
+    transition-delay: 0s;
+  }
+}
+@media (max-height: 560px) {
+  .orbit,
+  .film-on .chip {
+    display: none;
+  }
+  .film-on .film.large .phone {
+    transform: translate3d(0, var(--y, 60svh), 0) scale(var(--big));
+  }
+}
+@media print {
+  .orbit,
+  .film-on .chip,
+  .band,
+  .hop {
+    display: none;
+  }
+  .story.scene,
+  .story > .in {
+    position: static;
+    height: auto;
+  }
+}

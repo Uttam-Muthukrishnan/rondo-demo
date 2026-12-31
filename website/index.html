@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="css/scenes.css">
   <link rel="stylesheet" href="css/ask.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/bento.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -72,6 +74,7 @@
 
 <!-- The film: one phone stays where it is while its story goes on. What it shows is recorded in the real app (tools/film.mjs). -->
 <div class="film" id="film">
+<canvas class="orbit" id="far" aria-hidden="true"></canvas>
 <div class="film-stage" id="filmStage">
   <div class="phone" id="phone">
     <div class="glass">
@@ -79,6 +82,9 @@
       <img class="sharp" alt="" width="390" height="260">
     </div>
   </div>
+  <canvas class="orbit" id="near" aria-hidden="true"></canvas>
+  <p class="chip" id="chipAway" aria-hidden="true"><b data-de="200 €">€200</b><span data-de="mit Face ID freigegeben">approved with Face ID</span></p>
+  <p class="chip" id="chipHome" aria-hidden="true"><b data-de="+2,96 €">+€2.96</b><span data-de="nach 90 Tagen">after 90 days</span></p>
 </div>
 
 <section class="scene step top" id="top" data-name="Rondo">
@@ -212,6 +218,54 @@
   </div>
 </section>
 </div>
+
+<div class="band" id="band" aria-hidden="true"></div>
+
+<section class="scene story" id="story" data-name="The idea" data-name-de="Die Idee" aria-label="The idea" data-de-label="Die Idee">
+  <div class="in"><p class="tale" id="tale" data-de="Alex hat 200 Euro übrig. Mia braucht genau so viel. Das Geld geht hinaus, hilft, und neunzig Tage später ist es zurück, mit 2,96 Euro obendrauf.">Alex has 200 euros left. Mia needs exactly that. The money goes out, helps, and ninety days later it is back, with 2.96 euros on top.</p></div>
+</section>
+
+<section class="scene bento" id="bento" data-name="Highlights" data-name-de="Höhepunkte">
+  <div class="in">
+    <h2 data-de="Hier darf man alles anfassen.">Everything here can be touched.</h2>
+    <div class="tiles" id="tiles">
+      <div class="tile t-coin">
+        <canvas id="spin" aria-hidden="true"></canvas>
+        <div class="t-say"><h3 data-de="Drehen Sie die Münze.">Spin the coin.</h3><p data-de="Eine Umdrehung sind 30 Tage. So wachsen 200 Euro zu 6 % im Jahr.">One turn is 30 days. This is how 200 euros grow at 6% a year.</p></div>
+        <p class="t-glass" aria-hidden="true"><span id="spinDay"></span><b id="spinSum"></b></p>
+        <button type="button" id="spinHand" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="90" aria-label="Days" data-de-label="Tage"></button>
+      </div>
+      <div class="tile t-look">
+        <div class="t-say"><h3 data-de="Hell oder dunkel, wie Ihr Gerät.">Light or dark, like your device.</h3><p id="lookNow"></p></div>
+        <div class="look-pics" id="lookPics" aria-hidden="true"><img alt="" width="390" height="844" decoding="async"><img alt="" width="390" height="844" decoding="async"></div>
+      </div>
+      <div class="tile t-tongue">
+        <p class="drum" id="drum" aria-hidden="true"></p>
+        <div class="t-say"><h3 data-de="25 Sprachen.">25 languages.</h3><p data-de="Auch solche, die von rechts nach links laufen.">Including those that run from right to left.</p></div>
+      </div>
+      <div class="tile t-face">
+        <button type="button" id="faceTry" aria-labelledby="faceName"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f-all" cx="32" cy="32" r="28"/><circle class="f-way" cx="32" cy="32" r="28" pathLength="100"/><g class="f-face"><path d="M24 25v4M40 25v4M23 39c5 6 13 6 18 0"/></g><path class="f-tick" pathLength="100" d="M21 33l8 8 15-17"/></svg></button>
+        <div class="t-say"><h3 id="faceName" data-de="Ein Blick gibt frei.">Approved with a look.</h3><p id="faceSay" role="status"></p></div>
+      </div>
+      <div class="tile t-work">
+        <p class="shift" aria-hidden="true"><b id="shiftSum"></b><span id="shiftTime"></span></p>
+        <div class="t-say"><h3 data-de="Der Lohn zählt mit.">Pay that counts along.</h3><p data-de="Eine Schicht mit 14 Euro in der Stunde.">A shift at 14 euros an hour.</p></div>
+      </div>
+      <div class="tile t-code">
+        <div class="knit"><svg id="knit" aria-hidden="true"><path/></svg><i aria-hidden="true"></i></div>
+        <div class="t-say"><h3 data-de="Verbunden per Code.">Connected by code.</h3><p data-de="Über den Namen findet Sie niemand.">Nobody finds you by your name.</p></div>
+      </div>
+      <div class="tile t-lock">
+        <button type="button" id="lockAll" role="switch" aria-checked="false" aria-labelledby="lockName"><i></i></button>
+        <div class="t-say"><h3 id="lockName" data-de="Ein Schalter sperrt alles.">One switch locks it all.</h3><p id="lockSay" role="status"></p></div>
+      </div>
+      <div class="tile t-zero">
+        <p class="nought" aria-hidden="true"><b data-de="0 €">€0</b></p>
+        <div class="t-say"><h3 data-de="Mahngebühren.">Reminder fees.</h3><p data-de="Zu spät gilt nur der gesetzliche Verzugszins.">Late, only the statutory rate counts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="scene days" id="days" data-name="Day by day" data-name-de="Tag für Tag">
   <div class="in two">
